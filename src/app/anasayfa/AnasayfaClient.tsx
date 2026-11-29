@@ -12,6 +12,7 @@ import {
 import { useExamFilter } from '@/lib/exam-filter-context';
 import { CoachFeedCard } from '@/components/feed/CoachFeedCard';
 import { FeedbackButton } from '@/components/FeedbackButton';
+import { SortHeader, nextSort, cmpNum, type SortDir, type SortState } from '@/components/SortHeader';
 import { avatarColor, initials, trackPill } from '@/lib/ui-colors';
 
 export type DashStudent = {
@@ -44,6 +45,26 @@ function attention(s: DashStudent) {
   if (!s.metThisWeek) score += 2;
   if (s.program && s.program.total > 0) score += (1 - s.program.done / s.program.total) * 2;
   return score;
+}
+
+// Ana sayfa öğrenci tablosunda sıralanabilen sütunlar ve ilk tıklamadaki yön
+type DashCol = 'ad' | 'program' | 'soru' | 'calisma' | 'deneme' | 'gorusme';
+const FIRST_DIR: Record<DashCol, SortDir> = { ad: 'asc', program: 'desc', soru: 'desc', calisma: 'asc', deneme: 'desc', gorusme: 'asc' };
+const programPct = (s: DashStudent) => (s.program && s.program.total > 0 ? s.program.done / s.program.total : null);
+/** "Kaç gün önce" sütunları tarih gibi sıralanır: asc = en eskiden yeniye (hiç olmayan en üstte), desc = en yeniden */
+function cmpDays(a: number | null, b: number | null, dir: SortDir) {
+  if (a === null || b === null) return a === b ? 0 : (a === null) === (dir === 'asc') ? -1 : 1;
+  return dir === 'asc' ? b - a : a - b;
+}
+function compareDash(a: DashStudent, b: DashStudent, s: SortState<DashCol>) {
+  switch (s.col) {
+    case 'ad': return s.dir === 'asc' ? a.full_name.localeCompare(b.full_name, 'tr') : b.full_name.localeCompare(a.full_name, 'tr');
+    case 'program': return cmpNum(programPct(a), programPct(b), s.dir);
+    case 'soru': return cmpNum(a.questions7, b.questions7, s.dir);
+    case 'calisma': return cmpDays(a.inactiveDays, b.inactiveDays, s.dir);
+    case 'deneme': return cmpNum(a.lastExam?.net ?? null, b.lastExam?.net ?? null, s.dir);
+    case 'gorusme': return cmpDays(a.lastMeetingDays, b.lastMeetingDays, s.dir);
+  }
 }
 
 function greeting(name: string) {
@@ -80,6 +101,9 @@ export function AnasayfaClient({ firstName, today, students, weekMeetings, pendi
   const { matchesFilter } = useExamFilter();
   const [filter, setFilter] = useState<Filter>('dikkat');
   const [q, setQ] = useState('');
+  // Tablo başlığına tıklayarak sıralama; null = dikkat sırası (varsayılan)
+  const [sort, setSort] = useState<SortState<DashCol> | null>(null);
+  const onSort = (col: DashCol) => setSort(sort ? nextSort(sort, col, FIRST_DIR[col]) : { col, dir: FIRST_DIR[col] });
 
   const visible = useMemo(() => students.filter(matchesFilter), [students, matchesFilter]);
   const meetings = useMemo(() => weekMeetings.filter((m) => matchesFilter(m.student)), [weekMeetings, matchesFilter]);
@@ -106,8 +130,8 @@ export function AnasayfaClient({ firstName, today, students, weekMeetings, pendi
         if (filter === 'gorusme') return !s.metThisWeek;
         return true;
       })
-      .sort((a, b) => attention(b) - attention(a) || a.full_name.localeCompare(b.full_name, 'tr'));
-  }, [visible, filter, q]);
+      .sort((a, b) => (sort ? compareDash(a, b, sort) : attention(b) - attention(a)) || a.full_name.localeCompare(b.full_name, 'tr'));
+  }, [visible, filter, q, sort]);
 
   const dateLabel = new Date(`${today}T12:00:00`).toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   const toggle = (f: Filter) => setFilter(filter === f ? 'dikkat' : f);
@@ -200,6 +224,11 @@ export function AnasayfaClient({ firstName, today, students, weekMeetings, pendi
                 {label}
               </button>
             ))}
+            {sort && (
+              <button type="button" onClick={() => setSort(null)} className="ml-auto hidden text-[12px] text-[var(--ink-muted)] underline hover:text-[var(--ink)] md:block">
+                Dikkat sırasına dön
+              </button>
+            )}
           </div>
 
           {rows.length === 0 ? (
@@ -253,12 +282,11 @@ export function AnasayfaClient({ firstName, today, students, weekMeetings, pendi
               <table className="w-full min-w-[760px] text-[13px]">
                 <thead>
                   <tr className="text-left text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                    <th className="px-2 py-2 font-semibold">Öğrenci</th>
-                    <th className="px-2 py-2 font-semibold">Program</th>
-                    <th className="px-2 py-2 text-right font-semibold">Soru (7 gün)</th>
-                    <th className="px-2 py-2 font-semibold">Son çalışma</th>
-                    <th className="px-2 py-2 font-semibold">Son deneme</th>
-                    <th className="px-2 py-2 font-semibold">Son görüşme</th>
+                    {([['ad', 'Öğrenci'], ['program', 'Program'], ['soru', 'Soru (7 gün)'], ['calisma', 'Son çalışma'], ['deneme', 'Son deneme'], ['gorusme', 'Son görüşme']] as [DashCol, string][]).map(([col, label]) => (
+                      <th key={col} className={`px-2 py-2 font-semibold ${col === 'soru' ? 'text-right' : ''}`}>
+                        <SortHeader label={label} active={sort?.col === col} dir={sort?.dir ?? 'asc'} onClick={() => onSort(col)} align={col === 'soru' ? 'right' : 'left'} />
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>

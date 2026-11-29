@@ -269,8 +269,8 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
   function getSort(key: string): { key: SortKey; dir: 'asc' | 'desc' } {
     return groupSort[key] ?? (key.startsWith('student|') ? { key: 'date', dir: 'desc' } : { key: 'name', dir: 'asc' });
   }
-  function setSort(key: string, sortKey: SortKey) {
-    setGroupSort((prev) => ({ ...prev, [key]: { key: sortKey, dir: prev[key]?.dir ?? 'asc' } }));
+  function setSort(key: string, sortKey: SortKey, dir?: 'asc' | 'desc') {
+    setGroupSort((prev) => ({ ...prev, [key]: { key: sortKey, dir: dir ?? prev[key]?.dir ?? 'asc' } }));
   }
   function toggleDir(key: string) {
     setGroupSort((prev) => ({
@@ -529,7 +529,7 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
               isOpen={isGroupOpen(g.key, idx)}
               onToggle={() => toggleGroup(g.key, isGroupOpen(g.key, idx))}
               sort={getSort(g.key)}
-              onSortChange={(k) => setSort(g.key, k)}
+              onSortChange={(k, dir) => setSort(g.key, k, dir)}
               onDirToggle={() => toggleDir(g.key)}
               compareMode={compareMode}
               selectedCompareIds={selectedCompareIds}
@@ -736,7 +736,8 @@ function ExamGroupCard({
   isOpen: boolean;
   onToggle: () => void;
   sort: { key: SortKey; dir: 'asc' | 'desc' };
-  onSortChange: (k: SortKey) => void;
+  /** dir verilirse yön de ayarlanır (başlık tıklamasında yeni sütunun ilk yönü) */
+  onSortChange: (k: SortKey, dir?: 'asc' | 'desc') => void;
   onDirToggle: () => void;
   compareMode: boolean;
   selectedCompareIds: string[];
@@ -777,6 +778,17 @@ function ExamGroupCard({
     });
     return rows;
   }, [group.rows, sort]);
+
+  // Tablo başlığına tıklayarak sıralama (yukarıdaki "Sırala" kutusuyla aynı ayar): aynı sütunda yön değişir,
+  // yeni sütunda isim A→Z, sayılar yüksekten düşüğe başlar
+  const headSort = (k: SortKey) => (k === sort.key ? onDirToggle() : onSortChange(k, k === 'name' ? 'asc' : 'desc'));
+  const sh = (k: SortKey, label: React.ReactNode) => (
+    <button type="button" onClick={() => headSort(k)} title="Sıralamak için tıklayın; tekrar tıklayınca yön değişir"
+      className={`inline-flex items-center gap-0.5 hover:text-gray-900 ${sort.key === k ? 'font-semibold text-blue-700' : ''}`}>
+      <span>{label}</span>
+      <span className={`text-[9px] ${sort.key === k ? '' : 'opacity-30'}`}>{sort.key === k ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
+    </button>
+  );
 
   const avgNet = Math.round((group.rows.reduce((s, e) => s + (e.net_score || 0), 0) / group.rows.length) * 100) / 100;
   const dateLabel = new Date(group.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -886,7 +898,7 @@ function ExamGroupCard({
                     <th rowSpan={2} className="sticky left-0 z-20 w-8 bg-gray-50 px-2 py-2" />
                   )}
                   <th rowSpan={2} className={`sticky ${stickyNameLeft} z-20 bg-gray-50 px-3 py-2 text-left font-medium text-gray-500 ${isStudent ? 'w-[104px] min-w-[104px] px-2 sm:w-auto sm:min-w-[140px] sm:px-3' : 'min-w-[140px]'}`}>
-                    {isStudent ? 'Deneme' : 'Öğrenci'}
+                    {isStudent ? sh('date', 'Deneme') : sh('name', 'Öğrenci')}
                   </th>
                   {subjects.map((s, i) => {
                     const c = subjectColor(i);
@@ -894,22 +906,22 @@ function ExamGroupCard({
                       <th key={s.key} colSpan={4} className={`border-l px-2 py-1 text-center font-semibold ${c.border} ${c.bg} ${c.text}`}>
                         <span className="inline-flex items-center gap-1">
                           <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
-                          {s.label}
+                          {sh(`subj:${s.key}:net`, s.label)}
                         </span>
                       </th>
                     );
                   })}
                   <th rowSpan={2} className="border-l border-gray-200 px-2 py-2 text-center font-semibold text-gray-700">
-                    Toplam<br />Net
+                    {sh('net', <>Toplam<br />Net</>)}
                   </th>
                   {group.examType === 'AYT' ? (
                     <>
-                      <th rowSpan={2} className="border-l border-gray-200 px-2 py-2 text-center font-medium text-gray-500">SAY<br />Puan</th>
-                      <th rowSpan={2} className="px-2 py-2 text-center font-medium text-gray-500">EA<br />Puan</th>
-                      <th rowSpan={2} className="px-2 py-2 text-center font-medium text-gray-500">SÖZ<br />Puan</th>
+                      <th rowSpan={2} className="border-l border-gray-200 px-2 py-2 text-center font-medium text-gray-500">{sh('puan_say', <>SAY<br />Puan</>)}</th>
+                      <th rowSpan={2} className="px-2 py-2 text-center font-medium text-gray-500">{sh('puan_ea', <>EA<br />Puan</>)}</th>
+                      <th rowSpan={2} className="px-2 py-2 text-center font-medium text-gray-500">{sh('puan_soz', <>SÖZ<br />Puan</>)}</th>
                     </>
                   ) : (
-                    <th rowSpan={2} className="border-l border-gray-200 px-2 py-2 text-center font-medium text-gray-500">Puan</th>
+                    <th rowSpan={2} className="border-l border-gray-200 px-2 py-2 text-center font-medium text-gray-500">{sh('puan', 'Puan')}</th>
                   )}
                   {rankCols.map((c, ci) => (
                     <th key={c.key} rowSpan={2} className={`px-2 py-2 text-center font-medium text-gray-500 ${ci === 0 ? 'border-l border-gray-200' : ''}`}>
@@ -924,10 +936,10 @@ function ExamGroupCard({
                     const c = subjectColor(i);
                     return (
                       <Fragment key={s.key}>
-                        <th className={`border-l px-1.5 py-1 text-center font-normal ${c.border} ${c.bg}/40 text-gray-400`}>D</th>
-                        <th className={`px-1.5 py-1 text-center font-normal ${c.bg}/40 text-gray-400`}>Y</th>
+                        <th className={`border-l px-1.5 py-1 text-center font-normal ${c.border} ${c.bg}/40 text-gray-400`}>{sh(`subj:${s.key}:dogru`, 'D')}</th>
+                        <th className={`px-1.5 py-1 text-center font-normal ${c.bg}/40 text-gray-400`}>{sh(`subj:${s.key}:yanlis`, 'Y')}</th>
                         <th className={`px-1.5 py-1 text-center font-normal ${c.bg}/40 text-gray-400`}>B</th>
-                        <th className={`px-1.5 py-1 text-center font-normal ${c.bg}/40 text-gray-400`}>N</th>
+                        <th className={`px-1.5 py-1 text-center font-normal ${c.bg}/40 text-gray-400`}>{sh(`subj:${s.key}:net`, 'N')}</th>
                       </Fragment>
                     );
                   })}
@@ -1177,7 +1189,7 @@ export function StudentExamTables({ exams }: { exams: any[] }) {
           isOpen
           onToggle={noop}
           sort={sortOf(g.key)}
-          onSortChange={(k) => setSorts((p) => ({ ...p, [g.key]: { key: k, dir: p[g.key]?.dir ?? 'desc' } }))}
+          onSortChange={(k, dir) => setSorts((p) => ({ ...p, [g.key]: { key: k, dir: dir ?? p[g.key]?.dir ?? 'desc' } }))}
           onDirToggle={() => setSorts((p) => { const c = sortOf(g.key); return { ...p, [g.key]: { ...c, dir: c.dir === 'asc' ? 'desc' : 'asc' } }; })}
           compareMode={false}
           selectedCompareIds={[]}

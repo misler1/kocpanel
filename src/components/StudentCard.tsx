@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { IconCalendarEvent, IconChevronRight, IconSearch, IconX } from '@tabler/icons-react';
 import { avatarColor, avatarGradient, initials, trackPill } from '@/lib/ui-colors';
+import { SortHeader } from '@/components/SortHeader';
 
 // Öğrenciler ve Görüşme kayıtları listelerinde ortak öğrenci kartı ve arama/filtre çubuğu.
 
@@ -158,14 +159,9 @@ export function StudentMeetingList({ students, hrefFor, sort, onSort }: {
     <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]">
       <div className="hidden xl:grid-cols-[minmax(0,2fr)_64px_minmax(0,1fr)_176px_156px_172px_20px] gap-3 border-b border-[var(--border)] bg-[var(--paper)] px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-wide text-[var(--ink-muted)] xl:grid">
         {LIST_COLS.map(({ col, label }) => {
-          const active = sort?.col === col;
-          return onSort ? (
-            <button key={col} type="button" onClick={() => onSort(col)} title="Sıralamak için tıklayın; tekrar tıklayınca yön değişir"
-              className={`flex min-w-0 items-center gap-1 text-left uppercase tracking-wide hover:text-[var(--ink)] ${active ? 'text-[var(--accent-dark)]' : ''}`}>
-              <span className="truncate">{label}</span>
-              <span className={`text-[10px] ${active ? '' : 'opacity-30'}`}>{active ? (sort?.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
-            </button>
-          ) : <span key={col}>{label}</span>;
+          return onSort
+            ? <SortHeader key={col} label={label} active={sort?.col === col} dir={sort?.dir ?? 'asc'} onClick={() => onSort(col)} />
+            : <span key={col}>{label}</span>;
         })}
         <span />
       </div>

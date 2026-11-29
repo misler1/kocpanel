@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { addDays } from '@/lib/program-days';
 import { todayTr } from '@/lib/day-tasks';
+import { SortHeader, nextSort, cmpNum, type SortDir, type SortState } from '@/components/SortHeader';
 
 // Öğrencinin günlüklerinde yazılan konu adlarından "hangi konuyu ne kadar çalıştı" özeti.
 // Kaynak: daily_logs.question_solved (soru) ve daily_logs.topic_studies (süre). Öğrenci, koç ve belletmen girişleri birlikte sayılır.
@@ -17,6 +18,20 @@ type Row = {
 const PERIODS: [number, string][] = [[7, 'Son 7 gün'], [30, 'Son 30 gün'], [90, 'Son 90 gün'], [0, 'Tümü']];
 const key = (s: string) => s.toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim();
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// Tablo başlığına tıklayarak sıralama (bütün ders tablolarında ortak); ilk tıklamada sayılar yüksekten, konu A→Z
+type Col = 'konu' | 'soru' | 'dogruluk' | 'sure' | 'gun' | 'son';
+const FIRST_DIR: Record<Col, SortDir> = { konu: 'asc', soru: 'desc', dogruluk: 'desc', sure: 'desc', gun: 'desc', son: 'desc' };
+const accuracy = (r: Row) => (r.correct + r.wrong > 0 ? r.correct / (r.correct + r.wrong) : null);
+function compareRows(a: Row, b: Row, s: SortState<Col>) {
+  switch (s.col) {
+    case 'konu': return (s.dir === 'asc' ? 1 : -1) * a.topic.localeCompare(b.topic, 'tr');
+    case 'soru': return cmpNum(a.questions, b.questions, s.dir);
+    case 'dogruluk': return cmpNum(accuracy(a), accuracy(b), s.dir);
+    case 'sure': return cmpNum(a.minutes, b.minutes, s.dir);
+    case 'gun': return cmpNum(a.days.size, b.days.size, s.dir);
+    case 'son': return (s.dir === 'asc' ? 1 : -1) * a.last.localeCompare(b.last);
+  }
+}
 const dur = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} sa${m % 60 ? ` ${m % 60} dk` : ''}` : `${m} dk`);
 
 export function CalisilanKonular({ studentId }: { studentId: string }) {
@@ -24,6 +39,10 @@ export function CalisilanKonular({ studentId }: { studentId: string }) {
   const [period, setPeriod] = useState(30);
   const [q, setQ] = useState('');
   const [showUntitled, setShowUntitled] = useState(false);
+  const [sort, setSort] = useState<SortState<Col>>({ col: 'son', dir: 'desc' });
+  const head = (col: Col, label: string, align: 'left' | 'right' = 'right') => (
+    <SortHeader label={label} active={sort.col === col} dir={sort.dir} align={align} onClick={() => setSort(nextSort(sort, col, FIRST_DIR[col]))} />
+  );
 
   useEffect(() => {
     (createClient() as any).from('daily_logs')
@@ -76,7 +95,7 @@ export function CalisilanKonular({ studentId }: { studentId: string }) {
     const groups = Array.from(bySubject.entries())
       .map(([subject, list]) => ({
         subject,
-        list: list.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : b.questions - a.questions)),
+        list: list.sort((a, b) => compareRows(a, b, sort) || b.questions - a.questions),
         questions: list.reduce((s, r) => s + r.questions, 0),
         minutes: list.reduce((s, r) => s + r.minutes, 0),
       }))
@@ -122,12 +141,12 @@ export function CalisilanKonular({ studentId }: { studentId: string }) {
               <table className="w-full text-[12.5px]">
                 <thead>
                   <tr className="text-left text-[10.5px] uppercase tracking-wide text-gray-400">
-                    <th className="px-3 py-1.5 font-medium">Konu</th>
-                    <th className="px-2 py-1.5 text-right font-medium">Soru</th>
-                    <th className="hidden px-2 py-1.5 text-right font-medium sm:table-cell">Doğruluk</th>
-                    <th className="px-2 py-1.5 text-right font-medium">Süre</th>
-                    <th className="hidden px-2 py-1.5 text-right font-medium sm:table-cell">Gün</th>
-                    <th className="px-3 py-1.5 text-right font-medium">Son</th>
+                    <th className="px-3 py-1.5 font-medium">{head('konu', 'Konu', 'left')}</th>
+                    <th className="px-2 py-1.5 text-right font-medium">{head('soru', 'Soru')}</th>
+                    <th className="hidden px-2 py-1.5 text-right font-medium sm:table-cell">{head('dogruluk', 'Doğruluk')}</th>
+                    <th className="px-2 py-1.5 text-right font-medium">{head('sure', 'Süre')}</th>
+                    <th className="hidden px-2 py-1.5 text-right font-medium sm:table-cell">{head('gun', 'Gün')}</th>
+                    <th className="px-3 py-1.5 text-right font-medium">{head('son', 'Son')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">

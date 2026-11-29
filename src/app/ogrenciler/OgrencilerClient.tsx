@@ -13,6 +13,7 @@ import {
 } from '@/components/StudentCard';
 import { avatarColor, initials, trackPill } from '@/lib/ui-colors';
 import { IconChevronRight } from '@tabler/icons-react';
+import { SortHeader, cmpText } from '@/components/SortHeader';
 
 
 const STATUS_MAP: Record<string, { label: string; className: string }> = {
@@ -25,7 +26,15 @@ const STATUS_MAP: Record<string, { label: string; className: string }> = {
 
 
 
-type SortKey = 'ad' | 'soyad' | 'sinif' | 'dogum' | 'gorusme_yeni' | 'gorusme_eski';
+type SortKey = 'ad' | 'ad_desc' | 'soyad' | 'sinif' | 'sinif_desc' | 'kurum' | 'kurum_desc' | 'hesap_var' | 'hesap_yok'
+  | 'dogum' | 'gorusme_yeni' | 'gorusme_eski';
+
+// Liste başlığına tıklama: her sütunun [ilk tıklama, ikinci tıklama] sıralaması
+type ListCol = 'ad' | 'sinif' | 'kurum' | 'hesap';
+const COL_SORTS: Record<ListCol, [SortKey, SortKey]> = {
+  ad: ['ad', 'ad_desc'], sinif: ['sinif', 'sinif_desc'], kurum: ['kurum', 'kurum_desc'], hesap: ['hesap_var', 'hesap_yok'],
+};
+const DESC_KEYS: SortKey[] = ['ad_desc', 'sinif_desc', 'kurum_desc', 'hesap_yok'];
 
 type ListedStudent = Student & {
   birth_date?: string | null;
@@ -38,8 +47,14 @@ type ListedStudent = Student & {
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'ad', label: 'Ada göre (A-Z)' },
+  { value: 'ad_desc', label: 'Ada göre (Z-A)' },
+  { value: 'kurum', label: 'Kuruma göre (A-Z)' },
+  { value: 'kurum_desc', label: 'Kuruma göre (Z-A)' },
   { value: 'soyad', label: 'Soyada göre (A-Z)' },
   { value: 'sinif', label: 'Sınıfa göre' },
+  { value: 'sinif_desc', label: 'Sınıfa göre (tersten)' },
+  { value: 'hesap_var', label: 'Hesabı açık olanlar önce' },
+  { value: 'hesap_yok', label: 'Hesabı olmayanlar önce' },
   { value: 'dogum', label: 'Doğum tarihine göre' },
   { value: 'gorusme_yeni', label: 'Son görüşme (yeniden eskiye)' },
   { value: 'gorusme_eski', label: 'Son görüşme (eskiden yeniye)' },
@@ -132,8 +147,17 @@ export function OgrencilerClient({ students, archiveMode, staffMode = false }: {
           return a.full_name.localeCompare(b.full_name, 'tr');
         case 'soyad':
           return getSoyad(a.full_name).localeCompare(getSoyad(b.full_name), 'tr');
+        case 'ad_desc':
+          return b.full_name.localeCompare(a.full_name, 'tr');
         case 'sinif':
-          return (a.sinif_sube ?? '').localeCompare(b.sinif_sube ?? '', 'tr');
+        case 'sinif_desc':
+          return cmpText(a.sinif_sube, b.sinif_sube, sortKey === 'sinif' ? 'asc' : 'desc') || a.full_name.localeCompare(b.full_name, 'tr');
+        case 'kurum':
+        case 'kurum_desc':
+          return cmpText(a.kurum, b.kurum, sortKey === 'kurum' ? 'asc' : 'desc') || a.full_name.localeCompare(b.full_name, 'tr');
+        case 'hesap_var':
+        case 'hesap_yok':
+          return (Number(!!b.profile_id) - Number(!!a.profile_id)) * (sortKey === 'hesap_var' ? 1 : -1) || a.full_name.localeCompare(b.full_name, 'tr');
         case 'dogum':
           if (!a.birth_date && !b.birth_date) return 0;
           if (!a.birth_date) return 1;
@@ -156,6 +180,12 @@ export function OgrencilerClient({ students, archiveMode, staffMode = false }: {
 
     return sorted;
   }, [examFiltered, sinifFilter, accFilter, query, sortKey]);
+
+  // Başlığa tıklama (geniş ekran); sağ üstteki sıralama kutusu aynı ayarı gösterir (telefonda başlık yok)
+  const sortCol = (Object.keys(COL_SORTS) as ListCol[]).find((c) => COL_SORTS[c].includes(sortKey)) ?? null;
+  const sortDir = DESC_KEYS.includes(sortKey) ? 'desc' : 'asc';
+  const onSort = (col: ListCol) => { const [first, second] = COL_SORTS[col]; setSortKey(sortKey === first ? second : first); };
+  const head = (col: ListCol, label: string) => <SortHeader label={label} active={sortCol === col} dir={sortDir} onClick={() => onSort(col)} />;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -255,7 +285,7 @@ export function OgrencilerClient({ students, archiveMode, staffMode = false }: {
           </select>
         )}
         <select value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)} className={toolbarSelectCls}>
-          {SORT_OPTIONS.map((o) => (
+          {SORT_OPTIONS.filter((o) => !staffMode || !o.value.startsWith('hesap')).map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
@@ -271,7 +301,7 @@ export function OgrencilerClient({ students, archiveMode, staffMode = false }: {
       ) : (
         <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]">
           <div className="hidden grid-cols-[minmax(0,2.2fr)_90px_minmax(0,1.6fr)_110px_24px] gap-3 border-b border-[var(--border)] bg-[var(--paper)] px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-wide text-[var(--ink-muted)] md:grid">
-            <span>Öğrenci</span><span>Sınıf</span><span>Kurum</span><span>{staffMode ? 'Durum' : 'Hesap'}</span><span />
+            {head('ad', 'Öğrenci')}{head('sinif', 'Sınıf')}{head('kurum', 'Kurum')}{staffMode ? <span>Durum</span> : head('hesap', 'Hesap')}<span />
           </div>
           <ul className="divide-y divide-[var(--border)]">
             {filtered.map((s) => {
