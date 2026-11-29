@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { IconExternalLink } from '@tabler/icons-react';
-import { MAIN_NAV, TAKIP_NAV, BAGLANTI_NAV, YONETIM_NAV, HESAP_NAV } from '@/lib/navigation';
+import { MAIN_NAV, TAKIP_NAV, BAGLANTI_NAV, YONETIM_NAV } from '@/lib/navigation';
 import { ExamFilterBar } from './ExamFilterBar';
 import { useExamFilter } from '@/lib/exam-filter-context';
 import { useUnreadConversations } from '@/lib/use-unread-conversations';
@@ -16,7 +15,7 @@ import { useStaffKind } from '@/lib/use-staff-kind';
 // Sol menünün renkli zemini; telefondaki açılır menü de aynı zemini kullanır
 export const SIDEBAR_BG = 'bg-gradient-to-b from-[#1B4A8A] via-[#14709C] to-[#0F8E98]';
 
-/** Menünün içeriği: logo, filtreler, bütün sayfalar ve web sitesi bağlantısı.
+/** Menünün içeriği: filtreler, bütün sayfalar ve web sitesi bağlantısı (logo ve hesap menüsü üst çubukta).
  *  Masaüstünde sol menüde, telefonda alttaki "Menü" düğmesiyle açılan pencerede kullanılır. */
 export function SidebarContent({ studentCount, onNavigate }: { studentCount?: number; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -50,7 +49,7 @@ export function SidebarContent({ studentCount, onNavigate }: { studentCount?: nu
     { items: TAKIP_NAV },
     { items: BAGLANTI_NAV },
     ...(isAdmin ? [{ items: YONETIM_NAV }] : []),
-    { items: HESAP_NAV },
+    // Hesabım / Ayarlar / Abonelik: üst çubukta adına tıklayınca açılan menüde (Topbar)
   ].map((g) => {
     const items = g.items.filter((i) => navAllowed(staffKind, i.href) && (i.href !== '/ekip-kayitlari' || isAdmin || hasTeam));
     // Bölüm başlığı ilk öğede durur; ilk öğe gizlendiyse başlık bir sonrakine geçer
@@ -60,12 +59,6 @@ export function SidebarContent({ studentCount, onNavigate }: { studentCount?: nu
 
   return (
     <>
-      <Link href="/anasayfa" onClick={onNavigate} className="mb-4 flex items-center gap-2.5 border-b border-white/10 px-2 pb-5" aria-label="KoçDefterim anasayfa">
-        <Image src="/brand/kocdefterim-mark-beyaz-k-v2.png" alt="KoçDefterim" width={38} height={38} className="h-9 w-9 flex-shrink-0 object-contain" priority />
-        <span className="text-[16px] font-semibold tracking-tight text-white">
-          KoçDefterim
-        </span>
-      </Link>
 
       <ExamFilterBar />
 

@@ -101,7 +101,7 @@ function sortValue(e: any, key: SortKey): number | string {
   if (key === 'name') return e.students?.full_name ?? '';
   if (key === 'date') return e.exam_date ?? '';
   if (key === 'net') return e.net_score ?? 0;
-  if (key === 'puan') return e.tyt_puan ?? e.lgs_puan ?? 0;
+  if (key === 'puan') return e.tyt_puan ?? e.lgs_puan ?? -1; // puanı girilmemiş olan sonda
   if (key === 'puan_say') return e.say_puan ?? 0;
   if (key === 'puan_ea') return e.ea_puan ?? 0;
   if (key === 'puan_soz') return e.soz_puan ?? 0;
@@ -266,20 +266,23 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
     setManualOpen((prev) => ({ ...prev, [key]: !currentlyOpen }));
   }
 
-  function getSort(key: string): { key: SortKey; dir: 'asc' | 'desc' } {
-    return groupSort[key] ?? (key.startsWith('student|') ? { key: 'date', dir: 'desc' } : { key: 'name', dir: 'asc' });
+  // Varsayılan sıralama: öğrencinin denemeleri tarihe göre; bir denemenin öğrencileri puana göre (yüksekten düşüğe).
+  // AYT'de puan türü öğrenciden öğrenciye değiştiği (SAY/EA/SÖZ) için toplam nete göre.
+  function defaultSort(key: string, examType?: string): { key: SortKey; dir: 'asc' | 'desc' } {
+    if (key.startsWith('student|')) return { key: 'date', dir: 'desc' };
+    return { key: examType === 'AYT' ? 'net' : 'puan', dir: 'desc' };
+  }
+  function getSort(key: string, examType?: string): { key: SortKey; dir: 'asc' | 'desc' } {
+    return groupSort[key] ?? defaultSort(key, examType);
   }
   function setSort(key: string, sortKey: SortKey, dir?: 'asc' | 'desc') {
     setGroupSort((prev) => ({ ...prev, [key]: { key: sortKey, dir: dir ?? prev[key]?.dir ?? 'asc' } }));
   }
-  function toggleDir(key: string) {
-    setGroupSort((prev) => ({
-      ...prev,
-      [key]: {
-        key: prev[key]?.key ?? (key.startsWith('student|') ? 'date' : 'name'),
-        dir: (prev[key]?.dir ?? (key.startsWith('student|') ? 'desc' : 'asc')) === 'asc' ? 'desc' : 'asc',
-      },
-    }));
+  function toggleDir(key: string, examType?: string) {
+    setGroupSort((prev) => {
+      const cur = prev[key] ?? defaultSort(key, examType);
+      return { ...prev, [key]: { key: cur.key, dir: cur.dir === 'asc' ? 'desc' : 'asc' } };
+    });
   }
 
   function toggleCompareSelect(id: string) {
@@ -528,9 +531,9 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
               group={g}
               isOpen={isGroupOpen(g.key, idx)}
               onToggle={() => toggleGroup(g.key, isGroupOpen(g.key, idx))}
-              sort={getSort(g.key)}
+              sort={getSort(g.key, g.examType)}
               onSortChange={(k, dir) => setSort(g.key, k, dir)}
-              onDirToggle={() => toggleDir(g.key)}
+              onDirToggle={() => toggleDir(g.key, g.examType)}
               compareMode={compareMode}
               selectedCompareIds={selectedCompareIds}
               onToggleCompare={toggleCompareSelect}
@@ -774,6 +777,7 @@ function ExamGroupCard({
       const cmp = typeof va === 'string' || typeof vb === 'string'
         ? String(va).localeCompare(String(vb), 'tr')
         : (va as number) - (vb as number);
+      if (cmp === 0 && sort.key !== 'net') return (Number(b.net_score) || 0) - (Number(a.net_score) || 0); // eşitlikte net
       return sort.dir === 'asc' ? cmp : -cmp;
     });
     return rows;

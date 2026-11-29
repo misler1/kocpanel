@@ -5,19 +5,25 @@ import { useExamFilter } from '@/lib/exam-filter-context';
 import { IconChevronDown, IconBuilding, IconCalendar } from '@tabler/icons-react';
 import { InternToggle } from '@/components/layout/InternToggle';
 
+// Sol menüdeki filtreler. Yalnızca seçenek varsa görünür:
+// tek kurum/dönem varsa açılır liste yerine adı yazar; LGS/YKS düğmeleri yalnızca iki türde de öğrenci varsa;
+// YKS alt türleri (SAY, SÖZ…) yalnızca birden fazla alanda öğrenci varsa.
 export function ExamFilterBar() {
   const {
-    examGroup, yksTrack, setExamGroup, setYksTrack,
+    examGroup, yksTrack, setExamGroup, setYksTrack, availableGroups, availableYksTracks,
     kurum, setKurum, availableKurumlar,
     donem, setDonem, availableDonemler,
   } = useExamFilter();
 
-  const yksSubTracks: { value: 'YKS_SAY' | 'YKS_SOZ' | 'YKS_EA' | 'YKS_DIL'; label: string }[] = [
+  const yksSubTracks = ([
     { value: 'YKS_SAY', label: 'SAY' },
     { value: 'YKS_SOZ', label: 'SÖZ' },
     { value: 'YKS_EA', label: 'EA' },
     { value: 'YKS_DIL', label: 'DİL' },
-  ];
+  ] as const).filter((t) => availableYksTracks.includes(t.value));
+  const showGroups = availableGroups.length > 1;
+  // İki tür varsa YKS seçilince, yalnızca YKS varsa her zaman alt türler
+  const showSubTracks = yksSubTracks.length > 1 && (showGroups ? examGroup === 'YKS' : availableGroups[0] === 'YKS');
 
   return (
     <div className="mb-3 space-y-2 border-b border-white/15 pb-3">
@@ -41,25 +47,27 @@ export function ExamFilterBar() {
         />
       </div>
 
-      {/* 3) Sınav türü: her zaman görünür */}
-      <div className="flex gap-1.5">
-        {(['LGS', 'YKS'] as const).map((g) => (
-          <button
-            key={g}
-            onClick={() => setExamGroup(examGroup === g ? null : g)}
-            className={`flex-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-              examGroup === g
-                ? 'bg-white font-semibold text-[#1B4A8A]'
-                : 'border border-white/15 bg-white/10 text-white/75 hover:bg-white/10'
-            }`}
-          >
-            {g}
-          </button>
-        ))}
-      </div>
+      {/* 3) Sınav türü: yalnızca hem LGS hem YKS öğrencisi varsa */}
+      {showGroups && (
+        <div className="flex gap-1.5">
+          {(['LGS', 'YKS'] as const).map((g) => (
+            <button
+              key={g}
+              onClick={() => setExamGroup(examGroup === g ? null : g)}
+              className={`flex-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                examGroup === g
+                  ? 'bg-white font-semibold text-[#1B4A8A]'
+                  : 'border border-white/15 bg-white/10 text-white/75 hover:bg-white/10'
+              }`}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {/* 4) YKS seçilince alt türler */}
-      {examGroup === 'YKS' && (
+      {/* 4) YKS alt türleri */}
+      {showSubTracks && (
         <div className="flex flex-wrap gap-1">
           {yksSubTracks.map((t) => (
             <button
@@ -107,6 +115,16 @@ function Dropdown({
   }, []);
 
   if (options.length === 0) return null;
+
+  // Tek seçenek: seçim gerekmez, yalnızca adı yazar
+  if (options.length === 1) {
+    return (
+      <div className="flex items-center gap-1.5 truncate px-1 py-1 text-xs font-medium text-white/85" title={`${label}: ${options[0]}`}>
+        {icon}
+        <span className="truncate">{options[0]}</span>
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} className="relative">

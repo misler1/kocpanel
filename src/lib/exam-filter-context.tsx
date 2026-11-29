@@ -54,6 +54,8 @@ interface ExamFilterContextType {
   setExamGroup: (g: ExamGroup) => void;
   setYksTrack: (t: YksTrack) => void;
   availableGroups: ExamGroup[];
+  /** Öğrencilerde bulunan YKS alanları (SAY, SÖZ…) */
+  availableYksTracks: string[];
 
   kurum: string | null;
   setKurum: (k: string | null) => void;
@@ -75,6 +77,7 @@ const ExamFilterContext = createContext<ExamFilterContextType>({
   setExamGroup: () => {},
   setYksTrack: () => {},
   availableGroups: [],
+  availableYksTracks: [],
   kurum: null,
   setKurum: () => {},
   availableKurumlar: [],
@@ -259,6 +262,11 @@ export function ExamFilterProvider({ children }: { children: ReactNode }) {
     return g;
   }, [allStudents]);
 
+  const availableYksTracks = useMemo(
+    () => Array.from(new Set(allStudents.map((s) => s.track).filter((t): t is string => !!t && t.startsWith('YKS_')))),
+    [allStudents],
+  );
+
   const availableKurumlar = useMemo(() => {
     const set = new Set<string>();
     allStudents.forEach((s) => { if (s.kurum?.trim()) set.add(s.kurum.trim()); });
@@ -332,7 +340,7 @@ export function ExamFilterProvider({ children }: { children: ReactNode }) {
   return (
     <ExamFilterContext.Provider value={{
       examGroup, yksTrack, setExamGroup, setYksTrack,
-      availableGroups,
+      availableGroups, availableYksTracks,
       kurum, setKurum, availableKurumlar, getSinifOnerileri,
       donem, setDonem, availableDonemler,
       filteredStudentCount,
