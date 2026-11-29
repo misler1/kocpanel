@@ -257,6 +257,7 @@ function Settings({ settings, call }: { settings: BillingSettings; call: Call })
     yearly_discount: String(settings.yearly_discount), trial_days: String(settings.trial_days), grace_days: String(settings.grace_days),
     bank_name: settings.bank_name ?? '', account_name: settings.account_name ?? '', iban: settings.iban ?? '',
   });
+  const [autoApprove, setAutoApprove] = useState(settings.auto_approve ?? true);
   const [saved, setSaved] = useState(false);
 
   async function save() {
@@ -267,6 +268,7 @@ function Settings({ settings, call }: { settings: BillingSettings; call: Call })
     const ok = await call('billing_admin_settings', { p: {
       tiers: sortTiers(t), org_discounts: d, yearly_discount: Number(f.yearly_discount) || 0,
       trial_days: Number(f.trial_days) || 0, grace_days: Number(f.grace_days) || 0,
+      ...(settings.auto_approve !== undefined ? { auto_approve: autoApprove } : {}),
       bank_name: f.bank_name, account_name: f.account_name, iban: f.iban,
     } });
     if (ok) { setSaved(true); setTimeout(() => setSaved(false), 2000); }
@@ -306,6 +308,13 @@ function Settings({ settings, call }: { settings: BillingSettings; call: Call })
         <label>Deneme süresi (gün) <input type="number" value={f.trial_days} onChange={(e) => setF({ ...f, trial_days: e.target.value })} className={`${input} w-20`} /></label>
         <label>Görüntüleme süresi (gün) <input type="number" value={f.grace_days} onChange={(e) => setF({ ...f, grace_days: e.target.value })} className={`${input} w-20`} /></label>
       </div>
+      {settings.auto_approve !== undefined && (
+        <label className="flex items-start gap-2">
+          <input type="checkbox" checked={autoApprove} onChange={(e) => setAutoApprove(e.target.checked)} className="mt-0.5 h-4 w-4" />
+          <span><b>Yeni koçları kendiliğinden onayla</b> (deneme süresi hemen başlar). Şüpheli kayıtlar (adda rakam/bağlantı, geçici e-posta,
+            1 saatte çok kayıt) yine onayınıza düşer. Kapatılırsa her yeni koç onay bekler.</span>
+        </label>
+      )}
       <div className="grid gap-2 sm:grid-cols-3">
         <input value={f.bank_name} onChange={(e) => setF({ ...f, bank_name: e.target.value })} placeholder="Banka adı" className={input} />
         <input value={f.account_name} onChange={(e) => setF({ ...f, account_name: e.target.value })} placeholder="Alıcı adı" className={input} />

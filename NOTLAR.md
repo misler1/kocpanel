@@ -42,6 +42,7 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 | `abonelik.sql` | Abonelik ve havale/EFT ödemesi: paketler, deneme süresi, salt okunur dönem, kurumsal abonelik, yönetici onayı; mevcut bütün koçlar ücretsiz/süresiz işaretlenir (notifications.sql'den sonra) | ✅ Çalıştırıldı (28 Kasım 2026) |
 | `geri_bildirim.sql` | "Bize bildir": ana sayfadan sorun/öneri/mesaj; yöneticiye zil bildirimi, Ayarlar > Geri bildirimler listesi, "Çözüldü" deyince bildirene bildirim (notifications.sql'den sonra) | ✅ Çalıştırıldı (28 Kasım 2026) |
 | `geri_bildirim_foto.sql` | "Bize bildir"e en fazla 3 fotoğraf / ekran görüntüsü (kapalı depo "geri-bildirim-fotolari", /api/geri-bildirim/foto; geri_bildirim.sql'den sonra) | ✅ Çalıştırıldı (28 Kasım 2026) |
+| `koc_kayit_davet.sql` | Yeni koç kendiliğinden onaylanır, deneme hemen başlar (şüpheli kayıt onaya düşer; Abonelikler > Fiyatlar ve banka'dan kapatılır); kurum davet bağlantısı (abonelik.sql'den sonra) | ⏳ Çalıştırılacak |
 
 `exam_self_analysis.sql`, `student_exam_entry.sql`'den **sonra** çalıştırılmalı.
 `daily_entry_pages.sql`, `belletmen_gunluk.sql`'den; `student_reports.sql`, `push_notifications.sql`'den **sonra** çalıştırılmalı.
@@ -51,6 +52,13 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 ---
 
 ## 2. Tamamlananlar (yayında)
+
+### Satışa hazırlık: anında deneme, kurum daveti, ilk adımlar, sıralama (29 Kasım)
+- **Anında deneme** (`koc_kayit_davet.sql`): yeni koç/öğretmen kaydı kendiliğinden onaylanır (hoş geldiniz mesajı/e-postası gider), ilk girişte deneme başlar. Şüpheli kayıt (ad soyad eksik, adda rakam/bağlantı, geçici e-posta, 1 saatte 10'dan fazla kayıt) onaya düşer; yöneticiye her durumda bildirim. Ayar: billing_settings.auto_approve.
+- **Kurum daveti:** kurumu yöneten koç /abonelik'te davet bağlantısı (kopyala/yenile) ve kurumdaki koçlar (çıkar). /kayit?davet=KOD ile kaydolan koç kuruma bağlanır (davetle gelen kayıt onaylanır); hesabı olan koç bağlantıyı açınca /abonelik'te "Kuruma katıl". Koç sınırı kontrol edilir; kurumdan çıkarılan koç kendi aboneliğine döner (salt okunur başlar).
+- **İlk adımlar** kartı (ana sayfa, yalnızca deneme sürümündeki koç): öğrenci ekle → program → deneme → görüşme; tamamlananlar işaretlenir, Gizle (tarayıcıda saklanır). `src/app/anasayfa/IlkAdimlar.tsx`.
+- **Öğrenci silinince** görüşme fotoğrafları da depodan silinir (`/api/ogrenciler/sil`; koç hesabını silerse öğrencilerininki de).
+- **Başlık tıklayarak sıralama:** Görüşme kayıtları, Öğrenciler, ana sayfa öğrenci tablosu, Çalışılan konular, Denemeler tablosu (ortak `src/components/SortHeader.tsx`).
 
 ### KVKK ve yasal metinler (28 Kasım)
 - Sayfalar (giriş gerektirmez, alt bilgide "Yasal"): /kvkk (aydınlatma metni), /acik-riza, /gizlilik (gizlilik ve çerez), /kullanim-kosullari (abonelik, deneme, salt okunur dönem, iade yer tutucusu).

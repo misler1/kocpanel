@@ -12,6 +12,7 @@ import {
 import { useExamFilter } from '@/lib/exam-filter-context';
 import { CoachFeedCard } from '@/components/feed/CoachFeedCard';
 import { FeedbackButton } from '@/components/FeedbackButton';
+import { IlkAdimlar } from './IlkAdimlar';
 import { SortHeader, nextSort, cmpNum, type SortDir, type SortState } from '@/components/SortHeader';
 import { avatarColor, initials, trackPill } from '@/lib/ui-colors';
 
@@ -87,7 +88,7 @@ const THEMES = {
   violet: { card: 'from-violet-50 to-white border-violet-100', chip: 'bg-violet-500', text: 'text-violet-700', ring: 'ring-violet-400' },
 } as const;
 
-export function AnasayfaClient({ firstName, today, students, weekMeetings, pendingExams, planRequests, registrations, isAdmin }: {
+export function AnasayfaClient({ firstName, today, students, weekMeetings, pendingExams, planRequests, registrations, isAdmin, showGuide = false }: {
   firstName: string;
   today: string;
   students: DashStudent[];
@@ -96,6 +97,7 @@ export function AnasayfaClient({ firstName, today, students, weekMeetings, pendi
   planRequests: number;
   registrations: number;
   isAdmin: boolean;
+  showGuide?: boolean;
 }) {
   const router = useRouter();
   const { matchesFilter } = useExamFilter();
@@ -168,6 +170,14 @@ export function AnasayfaClient({ firstName, today, students, weekMeetings, pendi
           </div>
         </div>
       </div>
+
+      {/* Yeni koç: ilk adımlar (hepsi tamamsa görünmez) */}
+      {showGuide && <IlkAdimlar
+        hasStudent={students.length > 0}
+        hasProgram={students.some((s) => !!s.program)}
+        hasExam={students.some((s) => !!s.lastExam)}
+        hasMeeting={students.some((s) => s.lastMeetingDays !== null)}
+      />}
 
       {/* Onay bekleyen işler */}
       {(planRequests > 0 || registrations > 0) && (

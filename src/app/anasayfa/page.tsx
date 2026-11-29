@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
-import { getRequestUser, getRequestScope } from '@/lib/supabase/request-cache';
+import { getRequestUser, getRequestScope, getRequestBilling } from '@/lib/supabase/request-cache';
 import { applyStudentScope } from '@/lib/effective-coach';
 import { fetchChunkedByIds } from '@/lib/chunked-in';
 import { activeDays, shiftDay, trDate } from '@/lib/student-motivation';
@@ -176,6 +176,8 @@ export default async function AnasayfaPage() {
       planRequests={planReqs.count ?? 0}
       registrations={regs.count ?? 0}
       isAdmin={!!profile?.is_admin}
+      // İlk adımlar kartı yalnızca deneme sürümündeki (yeni) koçlarda
+      showGuide={(await getRequestBilling())?.state === 'trial'}
     />
   );
 }

@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { removeStudentPhotos } from '@/lib/meeting-photos';
 
 // Hesabımı sil. Body: { confirm: 'Sil' }
 // * Koç / öğretmen: giriş hesabı silinir; profil ve koçun öğrencileri bağlı tüm kayıtlarıyla (görüşme, deneme,
@@ -47,6 +48,13 @@ export async function POST(request: Request) {
     }
   }
 
+  // Silinecek öğrenciler (görüşme fotoğrafları silme başarılı olursa depodan da silinir)
+  const deletedStudentIds: string[] = [];
+  if (!isIntern && !isStudentOrParent) {
+    const { data: st } = await admin.from('students').select('id').eq('coach_id', user.id).limit(10000);
+    deletedStudentIds.push(...((st ?? []) as any[]).map((s) => s.id));
+  }
+
   // Asıl silme: giriş hesabı → profil → (koçsa) öğrenciler ve kayıtları, tek işlemde
   const { error: delErr } = await admin.auth.admin.deleteUser(user.id);
   if (delErr) {
@@ -75,6 +83,13 @@ export async function POST(request: Request) {
     if (error) leftovers.push(pid);
   }
   if (leftovers.length) console.error('Hesap silme: silinemeyen bağlı hesaplar', leftovers.length);
+
+  // Gerçekten silinen öğrencilerin görüşme fotoğrafları depodan da silinir
+  if (deletedStudentIds.length) {
+    const { data: still } = await admin.from('students').select('id').in('id', deletedStudentIds.slice(0, 1000));
+    const left = new Set(((still ?? []) as any[]).map((s) => s.id));
+    await removeStudentPhotos(admin, deletedStudentIds.filter((id) => !left.has(id))).catch(() => {});
+  }
 
   await supabase.auth.signOut().catch(() => {});
   return NextResponse.json({ ok: true });

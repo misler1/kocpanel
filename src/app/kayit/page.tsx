@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -26,6 +26,17 @@ export default function KayitPage() {
   const [loading, setLoading] = useState(false);
   const [terms, setTerms] = useState(false);
   const [consent, setConsent] = useState(false);
+  // Kurum daveti (kayit?davet=KOD, supabase/koc_kayit_davet.sql): kayıttan sonra koç kuruma bağlanır
+  const [invite, setInvite] = useState<{ code: string; name: string; full: boolean } | null>(null);
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get('davet');
+    if (!code) return;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (supabase as any).rpc('org_invite_info', { p_code: code }).then(({ data }: any) => {
+      if (data?.name) setInvite({ code, name: data.name, full: !!data.full });
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -58,6 +69,12 @@ export default function KayitPage() {
       return;
     }
 
+    if (invite && role !== 'veli') {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error: joinErr } = await (supabase as any).rpc('billing_join_org', { p_code: invite.code });
+      if (joinErr) window.alert('Hesabınız oluşturuldu ama kuruma bağlanamadı: ' + joinErr.message);
+    }
+
     router.push('/anasayfa');
     router.refresh();
   }
@@ -71,6 +88,13 @@ export default function KayitPage() {
 
         <h2 className="mb-1 text-xl font-semibold text-[var(--ink)]">Hesap oluştur</h2>
         <p className="mb-6 text-sm text-[var(--ink-muted)]">Bilgilerinizi girerek hesabınızı oluşturun.</p>
+        {invite && (
+          <p className={`mb-4 rounded-lg px-3 py-2 text-[13px] ${invite.full ? 'bg-amber-50 text-amber-900' : 'bg-emerald-50 text-emerald-900'}`}>
+            {invite.full
+              ? `${invite.name} kurumunun koç sınırı dolu; kayıt olabilirsiniz ama kuruma bağlanamazsınız.`
+              : <><b>{invite.name}</b> kurumuna davet edildiniz. Kayıt olunca kurumun aboneliğiyle hemen kullanmaya başlarsınız.</>}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

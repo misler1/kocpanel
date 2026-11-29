@@ -5,7 +5,7 @@ export type Tier = { max: number | null; price: number };
 export type OrgDiscount = { min: number; pct: number };
 export type BillingSettings = {
   tiers: Tier[]; yearly_discount: number; org_discounts: OrgDiscount[];
-  trial_days: number; grace_days: number; bank_name: string | null; account_name: string | null; iban: string | null;
+  trial_days: number; grace_days: number; auto_approve?: boolean; bank_name: string | null; account_name: string | null; iban: string | null;
 };
 export type BillingState = 'free' | 'trial' | 'paid' | 'grace' | 'locked';
 export type MyBilling = {

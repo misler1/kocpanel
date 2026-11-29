@@ -20,3 +20,15 @@ export function studentOfPath(path: string | null): string | null {
   return m ? m[1] : null;
 }
 
+/** Öğrencinin bütün görüşme fotoğraflarını depodan siler (öğrenci ya da koç hesabı silinirken). admin: service role istemcisi */
+export async function removeStudentPhotos(admin: any, studentIds: string[]) {
+  for (const sid of studentIds) {
+    if (!/^[0-9a-f-]{36}$/.test(sid)) continue;
+    for (;;) {
+      const { data, error } = await admin.storage.from(BUCKET).list(sid, { limit: 100 });
+      if (error || !data?.length) break;
+      const { error: rmErr } = await admin.storage.from(BUCKET).remove(data.map((f: any) => `${sid}/${f.name}`));
+      if (rmErr || data.length < 100) break;
+    }
+  }
+}

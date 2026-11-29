@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { IconCopy, IconCheck, IconDownload, IconUsers, IconBuilding } from '@tabler/icons-react';
 import { createClient } from '@/lib/supabase/client';
+import { KurumDaveti } from './KurumDaveti';
 import {
   billingPrice, sortTiers, tierLabel, fmtTL, fmtDate, daysLeft, STATE_LABEL,
   type BillingSettings, type MyBilling,
@@ -98,6 +99,9 @@ export function AbonelikClient({ billing, settings, payments }: { billing: MyBil
           {inOrg && !billing.org?.is_owner && <p className="text-[12.5px] text-gray-500">Aboneliğiniz kurumunuz tarafından ödeniyor.</p>}
         </div>
       </section>
+
+      {/* Kurum daveti: davetle gelen koç için "Kuruma katıl", kurumu yöneten koç için davet bağlantısı */}
+      <KurumDaveti billing={billing} />
 
       {/* Onay bekleyen bildirim */}
       {billing.pending && (

@@ -133,7 +133,10 @@ export async function middleware(request: NextRequest) {
     // Giriş yapmış kullanıcı giriş/kayıt sayfasına gelirse rolüne göre yönlendir
     if (isAuthPage && !isResetPage) {
       const url = request.nextUrl.clone();
-      url.pathname = isStudent ? '/ogrenci' : isParent ? '/veli' : '/anasayfa';
+      const davet = request.nextUrl.searchParams.get('davet');
+      // Hesabı olan koç kurum davet bağlantısını açtı: Abonelik sayfasında "Kuruma katıl"
+      url.pathname = isStudent ? '/ogrenci' : isParent ? '/veli' : davet ? '/abonelik' : '/anasayfa';
+      url.search = davet && !isStudent && !isParent ? `?davet=${encodeURIComponent(davet)}` : '';
       return NextResponse.redirect(url);
     }
 

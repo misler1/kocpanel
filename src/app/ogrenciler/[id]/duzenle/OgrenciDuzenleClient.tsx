@@ -304,8 +304,16 @@ export function OgrenciDuzenleClient({ student, staffMode = false }: { student: 
 
   async function handleDelete() {
     setDeleting(true);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase.from('students') as any).delete().eq('id', student.id);
+    // Sunucuda silinir; görüşme defter fotoğrafları da depodan silinir
+    const res = await fetch('/api/ogrenciler/sil', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentId: student.id }),
+    });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      setError(j.error ?? 'Öğrenci silinemedi.');
+      setDeleting(false);
+      return;
+    }
     router.push('/ogrenciler');
     router.refresh();
   }
