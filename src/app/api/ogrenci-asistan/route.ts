@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createClient } from '@/lib/supabase/server';
+import { rateLimit } from '@/lib/spam-guard';
 import { buildStudentContext, runAssistant, type AssistantKind } from '@/lib/ai/studentAssistant';
 
 // Öğrenci detayı > Yapay zeka asistanı: haftalık öneri / program taslağı / görüşme hazırlığı.
@@ -16,6 +17,10 @@ export async function POST(req: Request) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return Response.json({ error: 'Oturum bulunamadı.' }, { status: 401 });
+    // Yapay zekâ maliyeti: kullanıcı başına saatte en fazla 40 istek
+    if (!rateLimit(`ai-asistan:${user.id}`, 40, 60 * 60 * 1000)) {
+      return Response.json({ error: 'Çok fazla istek yapıldı. Lütfen biraz sonra tekrar deneyin.' }, { status: 429 });
+    }
 
     const db = supabase as any;
     const { data: student } = await db.from('students')

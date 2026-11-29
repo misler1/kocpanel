@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { BUCKET, canSeeStudent, studentOfPath } from '@/lib/meeting-photos';
 import { readImageText } from '@/lib/ai/llm';
+import { rateLimit, clientIp } from '@/lib/spam-guard';
 
 // Defter fotoğrafındaki el yazısını metne çevirir (Gemini). Body: { path }. Sonuç görüşme notlarına eklenir; koç kontrol eder.
 export const maxDuration = 120; // el yazısı okuma uzun sürebilir
@@ -20,6 +21,10 @@ export async function POST(req: Request) {
   const path = typeof body?.path === 'string' ? body.path : null;
   const sid = studentOfPath(path);
   if (!sid || !(await canSeeStudent(sid))) return NextResponse.json({ error: 'Fotoğraf bulunamadı' }, { status: 404 });
+  // Yapay zekâ maliyeti: aynı bağlantıdan saatte en fazla 60 okuma
+  if (!rateLimit(`ai-oku:${clientIp(req)}`, 60, 60 * 60 * 1000)) {
+    return NextResponse.json({ error: 'Çok fazla istek yapıldı. Lütfen biraz sonra tekrar deneyin.' }, { status: 429 });
+  }
 
   const { data: file, error } = await createAdminClient().storage.from(BUCKET).download(path!);
   if (error || !file) return NextResponse.json({ error: 'Fotoğraf bulunamadı' }, { status: 404 });

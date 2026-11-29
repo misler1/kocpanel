@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createClient } from '@/lib/supabase/server';
+import { rateLimit } from '@/lib/spam-guard';
 import { analyzeExams, MAX_ANALYSIS_EXAMS, type StudentExamGroup, type StudyInput } from '@/lib/groq/examAnalysis';
 
 // Yapay zekâ yanıtı uzun sürebilir (çok deneme + kazanım tablosu); Gemini takılırsa Groq'a geçecek süre kalsın
@@ -24,6 +25,10 @@ export async function POST(req: Request) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return Response.json({ error: 'Oturum bulunamadı.' }, { status: 401 });
+    // Yapay zekâ maliyeti: kullanıcı başına saatte en fazla 40 analiz
+    if (!rateLimit(`ai-analiz:${user.id}`, 40, 60 * 60 * 1000)) {
+      return Response.json({ error: 'Çok fazla analiz istendi. Lütfen biraz sonra tekrar deneyin.' }, { status: 429 });
+    }
 
     const { data: exams, error: examsError } = await (supabase as any)
       .from('exams')
