@@ -115,8 +115,8 @@ export function InternToggle() {
   }
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5">
-      <span className="truncate text-xs text-white/80">Stajyerlerin öğrencileri</span>
+    <div className="flex h-9 items-center justify-between gap-2 rounded-lg border border-white/15 bg-white/10 px-3">
+      <span className="truncate text-[12.5px] font-medium text-white/85">Stajyerlerin öğrencileri</span>
       <button
         type="button"
         role="switch"

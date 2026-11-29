@@ -26,11 +26,11 @@ export function ExamFilterBar() {
   const showSubTracks = yksSubTracks.length > 1 && (showGroups ? examGroup === 'YKS' : availableGroups[0] === 'YKS');
 
   return (
-    <div className="mb-3 space-y-2 border-b border-white/15 pb-3">
+    <div className="mb-3 flex flex-col gap-2 border-b border-white/15 pb-4">
       {/* 1) Kurum  2) Dönem */}
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Dropdown
-          icon={<IconBuilding size={13} />}
+          icon={<IconBuilding size={15} />}
           label="Kurum"
           value={kurum}
           allLabel="Tüm kurumlar"
@@ -38,7 +38,7 @@ export function ExamFilterBar() {
           onChange={setKurum}
         />
         <Dropdown
-          icon={<IconCalendar size={13} />}
+          icon={<IconCalendar size={15} />}
           label="Dönem"
           value={donem}
           allLabel="Tüm dönemler"
@@ -49,15 +49,15 @@ export function ExamFilterBar() {
 
       {/* 3) Sınav türü: yalnızca hem LGS hem YKS öğrencisi varsa */}
       {showGroups && (
-        <div className="flex gap-1.5">
+        <div className="grid grid-cols-2 gap-2">
           {(['LGS', 'YKS'] as const).map((g) => (
             <button
               key={g}
               onClick={() => setExamGroup(examGroup === g ? null : g)}
-              className={`flex-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`h-9 rounded-lg border text-[12.5px] font-semibold transition-colors ${
                 examGroup === g
-                  ? 'bg-white font-semibold text-[#1B4A8A]'
-                  : 'border border-white/15 bg-white/10 text-white/75 hover:bg-white/10'
+                  ? 'border-white bg-white text-[#1B4A8A]'
+                  : 'border-white/15 bg-white/10 text-white/85 hover:bg-white/15'
               }`}
             >
               {g}
@@ -68,15 +68,15 @@ export function ExamFilterBar() {
 
       {/* 4) YKS alt türleri */}
       {showSubTracks && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex gap-1.5">
           {yksSubTracks.map((t) => (
             <button
               key={t.value}
               onClick={() => setYksTrack(yksTrack === t.value ? null : t.value)}
-              className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
+              className={`h-8 flex-1 rounded-md border text-[11.5px] font-semibold transition-colors ${
                 yksTrack === t.value
-                  ? 'border-white/40 bg-white/25 text-white'
-                  : 'border-white/15 bg-white/10 text-white/70 hover:bg-white/10'
+                  ? 'border-white/50 bg-white/25 text-white'
+                  : 'border-white/15 bg-white/10 text-white/75 hover:bg-white/15'
               }`}
             >
               {t.label}
@@ -92,6 +92,8 @@ export function ExamFilterBar() {
 }
 
 // ─── Küçük dropdown bileşeni ───────────────────────────────────
+// Bütün filtre satırları aynı yükseklik, kutu ve yazı boyutunda (sol menü hizası)
+const ROW = 'flex h-9 items-center justify-between gap-2 rounded-lg border px-3 text-[12.5px] font-medium transition-colors';
 
 function Dropdown({
   icon, label, value, allLabel, options, onChange,
@@ -116,12 +118,14 @@ function Dropdown({
 
   if (options.length === 0) return null;
 
-  // Tek seçenek: seçim gerekmez, yalnızca adı yazar
+  // Tek seçenek: seçim gerekmez, aynı kutuda yalnızca adı yazar (ok işareti yok)
   if (options.length === 1) {
     return (
-      <div className="flex items-center gap-1.5 truncate px-1 py-1 text-xs font-medium text-white/85" title={`${label}: ${options[0]}`}>
-        {icon}
-        <span className="truncate">{options[0]}</span>
+      <div className={`${ROW} cursor-default border-white/10 bg-white/[0.06] text-white/85`} title={`${label}: ${options[0]}`}>
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="flex-shrink-0 text-white/60">{icon}</span>
+          <span className="truncate">{options[0]}</span>
+        </span>
       </div>
     );
   }
@@ -130,17 +134,17 @@ function Dropdown({
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs text-white/70 transition-colors hover:bg-white/10"
+        className={`${ROW} w-full border-white/15 bg-white/10 text-white/85 hover:bg-white/15`}
       >
-        <span className="flex items-center gap-1.5 truncate">
-          {icon}
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="flex-shrink-0 text-white/60">{icon}</span>
           <span className="truncate">{value ?? allLabel}</span>
         </span>
-        <IconChevronDown size={12} className={`flex-shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <IconChevronDown size={14} className={`flex-shrink-0 text-white/60 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="absolute left-0 top-8 z-50 w-full min-w-[160px] rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 shadow-lg">
+        <div className="absolute left-0 top-10 z-50 w-full min-w-[160px] rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 shadow-lg">
           <div className="mb-0.5 px-2 py-1 text-[11px] font-medium text-[var(--ink-muted)]">{label}</div>
           <button
             onClick={() => { onChange(null); setOpen(false); }}
