@@ -53,7 +53,7 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 
 ## 2. Tamamlananlar (yayında)
 
-### Güvenlik incelemesi (30 Kasım) — `guvenlik_duzeltme.sql` (çalıştırıldı) + `guvenlik_duzeltme_2.sql` (ÇALIŞTIRILACAK)
+### Güvenlik incelemesi (30 Kasım) — `guvenlik_duzeltme.sql` (çalıştırıldı) + `guvenlik_duzeltme_2.sql` (çalıştırıldı)
 - **Yeni RPC kuralı:** giriş yapmış kullanıcının çağırabileceği yetkili fonksiyonlar `guvenlik_duzeltme_2.sql` içindeki izin listesinde; yeni RPC eklenince kendi dosyasında `grant execute ... to authenticated` yazılmalı (iç fonksiyonlara asla).
 - Kod: Next.js 16.4.6, xlsx 0.20.3 (npm audit 0), güvenlik başlıkları (next.config.ts), yapay zekâ adreslerine saatlik sınır.
 - Veritabanı: anket yanıtları (ad/telefon) herkese açıktı → yalnızca anket sahibi koç okur; anket formu yanıt kimliğini tarayıcıda üretir (geri okumaz). Ziyaretçinin (anon) tablo yetkileri kalktı (yalnızca anket formu); yetkili fonksiyonlar ziyaretçiye kapalı (açık: `org_invite_info`); tetikleyici fonksiyonları elle çağrılamaz; yeni tablo/fonksiyon ziyaretçiye kendiliğinden açılmaz (yeni herkese açık şey eklenirse `grant ... to anon` açıkça yazılmalı); search_path sabitlendi.
