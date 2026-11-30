@@ -13,6 +13,7 @@ import {
   IconArrowForwardUp, IconClearFormatting, IconSeparatorHorizontal, IconHighlight,
 } from '@tabler/icons-react';
 import { MediaPicker } from './MediaPicker';
+import { ImageCropper } from './ImageCropper';
 import { Field } from './fields';
 
 // Zengin metin düzenleyici (TipTap): başlık, kalın/italik/altı çizili, renk, vurgu, yazı boyutu, hizalama,
@@ -61,7 +62,7 @@ function Btn({ on, onClick, title, children, disabled }: { on?: boolean; onClick
   );
 }
 
-function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
+function Toolbar({ editor, onImage, onCrop }: { editor: Editor; onImage: () => void; onCrop: (src: string) => void }) {
   const s = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -75,6 +76,7 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
       image: e.isActive('image'),
       imgSize: (e.getAttributes('image').size as string) ?? '100%',
       imgAlign: (e.getAttributes('image').align as string) ?? 'center',
+      imgSrc: (e.getAttributes('image').src as string) ?? '',
     }),
   });
   const c = () => editor.chain().focus();
@@ -148,6 +150,9 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
               onClick={() => c().updateAttributes('image', { align: a.v }).run()}
               className={`rounded-md px-2 py-0.5 ${s.imgAlign === a.v ? 'bg-sky-700 text-white' : 'hover:bg-sky-100'}`}>{a.l}</button>
           ))}
+          <span className="mx-1 h-4 w-px bg-sky-200" />
+          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => s.imgSrc && onCrop(s.imgSrc)}
+            className="rounded-md px-2 py-0.5 hover:bg-sky-100">Kırp</button>
         </div>
       )}
       <span className="mx-1 h-5 w-px bg-gray-200" />
@@ -160,6 +165,7 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
 
 export function RichTextEditor({ label, value, onChange }: { label: string; value: string; onChange: (html: string) => void }) {
   const [picker, setPicker] = useState(false);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -181,10 +187,14 @@ export function RichTextEditor({ label, value, onChange }: { label: string; valu
   return (
     <Field label={label}>
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white focus-within:border-[var(--accent)]">
-        {editor ? <Toolbar editor={editor} onImage={() => setPicker(true)} /> : <div className="h-10 border-b border-gray-200" />}
+        {editor ? <Toolbar editor={editor} onImage={() => setPicker(true)} onCrop={setCropSrc} /> : <div className="h-10 border-b border-gray-200" />}
         <EditorContent editor={editor} />
       </div>
       <MediaPicker open={picker} onClose={() => setPicker(false)} onPick={(url) => editor?.chain().focus().setImage({ src: url }).run()} />
+      {cropSrc && (
+        <ImageCropper src={cropSrc} onClose={() => setCropSrc(null)}
+          onDone={(url) => editor?.chain().focus().updateAttributes('image', { src: url }).run()} />
+      )}
     </Field>
   );
 }

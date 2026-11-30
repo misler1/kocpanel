@@ -1,7 +1,7 @@
 'use client';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   IconPalette, IconLayoutNavbar, IconLayoutBottombar, IconHome, IconPhoto, IconDeviceFloppy, IconEye, IconWorldUpload,
   IconHistory, IconRestore, IconX, IconExternalLink,
@@ -33,6 +33,7 @@ export function SiteEditorClient() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [revision, setRevision] = useState(0); // geçmişten yüklenince düzenleyiciler yeniden kurulur
   const [history, setHistory] = useState<any[] | null>(null);
+  const focusSection = useRef<string | null>(null); // önizleme, ana sayfada en son düzenlenen bölüme kayar
 
   const load = useCallback(async () => {
     const res = await fetch('/api/site/icerik');
@@ -93,7 +94,8 @@ export function SiteEditorClient() {
   async function preview() {
     const win = window.open('about:blank', '_blank');
     if (cur?.dirty && !(await post('taslak'))) { win?.close(); return; }
-    if (win) win.location.href = '/api/site/onizleme?yol=/';
+    const path = tab === 'home' && focusSection.current ? `/#bolum-${focusSection.current}` : '/';
+    if (win) win.location.href = `/api/site/onizleme?yol=${encodeURIComponent(path)}`;
     setMsg({ ok: true, text: 'Önizleme yeni sekmede açıldı. Önizleme yalnızca sizin tarayıcınızda görünür.' });
   }
   async function publish() {
@@ -145,7 +147,8 @@ export function SiteEditorClient() {
       </div>
 
       {key && cur && (
-        <div className="sticky top-0 z-20 mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-gray-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
+        // Üst çubuğa bitişik yapışır (sayfanın kenar boşluğu kadar yukarıda: -top-4 / -top-6)
+        <div className="sticky -top-4 z-20 mb-4 flex flex-wrap items-center gap-2 rounded-b-2xl border border-t-0 border-gray-200 bg-white px-4 py-3 shadow-sm md:-top-6">
           <div className="mr-auto text-[12.5px] text-gray-500">
             {cur.dirty ? <span className="font-medium text-amber-700">Kaydedilmemiş değişiklik var</span>
               : cur.hasDraft ? <span className="font-medium text-sky-700">Yayınlanmamış taslak var</span>
@@ -165,7 +168,7 @@ export function SiteEditorClient() {
         {tab === 'theme' && <ThemeEditor value={state.theme.value as SiteContentMap['theme']} onChange={(v) => update('theme', v)} />}
         {tab === 'header' && <HeaderEditor value={state.header.value as SiteContentMap['header']} onChange={(v) => update('header', v)} />}
         {tab === 'footer' && <FooterEditor value={state.footer.value as SiteContentMap['footer']} onChange={(v) => update('footer', v)} />}
-        {tab === 'home' && <HomeEditor value={state.home.value as SiteContentMap['home']} onChange={(v) => update('home', v)} />}
+        {tab === 'home' && <HomeEditor value={state.home.value as SiteContentMap['home']} onChange={(v) => update('home', v)} onFocusSection={(id) => { focusSection.current = id; }} />}
         {tab === 'media' && <MediaInline />}
       </div>
 

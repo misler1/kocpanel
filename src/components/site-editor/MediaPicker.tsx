@@ -2,7 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IconPhotoPlus, IconTrash, IconX, IconUpload } from '@tabler/icons-react';
+import { IconPhotoPlus, IconTrash, IconX, IconUpload, IconCrop } from '@tabler/icons-react';
+import { ImageCropper } from './ImageCropper';
 
 type MediaFile = { name: string; url: string; size: number; created_at: string };
 
@@ -11,6 +12,7 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
   const [files, setFiles] = useState<MediaFile[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -72,12 +74,14 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
               </button>
               <div className="flex items-center gap-1 px-2 py-1.5">
                 <span className="min-w-0 flex-1 truncate text-[11px] text-gray-500" title={f.name}>{f.name}</span>
+                <button type="button" onClick={() => setCropSrc(f.url)} aria-label="Kırp" title="Kırp (yeni dosya olarak kaydedilir)" className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700"><IconCrop size={14} /></button>
                 <button type="button" onClick={() => remove(f)} aria-label="Sil" className="rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"><IconTrash size={14} /></button>
               </div>
             </div>
           ))}
         </div>
       </div>
+      {cropSrc && <ImageCropper src={cropSrc} onClose={() => setCropSrc(null)} onDone={() => load()} />}
     </div>
   );
 }

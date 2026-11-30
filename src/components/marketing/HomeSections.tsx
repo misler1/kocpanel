@@ -227,16 +227,18 @@ export function HomeSections({ sections }: { sections: HomeSection[] }) {
     <>
       {arr<HomeSection>(sections).filter((s) => s && !s.hidden).map((s, i) => {
         const key = s.id || `${s.type}-${i}`;
+        let el: React.ReactNode = null;
         switch (s.type) {
-          case 'hero': return <Hero key={key} s={s} />;
-          case 'slider': return <Slider key={key} s={s} />;
-          case 'steps': return <Steps key={key} s={s} />;
-          case 'cards': return <Cards key={key} s={s} />;
-          case 'text': return <TextSection key={key} s={s} />;
-          case 'imageText': return <ImageText key={key} s={s} />;
-          case 'cta': return <Cta key={key} s={s} />;
-          default: return null;
+          case 'hero': el = <Hero s={s} />; break;
+          case 'slider': el = <Slider s={s} />; break;
+          case 'steps': el = <Steps s={s} />; break;
+          case 'cards': el = <Cards s={s} />; break;
+          case 'text': el = <TextSection s={s} />; break;
+          case 'imageText': el = <ImageText s={s} />; break;
+          case 'cta': el = <Cta s={s} />; break;
         }
+        // Bağlantıyla (ve paneldeki önizlemeyle) doğrudan bu bölüme gidilebilsin: /#bolum-<id>
+        return el && <div key={key} id={`bolum-${String(key).replace(/[^\w-]/g, '')}`} className="scroll-mt-24">{el}</div>;
       })}
     </>
   );

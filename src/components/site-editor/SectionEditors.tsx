@@ -252,7 +252,7 @@ function SectionFields({ s, up }: { s: HomeSection; up: (p: Partial<HomeSection>
   }
 }
 
-export function HomeEditor({ value, onChange }: { value: HomeContent; onChange: (v: HomeContent) => void }) {
+export function HomeEditor({ value, onChange, onFocusSection }: { value: HomeContent; onChange: (v: HomeContent) => void; onFocusSection?: (id: string) => void }) {
   const set = (p: Partial<HomeContent>) => onChange({ ...value, ...p });
   const [addType, setAddType] = useState<HomeSectionType>('text');
   const sections = Array.isArray(value.sections) ? value.sections : [];
@@ -260,6 +260,7 @@ export function HomeEditor({ value, onChange }: { value: HomeContent; onChange: 
     <div className="space-y-4">
       <Box title="Bölümler" desc="Ana sayfada yukarıdan aşağı bu sırayla görünür. Okla sırasını değiştirin, gözle gizleyin, açıp içeriğini düzenleyin.">
         <ListEditor<HomeSection> items={sections} onChange={(s) => set({ sections: s })} hideAdd
+          onOpen={(s) => onFocusSection?.(s.id)}
           newItem={() => newHomeSection('text')}
           itemTitle={(s) => `${typeLabel(s.type)}${'title' in s && s.title ? ' · ' + s.title : ''}${s.hidden ? ' (gizli)' : ''}`}
           render={(s, up) => (
@@ -268,14 +269,14 @@ export function HomeEditor({ value, onChange }: { value: HomeContent; onChange: 
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12.5px] font-medium ${s.hidden ? 'bg-amber-50 text-amber-700' : 'bg-gray-100 text-gray-600'}`}>
                 {s.hidden ? <><IconEyeOff size={14} /> Gizli: sitede görünmüyor (göstermek için tıklayın)</> : <><IconEye size={14} /> Görünür (gizlemek için tıklayın)</>}
               </button>
-              <SectionFields s={s} up={up} />
+              <SectionFields s={s} up={(p) => { onFocusSection?.(s.id); up(p); }} />
             </>
           )} />
         <div className="flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4">
           <select value={addType} onChange={(e) => setAddType(e.target.value as HomeSectionType)} className={`${inputCls} max-w-xs`}>
             {SECTION_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}: {t.desc}</option>)}
           </select>
-          <button type="button" onClick={() => set({ sections: [...sections, newHomeSection(addType)] })}
+          <button type="button" onClick={() => { const n = newHomeSection(addType); onFocusSection?.(n.id); set({ sections: [...sections, n] }); }}
             className="flex items-center gap-1 rounded-lg bg-gray-900 px-3 py-2 text-[13px] font-medium text-white">
             <IconPlus size={15} /> Bölüm ekle
           </button>

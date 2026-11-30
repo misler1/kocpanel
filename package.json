@@ -28,6 +28,7 @@
     "pdf-parse": "^1.1.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-easy-crop": "^6.2.5",
     "sanitize-html": "^2.18.2",
     "web-push": "^3.6.7",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"

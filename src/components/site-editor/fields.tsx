@@ -4,6 +4,7 @@
 import { useState, type ReactNode } from 'react';
 import { IconArrowDown, IconArrowUp, IconChevronDown, IconPhoto, IconPlus, IconTrash, IconX } from '@tabler/icons-react';
 import { MediaPicker } from './MediaPicker';
+import { ImageCropper } from './ImageCropper';
 import type { ButtonItem, LinkItem } from '@/lib/site/defaults';
 
 // Web sitesi panelindeki ortak form alanları
@@ -75,6 +76,7 @@ export function ColorInput({ label, hint, value, onChange }: { label: string; hi
 
 export function ImageInput({ label, hint, value, onChange }: { label: string; hint?: string; value: string; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);
+  const [crop, setCrop] = useState(false);
   return (
     <Field label={label} hint={hint}>
       <div className="flex items-center gap-3">
@@ -85,18 +87,22 @@ export function ImageInput({ label, hint, value, onChange }: { label: string; hi
           {value ? 'Değiştir' : 'Görsel seç'}
         </button>
         {value && (
+          <button type="button" onClick={(e) => { e.preventDefault(); setCrop(true); }} className="rounded-lg border border-gray-200 px-3 py-1.5 text-[13px] text-gray-700 hover:bg-gray-50">Kırp</button>
+        )}
+        {value && (
           <button type="button" onClick={(e) => { e.preventDefault(); onChange(''); }} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[12.5px] text-gray-500 hover:bg-gray-50">
             <IconX size={14} /> Kaldır
           </button>
         )}
       </div>
       <MediaPicker open={open} onClose={() => setOpen(false)} onPick={onChange} />
+      {crop && value && <ImageCropper src={value} onClose={() => setCrop(false)} onDone={onChange} />}
     </Field>
   );
 }
 
 /** Sıralanabilir liste: ekle, sil, yukarı/aşağı taşı; her öğe katlanabilir */
-export function ListEditor<T>({ label, items, onChange, newItem, itemTitle, render, addLabel = 'Ekle', max = 50, hideAdd = false }: {
+export function ListEditor<T>({ label, items, onChange, newItem, itemTitle, render, addLabel = 'Ekle', max = 50, hideAdd = false, onOpen }: {
   label?: string;
   items: T[];
   onChange: (items: T[]) => void;
@@ -106,6 +112,7 @@ export function ListEditor<T>({ label, items, onChange, newItem, itemTitle, rend
   addLabel?: string;
   max?: number;
   hideAdd?: boolean;
+  onOpen?: (item: T, i: number) => void;
 }) {
   const list = Array.isArray(items) ? items : [];
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -124,7 +131,7 @@ export function ListEditor<T>({ label, items, onChange, newItem, itemTitle, rend
         {list.map((item, i) => (
           <div key={i} className="rounded-xl border border-gray-200 bg-gray-50/50">
             <div className="flex items-center gap-1 px-3 py-2">
-              <button type="button" onClick={() => setOpenIdx(openIdx === i ? null : i)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+              <button type="button" onClick={() => { if (openIdx !== i) onOpen?.(item, i); setOpenIdx(openIdx === i ? null : i); }} className="flex min-w-0 flex-1 items-center gap-2 text-left">
                 <IconChevronDown size={15} className={`flex-shrink-0 text-gray-400 transition-transform ${openIdx === i ? '' : '-rotate-90'}`} />
                 <span className="truncate text-[13px] font-medium text-gray-800">{itemTitle(item, i) || `#${i + 1}`}</span>
               </button>
