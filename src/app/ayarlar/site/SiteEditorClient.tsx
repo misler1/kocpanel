@@ -117,7 +117,7 @@ export function SiteEditorClient() {
     update(key, merge(key, v.data));
     setRevision((r) => r + 1);
     setHistory(null);
-    setMsg({ ok: true, text: `${fmt(v.created_at)} tarihli sürüm düzenleyiciye yüklendi. Beğendiyseniz "Yayınla"ya basın.` });
+    setMsg({ ok: true, text: `${v.data == null ? 'Sitenin ilk hâli' : 'Seçtiğiniz sürüm'} düzenleyiciye yüklendi. Beğendiyseniz "Yayınla"ya basın.` });
   }
 
   if (loadError) {
@@ -176,14 +176,14 @@ export function SiteEditorClient() {
               <h3 className="text-[15px] font-semibold text-gray-900">Yayın geçmişi</h3>
               <button type="button" onClick={() => setHistory(null)} className="ml-auto rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"><IconX size={18} /></button>
             </div>
-            <p className="border-b border-gray-100 px-5 py-2 text-[12px] text-gray-500">Her yayında önceki hâl saklanır (son 30). Bir sürümü düzenleyiciye yükleyip yayınlayarak geri dönebilirsiniz.</p>
+            <p className="border-b border-gray-100 px-5 py-2 text-[12px] text-gray-500">Her yayında, yayından önceki hâl saklanır (son 30). Bir sürümü düzenleyiciye yükleyip yayınlayarak geri dönebilirsiniz.</p>
             <div className="max-h-[60vh] overflow-y-auto">
               {history.length === 0 && <p className="px-5 py-4 text-[13px] text-gray-500">Henüz kayıt yok.</p>}
               {history.map((v) => (
                 <div key={v.id} className="flex items-center gap-3 border-b border-gray-50 px-5 py-3">
                   <div className="min-w-0 flex-1">
-                    <div className="text-[13.5px] text-gray-900">{fmt(v.created_at)}</div>
-                    <div className="text-[12px] text-gray-500">{v.profiles?.full_name ? `Değiştiren: ${v.profiles.full_name}` : ''}</div>
+                    <div className="text-[13.5px] text-gray-900">{v.data == null ? 'Sitenin ilk hâli' : `${fmt(v.created_at)} öncesindeki hâl`}</div>
+                    <div className="text-[12px] text-gray-500">{fmt(v.created_at)}{v.profiles?.full_name ? ` tarihinde ${v.profiles.full_name} yayınlayınca saklandı` : ' tarihinde saklandı'}</div>
                   </div>
                   <button type="button" onClick={() => loadVersion(v)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-[12.5px] text-gray-700 hover:bg-gray-50">Düzenleyiciye yükle</button>
                 </div>

@@ -69,8 +69,9 @@ export async function POST(req: Request) {
   // Yayınla / varsayılana dön: önceki yayındaki hâl geçmişe yazılır
   const data = action === 'varsayilan' ? null : sanitizeContent(body.data);
   if (action === 'yayinla' && (!data || typeof data !== 'object')) return NextResponse.json({ error: 'Geçersiz içerik' }, { status: 400 });
-  if (current?.data != null) {
-    await db.from('site_content_versions').insert({ key, data: current.data, created_by: admin.userId });
+  // Yayındaki hâl geçmişe yazılır; hiç değiştirilmemişse data=null ("sitenin ilk hâli") olarak
+  if (!(action === 'varsayilan' && current?.data == null)) {
+    await db.from('site_content_versions').insert({ key, data: current?.data ?? null, created_by: admin.userId });
     // anahtar başına son 30 kayıt kalsın
     const { data: old } = await db.from('site_content_versions').select('id').eq('key', key)
       .order('created_at', { ascending: false }).range(30, 200);
