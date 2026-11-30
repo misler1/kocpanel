@@ -54,7 +54,7 @@ export function cleanHtml(html: unknown): string {
 export function sanitizeContent(value: unknown, key = '', depth = 0): unknown {
   if (depth > 12) return null;
   if (typeof value === 'string') {
-    if (key === 'html') return cleanHtml(value);
+    if (key === 'html' || key.endsWith('Html')) return cleanHtml(value);
     if (key === 'href' || key.endsWith('Href')) return safeHref(value);
     if (key === 'image' || key === 'logoUrl') return safeImage(value);
     return value.slice(0, 5000);

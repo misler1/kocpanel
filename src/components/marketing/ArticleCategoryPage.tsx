@@ -1,12 +1,13 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import type { ArticleCategorySlug } from '@/lib/marketing-content';
-import { getCategory } from '@/lib/marketing-content';
+import { getResolvedCategories } from '@/lib/site/articles';
 
-export function ArticleCategoryPage({ categorySlug }: { categorySlug: ArticleCategorySlug }) {
-  const category = getCategory(categorySlug);
+// Yazı listesi: koddaki yazılar + panelden eklenenler; gizlenenler görünmez
+export async function ArticleCategoryPage({ categorySlug }: { categorySlug: ArticleCategorySlug }) {
+  const category = (await getResolvedCategories()).find((c) => c.slug === categorySlug);
 
   if (!category) return null;
 

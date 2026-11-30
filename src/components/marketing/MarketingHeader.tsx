@@ -2,13 +2,14 @@ import { getSiteContent, getSitePreviewMode } from '@/lib/site/content';
 import { resolveNav, cleanLinks } from '@/lib/site/menus';
 import { safeHref, safeImage } from '@/lib/site/safe';
 import { DEFAULT_THEME } from '@/lib/site/defaults';
+import { getResolvedCategories } from '@/lib/site/articles';
 import { MarketingHeaderClient } from './MarketingHeaderClient';
 import { SiteTheme } from './SiteTheme';
 
 // Tanıtım sitesinin üst menüsü: içerik Ayarlar > Web sitesi'nden (yoksa koddaki varsayılanlar).
 // Sitenin renk ve yazı tipi ayarları da (SiteTheme) her sayfada buradan uygulanır.
 export async function MarketingHeader() {
-  const [header, theme, preview] = await Promise.all([getSiteContent('header'), getSiteContent('theme'), getSitePreviewMode()]);
+  const [header, theme, preview, cats] = await Promise.all([getSiteContent('header'), getSiteContent('theme'), getSitePreviewMode(), getResolvedCategories()]);
   const appHref = safeHref(header.appButtonHref);
   return (
     <>
@@ -22,7 +23,7 @@ export async function MarketingHeader() {
       <MarketingHeaderClient
         logoUrl={safeImage(theme.logoUrl) || DEFAULT_THEME.logoUrl}
         logoAlt={theme.logoAlt || 'KoçDefterim'}
-        items={resolveNav(header.items)}
+        items={resolveNav(header.items, cats)}
         secondary={cleanLinks(header.secondary)}
         appButton={header.appButtonShow && appHref ? { label: header.appButtonLabel, href: appHref } : null}
         labels={{

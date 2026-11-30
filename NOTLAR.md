@@ -58,7 +58,8 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 - Akış: Taslağı kaydet → Önizle (draft mode, yalnızca o tarayıcı, sarı şerit) → Yayınla (unstable_cache etiketi `site-content` yenilenir). Her yayında önceki hâl geçmişe (son 30); "İlk hâline dön" = koddaki varsayılan.
 - Kod: `src/lib/site/` (defaults.ts varsayılanlar ve tipler, content.ts okuma, sanitize.ts HTML temizleme, safe.ts bağlantı/görsel süzgeci), `src/components/site-editor/`, `src/app/api/site/{icerik,medya,onizleme}`. Tablo tarayıcıya kapalı; okuma/yazma servis anahtarıyla, yönetici kontrollü adreslerden.
 - Zengin metin: TipTap 3 (başlık, kalın/italik/altı çizili, renk, vurgu, boyut, hizalama, liste, alıntı, bağlantı, görsel, YouTube). HTML kayıtta ve gösterimde sanitize-html ile temizlenir.
-- Sıradaki aşama: Hakkımızda, Hizmetlerimiz, Koçlarımız, Uygulama, tanıtım (SEO) sayfaları ve yazılar (marketing-content.ts, articles/*, landing-content.ts) panele taşınacak; yeni sayfa/yazı ekleme.
+- **2a (yayında):** Yazılar sekmesi: koddaki yazılar düzenlenir/gizlenir (anahtar `article:<kategori>:<adres>`, ilk hâline dönülebilir), yeni yazı eklenir/silinir; menü, alt bilgi, kategori sayfası ve site haritası panelden eklenenleri de gösterir (`src/lib/site/articles.ts`). Sayfalar sekmesi: ana sayfa bölümleriyle yeni sayfa, adres `/sayfa/<adres>` (`page:<adres>`; middleware'de herkese açık).
+- **2b (sıradaki):** Hakkımızda, Hizmetlerimiz, Koçlarımız, Uygulama, Diğer sınavlar ve tanıtım (SEO) sayfaları (landing-content.ts) panele taşınacak.
 
 ### Güvenlik incelemesi (30 Kasım) — `guvenlik_duzeltme.sql` (çalıştırıldı) + `guvenlik_duzeltme_2.sql` (çalıştırıldı)
 - **Yeni tablo kuralı:** sunucudan (servis anahtarıyla) erişilecek yeni tabloya `grant ... to service_role` açıkça yazılmalı; yeni tablolar bu role kendiliğinden açılmıyor.

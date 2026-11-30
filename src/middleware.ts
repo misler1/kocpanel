@@ -17,6 +17,8 @@ const PUBLIC_MARKETING_PREFIXES = [
   '/ders-takibi',
   // Uygulama kurulum rehberi
   '/uygulama',
+  // Web sitesi panelinden eklenen sayfalar (src/app/sayfa/[slug])
+  '/sayfa',
   // Yasal metinler (src/lib/legal.ts): kayıt formundan giriş yapmadan da açılır
   '/kvkk',
   '/acik-riza',

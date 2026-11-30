@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import { ArticleDetailPage } from '@/components/marketing/ArticleDetailPage';
-import { ARTICLE_CATEGORIES, getArticle } from '@/lib/marketing-content';
+import { ARTICLE_CATEGORIES } from '@/lib/marketing-content';
+import { getArticleContent } from '@/lib/site/articles';
 
 const CATEGORY = 'yks';
 
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(CATEGORY, slug);
+  const article = await getArticleContent(CATEGORY, slug);
 
   return {
     title: article ? `${article.title} | KoçDefterim` : 'YKS | KoçDefterim',

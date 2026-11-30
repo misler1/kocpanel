@@ -1,12 +1,15 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
-import { getArticle, getCategory } from '@/lib/marketing-content';
+import { getCategory } from '@/lib/marketing-content';
+import { getArticleContent } from '@/lib/site/articles';
+import { cleanHtml } from '@/lib/site/sanitize';
 
-export function ArticleDetailPage({ categorySlug, articleSlug }: { categorySlug: string; articleSlug: string }) {
-  const article = getArticle(categorySlug, articleSlug);
+// İçerik Ayarlar > Web sitesi > Yazılar'dan (düzenlenmemişse koddaki yazı)
+export async function ArticleDetailPage({ categorySlug, articleSlug }: { categorySlug: string; articleSlug: string }) {
+  const article = await getArticleContent(categorySlug, articleSlug);
   const category = getCategory(categorySlug);
 
   if (!article || !category) notFound();
@@ -24,21 +27,13 @@ export function ArticleDetailPage({ categorySlug, articleSlug }: { categorySlug:
           </h1>
           <p className="mt-5 text-[17px] leading-relaxed text-[#6B6558]">{article.description}</p>
 
-          <div className="mt-9 space-y-5 text-[16px] leading-relaxed text-[#4A4438]">
-            {article.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          <div className="site-richtext mt-9 text-[16px] leading-relaxed text-[#4A4438]" dangerouslySetInnerHTML={{ __html: cleanHtml(article.introHtml) }} />
 
           <div className="mt-10 space-y-7">
-            {article.sections.map((section) => (
-              <section key={section.title} className="rounded-2xl border border-[#D9D2C2] bg-white p-6">
-                <h2 className="font-[family-name:var(--font-display)] text-2xl text-[#1D2B3A]">{section.title}</h2>
-                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-[#6B6558]">
-                  {(Array.isArray(section.body) ? section.body : [section.body]).map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+            {article.sections.map((section, i) => (
+              <section key={i} className="rounded-2xl border border-[#D9D2C2] bg-white p-6">
+                {section.title && <h2 className="font-[family-name:var(--font-display)] text-2xl text-[#1D2B3A]">{section.title}</h2>}
+                <div className="site-richtext mt-3 text-[15px] leading-relaxed text-[#6B6558]" dangerouslySetInnerHTML={{ __html: cleanHtml(section.html) }} />
               </section>
             ))}
           </div>
@@ -47,8 +42,8 @@ export function ArticleDetailPage({ categorySlug, articleSlug }: { categorySlug:
             <section className="mt-10 rounded-2xl border border-[#D9D2C2] bg-white p-6">
               <h2 className="font-[family-name:var(--font-display)] text-2xl text-[#1D2B3A]">Kaynakça</h2>
               <ol className="mt-4 space-y-4">
-                {article.references.map((reference) => (
-                  <li key={reference.title} className="text-[14px] leading-relaxed text-[#6B6558]">
+                {article.references.map((reference, i) => (
+                  <li key={i} className="text-[14px] leading-relaxed text-[#6B6558]">
                     <p className="font-semibold text-[#1D2B3A]">{reference.title}</p>
                     <p className="mt-1">{reference.detail}</p>
                   </li>

@@ -38,14 +38,17 @@ async function isPreview() {
   }
 }
 
+/** Bütün kayıtlar: anahtar -> içerik (önizlemede taslak öncelikli, değilse yalnızca yayındaki) */
+export async function getContentMap(): Promise<Record<string, unknown>> {
+  if (await isPreview()) {
+    return Object.fromEntries((await readRows()).map((r) => [r.key, r.draft ?? r.data]).filter(([, v]) => v != null));
+  }
+  return readPublished();
+}
+
 /** Bir içerik bölümünü (tema, üst menü, ana sayfa...) varsayılanlarla birleştirerek döner */
 export async function getSiteContent<K extends SiteKey>(key: K): Promise<SiteContentMap[K]> {
-  if (await isPreview()) {
-    const row = (await readRows()).find((r) => r.key === key);
-    return merge(SITE_DEFAULTS[key], row?.draft ?? row?.data) as SiteContentMap[K];
-  }
-  const published = await readPublished();
-  return merge(SITE_DEFAULTS[key], published[key]) as SiteContentMap[K];
+  return merge(SITE_DEFAULTS[key], (await getContentMap())[key]) as SiteContentMap[K];
 }
 
 export async function getSitePreviewMode() {

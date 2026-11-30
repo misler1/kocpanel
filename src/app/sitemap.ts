@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
-import { ARTICLE_CATEGORIES } from '@/lib/marketing-content';
+import { getResolvedCategories, listCustomPages } from '@/lib/site/articles';
 import { LANDING_PAGES } from '@/lib/landing-content';
 
 // Google'a dizine alınacak tanıtım sayfalarını bildirir. Yeni bir tanıtım sayfası eklenirse buraya da eklenmeli;
-// rehber yazılar marketing-content'ten otomatik gelir.
-export default function sitemap(): MetadataRoute.Sitemap {
+// rehber yazılar (panelden eklenenler dahil) ve panelden eklenen sayfalar otomatik gelir.
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: { path: string; priority: number }[] = [
     { path: '', priority: 1 },
     { path: '/hizmetlerimiz', priority: 0.9 },
@@ -22,11 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   { path: '/kullanim-kosullari', priority: 0.2 },
   ];
   const landings = LANDING_PAGES.map((p) => ({ path: `/${p.slug}`, priority: 0.9 }));
-  const articles = ARTICLE_CATEGORIES.flatMap((c) =>
+  const articles = (await getResolvedCategories()).flatMap((c) =>
     c.articles.map((a) => ({ path: `/${c.slug}/${a.slug}`, priority: 0.6 })),
   );
+  const custom = (await listCustomPages()).map((p) => ({ path: `/sayfa/${p.slug}`, priority: 0.6 }));
 
-  return [...pages, ...landings, ...articles].map(({ path, priority }) => ({
+  return [...pages, ...landings, ...articles, ...custom].map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: 'monthly',
     priority,

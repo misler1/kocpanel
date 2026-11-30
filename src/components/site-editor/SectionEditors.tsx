@@ -10,7 +10,7 @@ import {
   newHomeSection, type AutoMenu, type CardItem, type ColorKey, type FontKey, type FooterContent, type HeaderContent,
   type HomeContent, type HomeSection, type HomeSectionType, type IconKey, type NavItem, type SlideItem, type ThemeContent,
 } from '@/lib/site/defaults';
-import { AUTO_MENU_LABELS } from '@/lib/site/menus';
+import { AUTO_MENU_LABELS } from '@/lib/site/menu-labels';
 import { COLORS, FONT_LABELS, ICONS } from '@/lib/site/visuals';
 
 const ICON_OPTIONS = (Object.keys(ICONS) as IconKey[]).map((k) => ({ value: k, label: ICONS[k].label }));

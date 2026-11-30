@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { getSiteContent } from '@/lib/site/content';
 import { autoLinks, cleanLinks } from '@/lib/site/menus';
+import { getResolvedCategories } from '@/lib/site/articles';
 
 // Tanıtım sitesinin alt bilgisi: içerik Ayarlar > Web sitesi > Alt bilgi'den (yoksa koddaki varsayılanlar)
 export async function MarketingFooter() {
-  const footer = await getSiteContent('footer');
+  const [footer, cats] = await Promise.all([getSiteContent('footer'), getResolvedCategories()]);
   const columns = (Array.isArray(footer.columns) ? footer.columns : [])
-    .map((c) => ({ title: String(c?.title ?? ''), links: autoLinks(c?.auto)?.links ?? cleanLinks(c?.links) }))
+    .map((c) => ({ title: String(c?.title ?? ''), links: autoLinks(c?.auto, cats)?.links ?? cleanLinks(c?.links) }))
     .filter((c) => c.title || c.links.length);
   const copyright = String(footer.copyright ?? '').replace('{yil}', String(new Date().getFullYear()));
 
