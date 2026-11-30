@@ -156,16 +156,20 @@ export function DenemeAnalizClient({ exam }: { exam: any }) {
         </div>
       ))}
 
-      {error && <p className="rounded-2xl bg-[var(--danger-soft)] px-3 py-2 text-[13px] font-bold text-[var(--danger)]">{error}</p>}
-      {saved && <p className="rounded-2xl bg-[var(--success-soft)] px-3 py-2 text-[13px] font-bold text-[var(--success)]">{saved}</p>}
+      {rows.length === 0 && error && <p className="rounded-2xl bg-[var(--danger-soft)] px-3 py-2 text-[13px] font-bold text-[var(--danger)]">{error}</p>}
 
       {rows.length > 0 && (
-        <div className="sticky bottom-24 z-10 flex gap-2 rounded-full bg-[var(--card)]/95 p-1.5 shadow-lg backdrop-blur md:bottom-4">
-          <button type="button" disabled={busy} onClick={() => save(false)} className="rounded-full border-2 border-[var(--border)] px-4 py-3 text-[14px] font-bold text-[var(--ink-muted)] disabled:opacity-50">Kaydet</button>
-          <button type="button" disabled={busy} onClick={() => save(true)}
-            className="flex-1 rounded-full bg-[var(--accent)] px-5 py-3 text-[15px] font-extrabold text-white shadow-sm hover:bg-[var(--accent-dark)] disabled:opacity-50">
-            {busy ? 'Kaydediliyor…' : 'Analizi bitir ✅'}
-          </button>
+        // Telefonda alt menünün hemen üstüne yapışık durur; uyarı ve "kaydedildi" mesajı butonların üstünde görünür
+        <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-10 space-y-1.5 md:bottom-4">
+          {error && <p className="rounded-2xl bg-[var(--danger-soft)] px-3 py-2 text-[13px] font-bold text-[var(--danger)] shadow-md">{error}</p>}
+          {saved && <p className="rounded-2xl bg-[var(--success-soft)] px-3 py-2 text-[13px] font-bold text-[var(--success)] shadow-md">{saved}</p>}
+          <div className="flex gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/95 p-1 shadow-md backdrop-blur">
+            <button type="button" disabled={busy} onClick={() => save(false)} className="rounded-full border-2 border-[var(--border)] px-4 py-2 text-[13.5px] font-bold text-[var(--ink-muted)] disabled:opacity-50">Kaydet</button>
+            <button type="button" disabled={busy} onClick={() => save(true)}
+              className="flex-1 rounded-full bg-[var(--accent)] px-4 py-2 text-[14px] font-extrabold text-white shadow-sm hover:bg-[var(--accent-dark)] disabled:opacity-50">
+              {busy ? 'Kaydediliyor…' : answered < rows.length ? `Analizi bitir (${rows.length - answered} kaldı)` : 'Analizi bitir ✅'}
+            </button>
+          </div>
         </div>
       )}
     </div>
