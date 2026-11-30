@@ -29,6 +29,8 @@ create index if not exists site_content_versions_key_idx on site_content_version
 alter table site_content enable row level security;
 alter table site_content_versions enable row level security;
 revoke all on site_content, site_content_versions from anon, authenticated;
+-- Panel sunucudan servis rolüyle okur/yazar: yeni tablolar bu role kendiliğinden açılmıyor, açıkça verilir
+grant select, insert, update, delete on site_content, site_content_versions to service_role;
 
 -- Görsel deposu: herkese açık okuma (sitede görünür), yükleme/silme yalnızca sunucu (servis anahtarı)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
