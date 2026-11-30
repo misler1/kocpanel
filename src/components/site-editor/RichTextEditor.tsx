@@ -18,6 +18,31 @@ import { Field } from './fields';
 // Zengin metin düzenleyici (TipTap): başlık, kalın/italik/altı çizili, renk, vurgu, yazı boyutu, hizalama,
 // liste, alıntı, bağlantı, görsel ve YouTube. Çıktı HTML; sunucu kaydederken ve gösterirken temizler (sanitize.ts).
 
+// Görsel: genişlik yüzde olarak (her ekranda orantılı) ve konum (sol/orta/sağ; solda/sağda metin yanından akar)
+const IMG_SIZES = [
+  { label: 'Küçük', value: '33%' },
+  { label: 'Orta', value: '50%' },
+  { label: 'Geniş', value: '75%' },
+  { label: 'Tam', value: '100%' },
+];
+const SizedImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      size: {
+        default: '100%',
+        parseHTML: (el: HTMLElement) => (/^\d{1,3}%$/.test(el.style.width) ? el.style.width : '100%'),
+        renderHTML: (a: { size?: string }) => ({ style: `width: ${a.size ?? '100%'}` }),
+      },
+      align: {
+        default: 'center',
+        parseHTML: (el: HTMLElement) => el.getAttribute('data-align') ?? 'center',
+        renderHTML: (a: { align?: string }) => ({ 'data-align': a.align ?? 'center' }),
+      },
+    };
+  },
+});
+
 const SIZES = [
   { label: 'Normal', value: '' },
   { label: 'Küçük', value: '14px' },
@@ -47,6 +72,9 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
       size: (e.getAttributes('textStyle').fontSize as string) ?? '',
       color: (e.getAttributes('textStyle').color as string) ?? '',
       canUndo: e.can().undo(), canRedo: e.can().redo(),
+      image: e.isActive('image'),
+      imgSize: (e.getAttributes('image').size as string) ?? '100%',
+      imgAlign: (e.getAttributes('image').align as string) ?? 'center',
     }),
   });
   const c = () => editor.chain().focus();
@@ -106,6 +134,22 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
       {s.link && <Btn title="Bağlantıyı kaldır" onClick={() => c().unsetLink().run()}><IconLinkOff size={16} /></Btn>}
       <Btn title="Görsel ekle" onClick={onImage}><IconPhoto size={16} /></Btn>
       <Btn title="YouTube videosu ekle" onClick={addYoutube}><IconBrandYoutube size={16} /></Btn>
+      {s.image && (
+        <div className="mt-1 flex w-full flex-wrap items-center gap-1 rounded-lg bg-sky-50 px-2 py-1 text-[12px] text-sky-900">
+          <span className="font-medium">Seçili görsel:</span>
+          {IMG_SIZES.map((z) => (
+            <button key={z.value} type="button" onMouseDown={(e) => e.preventDefault()}
+              onClick={() => c().updateAttributes('image', { size: z.value }).run()}
+              className={`rounded-md px-2 py-0.5 ${s.imgSize === z.value ? 'bg-sky-700 text-white' : 'hover:bg-sky-100'}`}>{z.label}</button>
+          ))}
+          <span className="mx-1 h-4 w-px bg-sky-200" />
+          {[{ v: 'left', l: 'Solda (metin yanında)' }, { v: 'center', l: 'Ortada' }, { v: 'right', l: 'Sağda (metin yanında)' }].map((a) => (
+            <button key={a.v} type="button" onMouseDown={(e) => e.preventDefault()}
+              onClick={() => c().updateAttributes('image', { align: a.v }).run()}
+              className={`rounded-md px-2 py-0.5 ${s.imgAlign === a.v ? 'bg-sky-700 text-white' : 'hover:bg-sky-100'}`}>{a.l}</button>
+          ))}
+        </div>
+      )}
       <span className="mx-1 h-5 w-px bg-gray-200" />
       <Btn title="Biçimi temizle" onClick={() => c().unsetAllMarks().clearNodes().run()}><IconClearFormatting size={16} /></Btn>
       <Btn title="Geri al" disabled={!s.canUndo} onClick={() => c().undo().run()}><IconArrowBackUp size={16} /></Btn>
@@ -126,7 +170,7 @@ export function RichTextEditor({ label, value, onChange }: { label: string; valu
       }),
       TextStyle, Color, FontSize, BackgroundColor,
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      Image.configure({ inline: false }),
+      SizedImage.configure({ inline: false }),
       Youtube.configure({ nocookie: true, controls: true }),
     ],
     content: value || '',

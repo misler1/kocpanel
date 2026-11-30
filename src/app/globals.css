@@ -489,7 +489,12 @@ html.dark body:has(.app-shell) .text-\[\#C0307A\] { color: color-mix(in oklab, #
 .site-richtext ol { list-style: decimal; padding-left: 1.4em; text-align: left; }
 .site-richtext li + li { margin-top: 0.3em; }
 .site-richtext blockquote { border-left: 3px solid var(--color-aqua-400); padding-left: 1em; color: #4b5563; font-style: italic; text-align: left; }
-.site-richtext img { max-width: 100%; height: auto; border-radius: 14px; margin-left: auto; margin-right: auto; }
+.site-richtext img { display: block; max-width: 100%; height: auto; border-radius: 14px; margin-left: auto; margin-right: auto; }
+.site-richtext img[data-align="left"] { float: left; margin: 0.25em 1.25em 0.75em 0; }
+.site-richtext img[data-align="right"] { float: right; margin: 0.25em 0 0.75em 1.25em; }
+.site-richtext::after { content: ""; display: block; clear: both; }
+.site-richtext img.ProseMirror-selectednode { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+@media (max-width: 640px) { .site-richtext img[data-align="left"], .site-richtext img[data-align="right"] { float: none; width: 100% !important; margin: 0 auto; } }
 .site-richtext iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 14px; }
 .site-richtext table { width: 100%; border-collapse: collapse; font-size: 0.92em; text-align: left; }
 .site-richtext th, .site-richtext td { border: 1px solid #e5e7eb; padding: 0.45em 0.7em; }

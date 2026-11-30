@@ -13,7 +13,7 @@ const OPTIONS: sanitizeHtml.IOptions = {
   ],
   allowedAttributes: {
     a: ['href', 'target', 'rel'],
-    img: ['src', 'alt', 'width', 'height'],
+    img: ['src', 'alt', 'width', 'height', 'data-align'],
     iframe: ['src', 'width', 'height', 'allowfullscreen', 'allow', 'title'],
     th: ['colspan', 'rowspan'],
     td: ['colspan', 'rowspan'],
@@ -27,6 +27,7 @@ const OPTIONS: sanitizeHtml.IOptions = {
       'text-align': [/^(left|right|center|justify)$/],
       'font-size': [/^\d{1,2}(\.\d+)?(px|rem|em)$/],
       'font-family': [/^[\w\s,'"-]{1,80}$/],
+      width: [/^\d{1,3}%$/],
     },
   },
   allowedSchemes: ['http', 'https', 'mailto', 'tel'],
