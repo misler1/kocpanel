@@ -53,6 +53,12 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 
 ## 2. Tamamlananlar (yayında)
 
+### Güvenlik incelemesi (30 Kasım) — `guvenlik_duzeltme.sql` (ÇALIŞTIRILACAK)
+- Kod: Next.js 16.4.6, xlsx 0.20.3 (npm audit 0), güvenlik başlıkları (next.config.ts), yapay zekâ adreslerine saatlik sınır.
+- Veritabanı: anket yanıtları (ad/telefon) herkese açıktı → yalnızca anket sahibi koç okur; anket formu yanıt kimliğini tarayıcıda üretir (geri okumaz). Ziyaretçinin (anon) tablo yetkileri kalktı (yalnızca anket formu); yetkili fonksiyonlar ziyaretçiye kapalı (açık: `org_invite_info`); tetikleyici fonksiyonları elle çağrılamaz; yeni tablo/fonksiyon ziyaretçiye kendiliğinden açılmaz (yeni herkese açık şey eklenirse `grant ... to anon` açıkça yazılmalı); search_path sabitlendi.
+- Kontrol: `guvenlik_denetimi.sql` (yalnızca okur) tekrar çalıştırılabilir.
+- Bilerek bırakılan: `pg_net` public şemada (taşınamıyor, zararsız); `_staff_*`/`mentor_can_see_student` gibi yardımcılar giriş yapmış kullanıcıya açık (kurallarda kullanılıyor, yalnızca evet/hayır döner).
+
 ### Satışa hazırlık: anında deneme, kurum daveti, ilk adımlar, sıralama (29 Kasım)
 - **Anında deneme** (`koc_kayit_davet.sql`): yeni koç/öğretmen kaydı kendiliğinden onaylanır (hoş geldiniz mesajı/e-postası gider), ilk girişte deneme başlar. Şüpheli kayıt (ad soyad eksik, adda rakam/bağlantı, geçici e-posta, 1 saatte 10'dan fazla kayıt) onaya düşer; yöneticiye her durumda bildirim. Ayar: billing_settings.auto_approve.
 - **Kurum daveti:** kurumu yöneten koç /abonelik'te davet bağlantısı (kopyala/yenile) ve kurumdaki koçlar (çıkar). /kayit?davet=KOD ile kaydolan koç kuruma bağlanır (davetle gelen kayıt onaylanır); hesabı olan koç bağlantıyı açınca /abonelik'te "Kuruma katıl". Koç sınırı kontrol edilir; kurumdan çıkarılan koç kendi aboneliğine döner (salt okunur başlar).

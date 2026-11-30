@@ -81,16 +81,18 @@ export default function AnketPage() {
 
   async function handleSubmit() {
     setStep('submitting');
-    const { data: response } = await (supabase as any)
+    // Kimlik tarayıcıda üretilir: yanıtı geri okumaya gerek kalmaz (anket yanıtları dışarıya okunamaz)
+    const response = { id: crypto.randomUUID() };
+    const { error: responseError } = await (supabase as any)
       .from('survey_responses')
       .insert({
+        id: response.id,
         survey_id: id,
         entered_phone: phone.trim(),
         entered_name: name.trim(),
         match_status: 'pending',
-      })
-      .select().single();
-    if (!response) { setStep('error'); return; }
+      });
+    if (responseError) { setStep('error'); return; }
     const answerRows: any[] = [];
     Object.entries(answers).forEach(([key, optionIds]) => {
       const parts = key.split('_topic_');
