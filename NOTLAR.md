@@ -53,7 +53,7 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 
 ## 2. Tamamlananlar (yayında)
 
-### Web sitesi düzenleme paneli, 1. aşama (30 Kasım) — `site_icerik.sql` (ÇALIŞTIRILACAK)
+### Web sitesi düzenleme paneli, 1. aşama (30 Kasım) — `site_icerik.sql` (çalıştırıldı)
 - Ayarlar > Web sitesi (yalnızca yönetici): Ana sayfa (bölümler: giriş alanı, kayan kartlar, adımlar, kartlar, metin, görsel+metin, çağrı kutusu; sırala/gizle/ekle/sil; arama motoru başlığı), Üst menü, Alt bilgi, Tema (logo, ana/ikinci renk, başlık/metin yazı tipi), Görseller (site-media deposu).
 - Akış: Taslağı kaydet → Önizle (draft mode, yalnızca o tarayıcı, sarı şerit) → Yayınla (unstable_cache etiketi `site-content` yenilenir). Her yayında önceki hâl geçmişe (son 30); "İlk hâline dön" = koddaki varsayılan.
 - Kod: `src/lib/site/` (defaults.ts varsayılanlar ve tipler, content.ts okuma, sanitize.ts HTML temizleme, safe.ts bağlantı/görsel süzgeci), `src/components/site-editor/`, `src/app/api/site/{icerik,medya,onizleme}`. Tablo tarayıcıya kapalı; okuma/yazma servis anahtarıyla, yönetici kontrollü adreslerden.
