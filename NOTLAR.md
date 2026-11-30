@@ -53,6 +53,13 @@ Veritabanı değişiklikleri `supabase/` klasöründeki `.sql` dosyalarıyla yap
 
 ## 2. Tamamlananlar (yayında)
 
+### Web sitesi düzenleme paneli, 1. aşama (30 Kasım) — `site_icerik.sql` (ÇALIŞTIRILACAK)
+- Ayarlar > Web sitesi (yalnızca yönetici): Ana sayfa (bölümler: giriş alanı, kayan kartlar, adımlar, kartlar, metin, görsel+metin, çağrı kutusu; sırala/gizle/ekle/sil; arama motoru başlığı), Üst menü, Alt bilgi, Tema (logo, ana/ikinci renk, başlık/metin yazı tipi), Görseller (site-media deposu).
+- Akış: Taslağı kaydet → Önizle (draft mode, yalnızca o tarayıcı, sarı şerit) → Yayınla (unstable_cache etiketi `site-content` yenilenir). Her yayında önceki hâl geçmişe (son 30); "İlk hâline dön" = koddaki varsayılan.
+- Kod: `src/lib/site/` (defaults.ts varsayılanlar ve tipler, content.ts okuma, sanitize.ts HTML temizleme, safe.ts bağlantı/görsel süzgeci), `src/components/site-editor/`, `src/app/api/site/{icerik,medya,onizleme}`. Tablo tarayıcıya kapalı; okuma/yazma servis anahtarıyla, yönetici kontrollü adreslerden.
+- Zengin metin: TipTap 3 (başlık, kalın/italik/altı çizili, renk, vurgu, boyut, hizalama, liste, alıntı, bağlantı, görsel, YouTube). HTML kayıtta ve gösterimde sanitize-html ile temizlenir.
+- Sıradaki aşama: Hakkımızda, Hizmetlerimiz, Koçlarımız, Uygulama, tanıtım (SEO) sayfaları ve yazılar (marketing-content.ts, articles/*, landing-content.ts) panele taşınacak; yeni sayfa/yazı ekleme.
+
 ### Güvenlik incelemesi (30 Kasım) — `guvenlik_duzeltme.sql` (çalıştırıldı) + `guvenlik_duzeltme_2.sql` (çalıştırıldı)
 - **Yeni RPC kuralı:** giriş yapmış kullanıcının çağırabileceği yetkili fonksiyonlar `guvenlik_duzeltme_2.sql` içindeki izin listesinde; yeni RPC eklenince kendi dosyasında `grant execute ... to authenticated` yazılmalı (iç fonksiyonlara asla).
 - Kod: Next.js 16.4.6, xlsx 0.20.3 (npm audit 0), güvenlik başlıkları (next.config.ts), yapay zekâ adreslerine saatlik sınır.

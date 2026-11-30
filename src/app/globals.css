@@ -477,3 +477,22 @@ html.dark body:has(.app-shell) .text-\[\#A32D2D\] { color: color-mix(in oklab, #
 html.dark body:has(.app-shell) .text-\[\#B4381F\] { color: color-mix(in oklab, #B4381F 35%, #ffffff); }
 html.dark body:has(.app-shell) .text-\[\#C0307A\] { color: color-mix(in oklab, #C0307A 35%, #ffffff); }
 }
+
+/* Web sitesi düzenleme paneli: zengin metin (başlık, liste, alıntı, tablo, görsel, video).
+   Hem sitede hem paneldeki düzenleyicide aynı görünür. */
+.site-richtext > * + * { margin-top: 0.85em; }
+.site-richtext h2 { font-family: var(--font-display); font-size: 1.6em; line-height: 1.25; color: #111827; }
+.site-richtext h3 { font-family: var(--font-display); font-size: 1.3em; line-height: 1.3; color: #111827; }
+.site-richtext h4 { font-weight: 600; font-size: 1.1em; color: #111827; }
+.site-richtext a { color: var(--color-navy-600); text-decoration: underline; }
+.site-richtext ul { list-style: disc; padding-left: 1.4em; text-align: left; }
+.site-richtext ol { list-style: decimal; padding-left: 1.4em; text-align: left; }
+.site-richtext li + li { margin-top: 0.3em; }
+.site-richtext blockquote { border-left: 3px solid var(--color-aqua-400); padding-left: 1em; color: #4b5563; font-style: italic; text-align: left; }
+.site-richtext img { max-width: 100%; height: auto; border-radius: 14px; margin-left: auto; margin-right: auto; }
+.site-richtext iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 14px; }
+.site-richtext table { width: 100%; border-collapse: collapse; font-size: 0.92em; text-align: left; }
+.site-richtext th, .site-richtext td { border: 1px solid #e5e7eb; padding: 0.45em 0.7em; }
+.site-richtext th { background: #f9fafb; font-weight: 600; }
+.site-richtext hr { border: 0; border-top: 1px solid #e5e7eb; }
+.site-richtext mark { background: #fef08a; padding: 0 0.15em; border-radius: 3px; }

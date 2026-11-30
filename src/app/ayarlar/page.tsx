@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getRequestUser } from '@/lib/supabase/request-cache';
 import {
-  IconUser, IconUsers, IconBell, IconLock, IconChevronRight, IconCalendar, IconShield, IconBuilding, IconSettings, IconCreditCard, IconMessageReport,
+  IconUser, IconUsers, IconBell, IconLock, IconChevronRight, IconCalendar, IconShield, IconBuilding, IconSettings, IconCreditCard, IconMessageReport, IconWorld,
 } from '@tabler/icons-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { OgretmenYonetimiClient } from './OgretmenYonetimiClient';
@@ -71,6 +71,7 @@ const profile = profileData as { is_admin: boolean } | null;
       items: [
         { label: 'Abonelikler', desc: 'Ödeme onayları, ücretsiz hesaplar, kurumlar, fiyatlar ve banka bilgisi', icon: IconCreditCard, href: '/ayarlar/abonelikler' },
         { label: 'Geri bildirimler', desc: '"Bize bildir" ile gelen sorunlar, öneriler ve mesajlar', icon: IconMessageReport, href: '/ayarlar/geri-bildirimler' },
+        { label: 'Web sitesi', desc: 'Ana sayfa, üst menü, alt bilgi, renkler, yazı tipleri ve görseller', icon: IconWorld, href: '/ayarlar/site' },
       ],
     }] : []),
     {
