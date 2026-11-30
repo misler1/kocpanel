@@ -14,6 +14,12 @@ import { SITE_CONTENT_TAG } from '@/lib/site/content';
 const MAX_BYTES = 600_000;
 const NOT_READY = 'Web sitesi paneli henüz kurulmadı: supabase/site_icerik.sql dosyasını Supabase SQL Editor\'da çalıştırın.';
 
+// Tablo yoksa kurulum uyarısı; başka bir hatada veritabanının mesajı da gösterilir (yetki vb.)
+function dbError(error: { message?: string; code?: string }) {
+  const missing = error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message ?? '');
+  return NextResponse.json({ error: missing ? NOT_READY : `Veritabanı hatası: ${error.message ?? error.code}` }, { status: 500 });
+}
+
 function isKey(k: unknown): k is SiteKey {
   return typeof k === 'string' && (SITE_KEYS as string[]).includes(k);
 }
@@ -27,11 +33,11 @@ export async function GET(req: Request) {
     const { data, error } = await db.from('site_content_versions')
       .select('id, data, created_at, profiles:created_by(full_name)').eq('key', key)
       .order('created_at', { ascending: false }).limit(30);
-    if (error) return NextResponse.json({ error: NOT_READY }, { status: 500 });
+    if (error) return dbError(error);
     return NextResponse.json({ versions: data ?? [] });
   }
   const { data, error } = await db.from('site_content').select('key, data, draft, updated_at, published_at');
-  if (error) return NextResponse.json({ error: NOT_READY }, { status: 500 });
+  if (error) return dbError(error);
   return NextResponse.json({ rows: data ?? [] });
 }
 
@@ -50,7 +56,7 @@ export async function POST(req: Request) {
   const now = new Date().toISOString();
 
   const { data: current, error: readErr } = await db.from('site_content').select('data').eq('key', key).maybeSingle();
-  if (readErr) return NextResponse.json({ error: NOT_READY }, { status: 500 });
+  if (readErr) return dbError(readErr);
 
   if (action === 'taslak') {
     const data = sanitizeContent(body.data);
