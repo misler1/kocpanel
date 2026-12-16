@@ -2,6 +2,8 @@
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
+import { EditorialImage } from '@/components/marketing/EditorialImage';
+import { marketingImages } from '@/lib/marketing-images';
 import {
   IconEye, IconHeartHandshake, IconTargetArrow, IconSparkles, IconSchool, IconUsers, IconUserStar,
 } from '@tabler/icons-react';
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
   description: 'KoçDefterim; YKS ve LGS hazırlığında öğrenci koçluğu, deneme analizi, haftalık takip, konu ilerleyişi ve veli bilgilendirmesini tek sistemde birleştirir.',
   keywords: ['KoçDefterim', 'öğrenci koçluğu', 'YKS koçluğu', 'LGS koçluğu', 'deneme analizi', 'haftalık takip', 'veli bilgilendirme'],
   alternates: { canonical: '/hakkimizda' },
+  openGraph: { images: [{ url: marketingImages.hakkimizda.src, alt: marketingImages.hakkimizda.alt }] },
 };
 
 const VALUES = [
@@ -75,6 +78,10 @@ export default function HakkimizdaPage() {
           </p>
         </div>
         </section>
+
+        <div className="mx-auto max-w-5xl px-5 pb-10">
+          <EditorialImage image={marketingImages.hakkimizda} sizes="(min-width: 1024px) 984px, calc(100vw - 40px)" className="max-h-[390px]" />
+        </div>
 
         <section className="mx-auto grid max-w-5xl gap-5 px-5 pb-6 md:grid-cols-3">
           {VALUES.map((item) => (

@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { COMPANY } from '@/lib/legal';
+import { marketingImages } from '@/lib/marketing-images';
 
 export const metadata: Metadata = {
   title: 'Gizlilik ve Çerez Politikası | KoçDefterim',
   description: 'KoçDefterim gizlilik ve çerez politikası: hangi verileri neden tuttuğumuz, çerezler ve tarayıcı depolaması.',
   alternates: { canonical: '/gizlilik' },
+  openGraph: { images: [{ url: marketingImages['gizlilik'].src, alt: marketingImages['gizlilik'].alt }] },
 };
 
 export default function GizlilikPage() {
@@ -23,7 +25,7 @@ export default function GizlilikPage() {
         <li><b>Öğrenci</b>: kendi programını, günlüklerini, denemelerini, mesajlarını ve koçunun paylaştıklarını görür.</li>
         <li><b>Koç ve öğretmenler</b>: yalnızca kendilerine bağlı öğrencilerin bilgilerini görür. Bir koç başka bir koçun öğrencisini göremez.</li>
         <li><b>Kurum personeli</b> (ör. yurt yöneticisi, belletmen): yalnızca kendi kurumundaki öğrencilerin, görevinin gerektirdiği bilgilerini görür.</li>
-        <li><b>Veli</b>: yalnızca koçun paylaştığı rapor bağlantısındaki bilgileri görür.</li>
+        <li><b>Veli</b>: kendi hesabına bağlı öğrencinin gelişim özetini veya koçun paylaştığı rapor bağlantısındaki bilgileri görür.</li>
         <li>Görüşme defter fotoğrafları kapalı depoda tutulur; yalnızca öğrenciyi görme yetkisi olanlar kısa süreli bağlantıyla açabilir.</li>
       </ul>
 
@@ -52,7 +54,7 @@ export default function GizlilikPage() {
       <p>Tarayıcınızın ayarlarından çerezleri silebilirsiniz; zorunlu çerezler silinirse yeniden giriş yapmanız gerekir.</p>
 
       <h2>İletişim</h2>
-      <p>Gizlilikle ilgili sorularınız için: {COMPANY.email}</p>
+      <p>Gizlilikle ilgili sorularınızı <a href={`mailto:${COMPANY.email}`} className="underline">{COMPANY.email}</a> adresine iletebilirsiniz.</p>
     </LegalPage>
   );
 }

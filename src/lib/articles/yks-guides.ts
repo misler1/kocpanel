@@ -1,11 +1,12 @@
 import type { Article } from '../marketing-content';
+import { frankl, learningReview, osymResults, yksGuide } from '../editorial-sources';
 
 // YKS rehber yazıları: öğrenciye doğrudan hitap eden, deneyime ve gerçek sınav verisine dayanan yazılar.
 export const yksGuideArticles: Article[] = [
   {
     category: 'yks',
     slug: 'netlerim-neden-artmiyor',
-    title: 'Netlerim Neden Artmıyor? Çok Çalışıp Yerinde Sayan Öğrenciye Rehber',
+    title: 'YKS Deneme Netlerim Neden Artmıyor?',
     description: 'Çok çalışıyorsun ama deneme netlerin aynı yerde mi? Netlerin neden artmadığını, yanlış analizini, konu-soru dengesini ve plato dönemini örneklerle anlatıyoruz.',
     intro: [
       'Gece yatağa uzanıyorsun. Işığı kapatmışsın ama zihnin hâlâ açık. Tavana bakıp son üç denemenin netlerini sayıyorsun: 68, 71, 69. Üç haftadır her gün masadasın. Bu rakam neden kıpırdamıyor?',
@@ -37,7 +38,7 @@ export const yksGuideArticles: Article[] = [
         title: 'Sevdiğin derse kaçıyor olabilirsin',
         body: [
           'Paragraf çözmek iyi hissettirir. Akıp gidersin, doğrular gelir, masadan kalkarken içinde bir başarı duygusu olur. Geometri defteri ise iki haftadır çantanın aynı gözünde duruyor.',
-          'Bunu yapan tek öğrenci sen değilsin. İnsan, kendini iyi hissettiren işe doğru çekilir. Ama net, en çok zorlandığın yerde artar. 2026 YKS’de TYT’de ortalama öğrenci Türkçede 40 soruda 20,5 doğru yaparken Temel Matematikte aynı 40 sorudan yalnızca 6,8 doğru yapabildi. Yani birçok öğrencinin büyük net potansiyeli, kaçtığı derste bekliyor.',
+          'İyi bildiğin dersi açmak, zorlandığın derse dönmekten daha kolay gelebilir. ÖSYM’nin 2026 verisinde lise son sınıf öğrencileri TYT Türkçede ortalama 20,5, temel matematikte ise 6,8 doğru yaptı. Her iki testte de 40 soru vardı. Bu ortalamalar bir fikir verir. Kendi programını kurarken önce kitapçığındaki, geri dönünce çözebildiğin yanlışları bul.',
           'Küçük bir değişiklik öner sana: Günün ilk çalışma bloğunu en sevmediğin derse ver. Zihnin en taze, iraden en güçlü olduğu zaman orası. Sevdiğin dersi de günün sonuna bir ödül gibi koy. Böylece kaçmak yerine, sırayla yürümüş olursun.',
         ],
       },
@@ -45,7 +46,7 @@ export const yksGuideArticles: Article[] = [
         title: 'Plato dönemi: Netler basamak basamak artar',
         body: [
           'Bir de şu var: Bazen gerçekten her şeyi doğru yapıyorsun ve netler yine de yerinde sayıyor.',
-          'Öğrenme düz bir çizgi değil. Daha çok merdivene benzer. Bir süre aynı basamakta durursun, sanki hiçbir şey olmuyormuş gibi gelir. O sırada zihnin yeni öğrendiklerini yerleştiriyor, eski bilgilerle bağlıyor. Sonra bir denemede birden 8-10 net sıçrarsın ve “Bu nereden çıktı?” dersin. Oysa o net üç haftadır birikiyordu.',
+          'Aynı toplam netin içinde değişen bir şey olabilir. İlk denemede on dakikada bitirdiğin problemleri bu hafta yedi dakikada çözmüşsündür mesela, ama fen yanlışların artmıştır. İki kitapçığı ders ders aç. Bir konudaki gelişmeyi toplam sayıdan önce orada görebilirsin.',
           'Bu yüzden tek bir denemeye bakarak karar verme. Deneme yayınlarının zorluğu birbirini tutmaz; bir kurumun denemesinde 75 yapan öğrenci, ötekinde 66 yapabilir. Son 3-4 denemenin ortalamasına bak. Ortalama birkaç hafta boyunca yavaş da olsa yukarı gidiyorsa doğru yoldasın.',
           'Ortalama altı haftadır hiç değişmiyorsa, işte o zaman çalışma biçimini masaya yatırma zamanı gelmiştir. Plato ile tıkanma arasındaki fark, zamanın uzunluğundadır.',
         ],
@@ -76,6 +77,7 @@ export const yksGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [osymResults, learningReview, frankl],
   },
   {
     category: 'yks',
@@ -92,7 +94,7 @@ export const yksGuideArticles: Article[] = [
         title: 'Önce puanın nasıl hesaplandığına bak',
         body: [
           'Sayısal, eşit ağırlık ve sözel puan türlerinde yerleştirme puanına TYT yüzde 40, AYT yüzde 60 oranında katkı yapıyor. Bunun üzerine bir de okul başarı puanın ekleniyor. Yani lisans hedefliyorsan AYT’nin payı daha büyük. Bu doğru.',
-          'Ama burada çok öğrencinin atladığı bir ayrıntı var: TYT yüzde 40 demek, “TYT önemsiz” demek değil. Yüzde 40, puanının neredeyse yarısı. Üstelik TYT’de 2026’da ortalama öğrenci Temel Matematikte 40 sorunun yalnızca 6,8’ini doğru yapabildi. Ortalamanın üstüne çıkmak için hâlâ çok geniş bir alan var.',
+          'Test ağırlığı ile haftalık çalışma süresini karıştırma. TYT matematikte önce hangi temel konunun AYT çalışmanı da yavaşlattığını bul. İşaretlediğin konuyu bir TYT ve bir AYT sorusunda denersen iki ayrı çalışma bloğuna gerek olup olmadığını daha iyi anlarsın.',
           'Bir de şunu düşün: TYT 120 soru ve 165 dakika. AYT ise 160 soru ve 180 dakika. İki sınav da senden farklı bir dayanıklılık ister. TYT’de hız ve temel beceri, AYT’de derinlik ve alan bilgisi öne çıkar.',
         ],
       },
@@ -139,6 +141,7 @@ export const yksGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [yksGuide, frankl],
   },
   {
     category: 'yks',
@@ -196,7 +199,7 @@ export const yksGuideArticles: Article[] = [
         body: [
           'Süre azaldığında beden alarm verir. Kalp hızlanır, nefes kısalır, gözlerin aynı satırı üç kez okur. Bu, zihninin seni tehlikeden korumaya çalışmasıdır. Ama sınav salonunda kaçacak bir tehlike yok; sadece önünde bir soru var.',
           'Böyle bir anda 15 saniye ayır. Kalemini bırak. Burnundan dört saniyede nefes al, ağzından altı saniyede ver. İki kez. Sonra sadece önündeki soruya bak. Kalan sorular, kaçırdığın sorular, sonuç, tercih listesi… Hepsi şu an orada değil.',
-          'Irvin Yalom terapide “şimdi ve burada”nın gücünden bahseder: İnsan geçmişin pişmanlığı ve geleceğin kaygısı arasında sıkıştığında, bulunduğu ana dönmek ona nefes aldırır. Sınavda da öyle. Her soru, kendi küçük şimdisidir.',
+          'Irvin Yalom’un Bağışlanan Terapi’de ele aldığı “şimdi ve burada” fikri, bulunduğun ana dikkat vermeyi çağrıştırıyor. Sınavda bunu çok sıradan bir hareketle deneyebilirsin. Gözünü saatin üzerinden çekip sorunun senden ne istediğini bir kez daha oku.',
         ],
       },
       {
@@ -208,5 +211,6 @@ export const yksGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [yksGuide, { title: 'Irvin D. Yalom, Bağışlanan Terapi', detail: '“Şimdi ve burada” kavramına yapılan gönderme için.' }],
   },
 ];

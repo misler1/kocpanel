@@ -2,6 +2,9 @@
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
+import { EditorialImage } from '@/components/marketing/EditorialImage';
+import { marketingImages } from '@/lib/marketing-images';
+import Link from 'next/link';
 import {
   IconMessageCircle, IconChartBar, IconTarget, IconBook2, IconUsers, IconUserCheck, IconChecklist, IconSchool,
   IconSparkles, IconBuildingCommunity, IconHelpCircle,
@@ -32,6 +35,7 @@ export const metadata: Metadata = {
   description: 'KoçDefterim; YKS ve LGS öğrencileri için birebir öğrenci koçluğu, haftalık çalışma programı, deneme analizi, konu takibi, veli bilgilendirme ve tercih danışmanlığı sunar.',
   keywords: ['YKS öğrenci koçluğu', 'LGS öğrenci koçluğu', 'deneme analizi', 'haftalık çalışma programı', 'konu takibi', 'veli bilgilendirme', 'tercih danışmanlığı'],
   alternates: { canonical: '/hizmetlerimiz' },
+  openGraph: { images: [{ url: marketingImages.hizmetlerimiz.src, alt: marketingImages.hizmetlerimiz.alt }] },
 };
 
 const SERVICES = [
@@ -123,6 +127,19 @@ export default function HizmetlerimizPage() {
           </p>
         </div>
         </section>
+
+        <div className="mx-auto max-w-5xl px-5 pb-10">
+          <EditorialImage image={marketingImages.hizmetlerimiz} sizes="(min-width: 1024px) 984px, calc(100vw - 40px)" className="max-h-[390px]" />
+          <nav aria-label="Koçluk görüşmeleri" className="mt-5 flex flex-wrap gap-3">
+            {[
+              { href: '/yks-kocu', label: 'İstanbul YKS koçu' },
+              { href: '/lgs-kocu', label: 'İstanbul LGS koçu' },
+              { href: '/egitim-kocu', label: 'İstanbul eğitim koçluğu' },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} className="rounded-full border border-navy-200 bg-navy-50 px-4 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-100">{item.label}</Link>
+            ))}
+          </nav>
+        </div>
 
         <section className="mx-auto grid max-w-5xl gap-5 px-5 pb-16 sm:grid-cols-2">
           {SERVICES.map((service, i) => {

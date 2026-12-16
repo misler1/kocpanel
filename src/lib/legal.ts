@@ -1,18 +1,16 @@
 // Yasal metinlerin (KVKK aydınlatma, açık rıza, gizlilik/çerez, kullanım koşulları) ortak bilgileri.
-// Şirket kurulunca köşeli parantezli yer tutucular doldurulmalı ve metinler bir hukukçuya kontrol ettirilmelidir.
 // Metin değişince LEGAL_VERSION güncellenir: kayıt olurken kabul edilen sürüm kullanıcı hesabına yazılır.
 
-export const LEGAL_VERSION = '2026-11-28';
-export const LEGAL_UPDATED = '28 Kasım 2026';
+export const LEGAL_VERSION = '2026-12-16';
+export const LEGAL_UPDATED = '16 Aralık 2026';
 
 export const COMPANY = {
-  brand: 'KoçDefterim',
-  title: '[Şirket ünvanı]', // ör. "… Eğitim Danışmanlık Ltd. Şti."
-  address: '[Şirket adresi]',
-  email: '[iletişim e-posta adresi]',
-  kep: '[KEP adresi]',
-  mersis: '[MERSİS numarası]',
-  site: 'kocdefterim.com',
+  brand: 'Koç Defterim',
+  title: 'Psikolojik Danışman Musa İşler',
+  serviceArea: 'Üsküdar ve Ümraniye, İstanbul',
+  email: 'bilgi@kocdefterim.com.tr',
+  secondaryEmail: 'musaisler1@gmail.com',
+  site: 'www.kocdefterim.com.tr',
 };
 
 export const LEGAL_PAGES = [

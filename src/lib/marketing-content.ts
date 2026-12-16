@@ -1,6 +1,7 @@
 import { yksGuideArticles } from './articles/yks-guides';
 import { lgsGuideArticles } from './articles/lgs-guides';
 import { dilGuideArticles } from './articles/dil-guides';
+import type { EditorialSource } from './editorial-sources';
 
 export type ArticleCategorySlug = 'yks' | 'lgs' | 'dil-sinav-koclugu';
 
@@ -14,7 +15,7 @@ export type Article = ArticleSummary & {
   category: ArticleCategorySlug;
   intro: string[];
   sections: { title: string; body: string | string[] }[];
-  references?: { title: string; detail: string }[];
+  references?: EditorialSource[];
 };
 
 type Category = {
@@ -136,8 +137,8 @@ const yksArticles: Article[] = [
   {
     category: 'yks',
     slug: 'en-cok-kazanan-bolumler-2026',
-    title: '2026’da En Çok Kazandıran Meslekler',
-    description: 'TÜİK’in 2026’da yayımlanan yükseköğretim istihdam verilerine göre en yüksek kazanç sağlayan bölümler, istihdam oranları ve eğitim-meslek uyumu üzerine güncel değerlendirme.',
+    title: 'En Yüksek Kazançlı Üniversite Bölümleri: TÜİK 2025 Verileri',
+    description: '2026’da yayımlanan TÜİK verilerinde hangi lisans bölümlerinin mezunları öne çıkıyor? Ortalama kazancı, işe geçiş süresini ve istihdamı birlikte okuyun.',
     intro: [
       '2026’da yayımlanan son TÜİK verisine bakarsak listenin başında pilotaj var. Ardından Matematik Mühendisliği, Uzay Mühendisliği, Uçak Mühendisliği ve Kontrol ve Otomasyon Mühendisliği geliyor.',
       'Listenin ilk beşine bakınca bazı alışıldık isimler ortada yok. Hukuk yok mesela. Tıp ilk beşte değil. Bilgisayar mühendisliği de değil; TÜİK’in daha geniş bölüm sıralamasında 15’inci, yazılım mühendisliği ise 21’inci sırada yer alıyor.',
@@ -497,21 +498,21 @@ export const ARTICLE_CATEGORIES: Category[] = [
     slug: 'yks',
     label: 'YKS',
     shortLabel: 'YKS',
-    description: '',
+    description: 'Deneme neti aynı yerde sayıyor ya da TYT ile AYT arasında haftayı bölmekte zorlanıyorsan, buradan başlayabilirsin. Çalışma rehberlerinin yanında üniversite ve bölüm tercihleri için de kaynaklar var.',
     articles: yksArticles.map(({ slug, title, description }) => ({ slug, title, description })),
   },
   {
     slug: 'lgs',
     label: 'LGS',
     shortLabel: 'LGS',
-    description: '',
+    description: 'Okul çıkışı çalışmaya nereden başlanır? Son denemenin yanlışları haftaya nasıl taşınır? 8. sınıf öğrencileri ve velileri için çalışma, deneme ve lise tercihi rehberleri.',
     articles: lgsArticles.map(({ slug, title, description }) => ({ slug, title, description })),
   },
   {
     slug: 'dil-sinav-koclugu',
     label: 'Dil Sınav Koçluğu',
     shortLabel: 'Dil Sınav Koçluğu',
-    description: '',
+    description: 'Bir kelimeyi akılda tutmaktan süreli paragraf çözmeye kadar YDT hazırlığının ayrıntıları. Nerede takıldığına göre bir yazı seç, önerilen çalışmayı kendi denemende dene.',
     articles: dilArticles.map(({ slug, title, description }) => ({ slug, title, description })),
   },
 ];

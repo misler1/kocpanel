@@ -120,29 +120,29 @@ export const DEFAULT_FOOTER: FooterContent = {
 };
 
 export const DEFAULT_HOME: HomeContent = {
-  seoTitle: 'Koç Defterim | YKS ve LGS Öğrenci Koçluğu, Deneme Analizi ve Takip',
-  seoDescription: 'Koç Defterim (KoçDefterim); YKS ve LGS öğrencileri için birebir eğitim koçluğu, haftalık çalışma programı, deneme analizi, konu takibi ve veli bilgilendirmesi sunar.',
+  seoTitle: 'KoçDefterim | YKS ve LGS Koçluğu, Öğrenci Takibi',
+  seoDescription: 'YKS ve LGS için birebir koçluk ve dijital çalışma defteri. İstanbul Ümraniye’de yüz yüze ve online görüşme, deneme analizi ve veli takibi.',
   sections: [
     {
       id: 'hero', type: 'hero', hidden: false,
       badge: 'YKS · LGS · YDT öğrenci koçluğu',
       title: 'Öğrencinizin çalışma defteri,',
       highlight: 'artık dijital.',
-      text: 'KoçDefterim; günlük çalışmaları, deneme sonuçlarını ve hedefleri tek yerde toplar. Koçlarımız her öğrenciyi yakından takip eder, siz de sürecin her adımını görürsünüz.',
+      text: 'Haftanın planı, son deneme ve bir sonraki görüşmede konuşulacaklar aynı defterde. YKS ve LGS koçluğuna Ümraniye’de yüz yüze veya online başlayabilirsiniz.',
       buttons: [
-        { label: 'Koç Girişi', href: '/giris', style: 'primary' },
+        { label: 'Öğrenci ön kayıt formu', href: '/kayit/ogrenci', style: 'primary' },
         { label: 'Öğrenci Girişi', href: '/giris/ogrenci', style: 'secondary' },
       ],
-      appLinkLabel: '📲 Uygulamayı telefonuna ücretsiz indir →',
+      appLinkLabel: 'Uygulama kurulum rehberi',
       appLinkHref: '/uygulama',
       image: '',
     },
     {
       id: 'slider', type: 'slider', hidden: false, label: 'KoçDefterim hizmet başlıkları', speed: 34,
       items: [
-        { icon: 'school', title: 'YKS koçluğu', text: 'TYT ve AYT sürecinde deneme analizi, haftalık plan ve net takibi birlikte ilerler.', color: 'navy', image: '', href: '' },
-        { icon: 'book', title: 'LGS takip sistemi', text: 'Sınıf düzeyi, ders eksikleri ve deneme sonuçları sade bir akışla izlenir.', color: 'aqua', image: '', href: '' },
-        { icon: 'language', title: 'Dil sınav koçluğu', text: 'YDT hazırlığında kelime, reading ve soru çözüm ritmi düzenli takip edilir.', color: 'emerald', image: '', href: '' },
+        { icon: 'school', title: 'YKS koçluğu', text: 'TYT ve AYT’yi aynı haftaya sığdıran bir plan, deneme sonrası birlikte alınan kararlar.', color: 'navy', image: '', href: '/yks-kocu' },
+        { icon: 'book', title: 'LGS koçluğu', text: 'Okul düzenine uyan çalışma planı, denemeler ve veli görüşmeleri.', color: 'aqua', image: '', href: '/lgs-kocu' },
+        { icon: 'language', title: 'Dil sınavları rehberi', text: 'Kelime tekrarından süreli paragraf çözümüne, YDT için çalışma önerileri.', color: 'emerald', image: '', href: '/dil-sinav-koclugu' },
         { icon: 'users', title: 'Veli bilgilendirme', text: 'Öğrencinin çalışma temposu ve gelişimi veliler için daha anlaşılır hale gelir.', color: 'amber', image: '', href: '' },
       ],
     },
@@ -173,10 +173,10 @@ export const DEFAULT_HOME: HomeContent = {
     },
     {
       id: 'cta', type: 'cta', hidden: false,
-      title: 'Sürece bugün başlayın.', text: '',
+      title: 'İlk görüşmede öğrencinin haftasını konuşalım', text: 'Ümraniye’de yüz yüze ya da online görüşme için öğrenci ön kayıt formunu doldurabilirsiniz.',
       buttons: [
-        { label: 'Koç Girişi', href: '/giris', style: 'primary' },
-        { label: 'Öğrenci Girişi', href: '/giris/ogrenci', style: 'secondary' },
+        { label: 'Öğrenci ön kayıt formu', href: '/kayit/ogrenci', style: 'primary' },
+        { label: 'Koçla tanışın', href: '/koclarimiz/musa-isler', style: 'secondary' },
       ],
     },
   ],

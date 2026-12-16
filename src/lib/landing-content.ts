@@ -1,338 +1,241 @@
-// Arama odaklı tanıtım sayfaları: her sayfa tek bir arama niyetine ("yks koçu", "lgs koçu" vb.) odaklanır.
-// Üst menüdeki "Koç Defterim" açılır menüsü, site haritası ve sayfalar arası bağlantılar bu listeden beslenir.
+import { learningReview, lgsGuide, yksGuide, type EditorialSource } from './editorial-sources';
 
 export type LandingPage = {
   slug: string;
   navLabel: string;
   metaTitle: string;
   description: string;
-  keywords: string[];
   eyebrow: string;
   h1: string;
-  intro: string[];
-  sections: { title: string; body: string[] }[];
-  faq: { q: string; a: string }[];
+  intro: readonly string[];
+  sections: readonly { title: string; body: readonly string[] }[];
+  faq: readonly { q: string; a: string }[];
+  sources: readonly EditorialSource[];
+  coaching?: boolean;
 };
 
-export const LANDING_PAGES: LandingPage[] = [
+export const LANDING_PAGES = [
   {
     slug: 'koc-defterim',
-    navLabel: 'Koç Defterim nedir?',
-    metaTitle: 'Koç Defterim Nedir? YKS ve LGS Eğitim Koçluğu ve Ders Takip Sistemi',
-    description: 'Koç Defterim; YKS ve LGS öğrencileri için birebir eğitim koçluğu ile haftalık program, deneme analizi ve veli raporunu bir araya getiren dijital koçluk defteridir.',
-    keywords: ['Koç Defterim', 'KoçDefterim', 'koç defteri', 'eğitim koçluğu', 'öğrenci takip sistemi', 'YKS koçluğu', 'LGS koçluğu'],
-    eyebrow: 'Koç Defterim',
-    h1: 'Koç Defterim: Öğrencinin çalışma defteri, artık koçuyla ortak.',
+    navLabel: 'KoçDefterim nedir?',
+    metaTitle: 'KoçDefterim Nedir? Program, Deneme ve Veli Takibi',
+    description: 'KoçDefterim’in öğrenci, koç ve veli ekranları nasıl çalışır? Bir haftalık programdan deneme analizine, örnek bir çalışma gününe göz atın.',
+    eyebrow: 'KoçDefterim uygulaması',
+    h1: 'Bir haftalık çalışma KoçDefterim’de nasıl görünür?',
     intro: [
-      'Her koçun bir defteri vardır. İçinde öğrencinin hedefi, geçen haftanın netleri, son görüşmede konuşulanlar, “bu hafta paragrafa ağırlık ver” gibi küçük notlar. Yıllarca bu defterler kâğıttı. Ve kâğıt defterin bir sorunu vardı: Öğrenci o deftere bakamıyordu.',
-      'Koç Defterim bu defteri ortak bir yere taşıyor. Koç planı yazıyor, öğrenci her gün ne çalıştığını işaretliyor, veli de çocuğunun gelişimini tahmin etmek yerine görebiliyor.',
-      'Ama Koç Defterim yalnızca bir uygulama değil. Arkasında birebir eğitim koçluğu var. Defter, o koçluğun izini tutuyor.',
+      'Pazartesi programı açtın. Çarşamba o programa uymadın. Pazar günü ise neyi neden değiştirdiğini hatırlamak için üç ayrı mesajlaşmayı karıştırıyorsun. Tanıdık mı?',
+      'KoçDefterim’de haftalık plan, günlük çalışma kaydı ve deneme sonuçları aynı öğrenci ekranında durur. Koçuyla çalışan bir öğrenci, görüşmede alınan kararın ertesi günkü görevine nasıl dönüştüğünü görebilir.',
     ],
     sections: [
       {
-        title: 'Koç Defterim ne yapar?',
+        title: 'Öğrenci ekranında bir çarşamba',
         body: [
-          'Kısaca söylemek gerekirse: YKS ve LGS’ye hazırlanan öğrencinin sınav yılını görünür kılar.',
-          'Koç her hafta öğrenciye ders ders, konu konu bir çalışma programı hazırlar. Öğrenci gün içinde bir görevi bitirdiğinde onu işaretler ve kaç soru çözdüğünü, kaçını doğru yaptığını yazar. Deneme sonuçları ders ders kaydedilir, netlerin seyri grafikte görünür. Konu ilerleyişi, görüşme notları ve hedef netler aynı yerde durur.',
-          'Bütün bunların amacı öğrenciyi sıkıştırmak değil. Tersine, yükü görünür kılarak yönetilebilir hâle getirmek. Bir öğrenci “çok çalışıyorum ama ilerlemiyorum” dediğinde, defter o cümlenin arkasındaki gerçeği gösterir: Gerçekten çok mu çalışıyor, yoksa sevdiği derse mi kaçıyor? Netler mi durgun, yoksa deneme yayınları mı zorlaştı?',
+          'Diyelim ki programda 20 problem ve bir paragraf testi var. Paragraf bitti, problemlerin yarısında durdun. Uygulamada yaptığın çalışmayı kaydedersin. Plan dışı bir tekrar yaptıysan onu da eklersin. Görüşme günü geldiğinde yalnızca tamamlanan kutular görünmez. Yarım kalan işe de geri dönebilirsiniz.',
+          'Bu örnekte bakılacak ilk şey 10 sorunun eksik kalması olmayabilir. Belki ilk dört soru aynı adımda takıldı. O ayrıntı görünür olduğunda, ertesi gün için 20 yeni soru yazmak yerine nereden başlanacağı belli olur.',
         ],
       },
       {
-        title: 'Kimler için?',
+        title: 'Koç ve veli aynı haftadan ne görür?',
         body: [
-          'YKS öğrencileri için: TYT ve AYT dengesini kurmak, deneme sonuçlarını yorumlamak ve tercih hedefini canlı tutmak isteyen 11., 12. sınıf ve mezun öğrenciler.',
-          'LGS öğrencileri için: Okul derslerini, yeni nesil soru pratiğini ve deneme takibini düzenli yürütmek isteyen 7. ve 8. sınıf öğrencileri.',
-          'Veliler için: Çocuğunun sürecini “ders çalıştın mı?” sorusuna sıkışmadan, gerçek verilerle görmek isteyen aileler. Koç Defterim’de veliye özel bir panel ve PDF olarak indirilebilen gelişim raporu var.',
-          'Kurumlar için: Rehberlik servisi, kurs ya da yurt gibi öğrencilerini sınıf ve öğretmen bazında izlemek isteyen eğitim kurumları.',
+          'Koç, haftalık görevleri ve günlük çalışma kayıtlarını denemelerle birlikte inceler. Örneğin geometride net düşmüşse, önceki haftalarda çalışılan konulara bakıp tekrarın planın neresine gireceğine karar verebilir.',
+          'Veli, kendisine açılan hesapta bağlı öğrencinin program ve gelişim özetine ulaşabilir. Koç, uygun olduğunda paylaşılabilir bir rapor bağlantısı da oluşturabilir. Akşam evde işe yarayacak soru bazen grafikten daha basittir. “Bu hafta seni en çok ne uğraştırdı?”',
         ],
       },
       {
-        title: 'Koçluk mu, uygulama mı?',
+        title: 'Telefon, bilgisayar ve koçluk görüşmesi',
         body: [
-          'İkisi birden. Ama sırası belli: önce koçluk.',
-          'Bir uygulama sana hatırlatma gönderebilir, grafik çizebilir. Ama deneme sonrası moralin bozulduğunda seninle konuşamaz. Neden üç haftadır geometriye hiç dokunmadığını sana nazikçe soramaz. Bunu bir insan yapar.',
-          'Koç Defterim’deki koçluk görüşmelerini Psikolojik Danışman Musa İşler yürütüyor. Görüşmelerde yalnızca haftalık görevler değil; çalışma alışkanlıkları, motivasyon, sınav kaygısı ve hedefin kendisi de konuşuluyor. Uygulama ise bu görüşmelerin arasında kalan altı günü taşıyor.',
-        ],
-      },
-      {
-        title: 'Yüz yüze ve online',
-        body: [
-          'Görüşmeler İstanbul Ümraniye’de yüz yüze, Türkiye’nin her yerinden ise online yapılabiliyor. Online görüşmede de öğrenci ve koç aynı defteri kullandığı için mesafe takibi zorlaştırmıyor.',
-          'Öğrenci programını telefonundan görüyor, koçuna uygulama içinden mesaj yazabiliyor. Koç da her gün öğrencinin ne çalıştığını, hangi görevin geride kaldığını görüyor.',
-        ],
-      },
-      {
-        title: 'Neden “defter”?',
-        body: [
-          'Çünkü bir defter kişiseldir. Herkesin defteri farklıdır. Hazır bir program şablonu herkese aynı şeyi verir. Bir defter ise sahibinin hayatını, ritmini, zorlandığı yerleri taşır.',
-          'Koç Defterim’de de her öğrencinin programı, okul saatlerine, kurs günlerine, deneme takvimine ve o haftaki moraline göre şekilleniyor. Bir hafta yoğun geçtiyse ertesi hafta hafifliyor. Bir konu denemede zayıf çıktıysa, bir sonraki haftanın programına geri dönüyor.',
-          'Kısacası defter, öğrenciyle birlikte değişiyor.',
+          'Defter tarayıcıdan açılır. Telefonuna kurmak istersen sitedeki uygulama rehberi iPhone ve Android adımlarını gösterir. Öğrenci okuldan sonra programına telefondan bakabilir, koç da bir sonraki görüşmeye aynı haftanın kayıtlarıyla hazırlanır.',
+          'Koçluk görüşmeleri İstanbul Ümraniye’de yüz yüze veya online yapılır. Görevler, denemeler ve yazışmalar görüşmeler arasındaki takibi kolaylaştırır.',
         ],
       },
     ],
     faq: [
-      { q: 'Koç Defterim nedir?', a: 'Koç Defterim, YKS ve LGS öğrencileri için birebir eğitim koçluğunu; haftalık çalışma programı, günlük çalışma kaydı, deneme analizi, konu takibi ve veli raporuyla bir araya getiren dijital koçluk defteridir.' },
-      { q: 'KoçDefterim ve Koç Defterim aynı şey mi?', a: 'Evet. Marka adımız bitişik (KoçDefterim) ya da ayrı (Koç Defterim) yazılabiliyor; ikisi de aynı koçluk hizmetini ve aynı uygulamayı ifade ediyor.' },
-      { q: 'Koç Defterim’i kimler kullanabilir?', a: 'Koçluk alan öğrenciler, onların velileri ve koçlar. Ayrıca öğrencilerini sınıf ve öğretmen bazında izlemek isteyen eğitim kurumları da kullanabiliyor.' },
-      { q: 'Koçluk görüşmeleri nerede yapılıyor?', a: 'İstanbul Ümraniye’de yüz yüze, Türkiye’nin her yerinden ise online olarak.' },
-      { q: 'Veliler süreci nasıl takip ediyor?', a: 'Veliler kendilerine açılan veli paneline telefon numaralarıyla giriş yapıp çocuklarının haftalık programını, çözdüğü soruları, deneme sonuçlarını ve hedef netlerini görebiliyor. Koç ayrıca veliye giriş gerektirmeyen bir rapor linki gönderebiliyor; rapor PDF olarak da indirilebiliyor.' },
+      { q: 'KoçDefterim’e telefonumdan girebilir miyim?', a: 'Evet. Tarayıcıdan açabilir veya sitedeki uygulama kurulum rehberinden ana ekrana ekleme adımlarını izleyebilirsin.' },
+      { q: 'Veli, öğrencinin hesabını mı kullanır?', a: 'Veliye kendi hesabı açılabilir. Veli bu hesaptan yalnızca kendisine bağlanan öğrencilerin özetini görür.' },
     ],
+    sources: [{ title: 'KoçDefterim uygulama kurulum rehberi', detail: 'iPhone ve Android’de kurulum ve giriş adımları.', url: '/uygulama' }],
   },
   {
     slug: 'yks-kocu',
-    navLabel: 'YKS Koçu',
-    metaTitle: 'YKS Koçu: Birebir TYT-AYT Koçluğu ve Deneme Takibi | Koç Defterim',
-    description: 'YKS koçu ne yapar, en iyi YKS koçu nasıl seçilir? TYT ve AYT için birebir eğitim koçluğu, haftalık program, deneme analizi ve veli raporu. Ümraniye’de yüz yüze, Türkiye geneli online.',
-    keywords: ['YKS koçu', 'YKS koçluğu', 'en iyi YKS koçu', 'TYT AYT koçluk', 'online YKS koçu', 'Ümraniye YKS koçu', 'üniversite sınavı koçu'],
-    eyebrow: 'YKS Koçluğu',
-    h1: 'YKS koçu: Sana ne çalışacağını değil, nasıl ilerleyeceğini gösteren biri.',
+    navLabel: 'İstanbul YKS Koçu',
+    metaTitle: 'İstanbul YKS Koçu ve TYT–AYT Koçluğu | KoçDefterim',
+    description: 'İstanbul Ümraniye’de yüz yüze ve Türkiye geneli online YKS koçluğu. TYT–AYT programını, deneme takibini ve koç seçme ölçütlerini inceleyin.',
+    eyebrow: 'Ümraniye’de yüz yüze · Türkiye geneli online',
+    h1: 'İstanbul YKS koçu ile TYT ve AYT hazırlığı',
     intro: [
-      'Bir YKS öğrencisinin önünde aylarca süren bir yol var. TYT, AYT, onlarca konu, yüzlerce deneme. Ve çoğu öğrenci bu yolu yalnız yürümeye çalışıyor: İnternetten bulduğu bir program, arkadaşının önerdiği kaynaklar, her deneme sonrası değişen bir moral.',
-      'Bir YKS koçu bu yolda sana eşlik eder. Senin yerine çalışmaz; ama nereye baktığını, neyi atladığını, nerede takılıp kaldığını görmeni sağlar.',
-      'Koç Defterim’de YKS koçluğu birebir görüşmelerle ve her gün kullanılan bir çalışma defteriyle yürüyor.',
+      'Deneme bitti. Türkçe beklediğinden iyi, matematik yine aynı yerde. Bir de arkadaşının “AYT’ye hâlâ başlamadın mı?” demesi var. Eve dönerken programı baştan yazmaya karar verdin. O program, kaçıncısı acaba?',
+      'KoçDefterim’de YKS görüşmelerini Psikolojik Danışman Musa İşler yürütüyor. İlk görüşmede hedefin, son denemelerin ve okul ya da iş düzenin konuşulur. Oradan, elindeki gerçek zamana sığan bir ilk hafta çıkar.',
     ],
     sections: [
       {
-        title: 'YKS koçu ne yapar?',
+        title: 'Bir deneme, iki ayrı çalışma kararı',
         body: [
-          'Önce tabloyu çıkarır. Hedef bölümün ne, son denemelerin nerede, hangi derste nasıl bir eksik var, haftada gerçekten kaç saatin var? Okul, dershane, ulaşım, uyku… Hepsi masaya konur.',
-          'Sonra bu tabloya göre haftalık bir program kurar. “Matematik çalış” gibi genel görevler değil; hangi konu, hangi kaynak, kaç soru. Program senin hayatına göre şekillenir. Okulun yoğun olduğu gün hafif, boş günün derin çalışma ile dolar.',
-          'Her denemeden sonra yanlışlarına birlikte bakılır. Netin neden artmadığı, zamanın nerede kaybolduğu, hangi konunun tekrar programa girmesi gerektiği konuşulur. Bir sonraki haftanın planı bu analize göre değişir.',
-          'Ve bazen konu ders olmaz. Denemeden sonra yaşadığın hayal kırıklığı, ailenden gelen baskı, motivasyonun düştüğü haftalar… Bir koç bunları da duyar. Çünkü bu konuşulmadığında, en iyi program bile kâğıt üzerinde kalır.',
+          'Bir TYT matematik denemesinde boş bıraktığın beş soruyu önüne koy. Üçünü eve gelince çözebildin, ikisinde çözümü izledikten sonra bile nereden başlayacağını bulamadın diyelim. İlk üç soru için süreli kısa bir set, diğer ikisi için konuya dönüp birkaç benzer soru çözmek mantıklı olabilir.',
+          'Görüşmede bu ayrımı birlikte yaparız. Sonra haftalık programa hangi kaynağı hangi gün açacağını yazarsın. Bir sonraki denemede aynı tür soruyu tanıyabiliyor musun, ona bakılır. Toplam net bazen olduğu yerde kalır. Yine de nereden ilerleyeceğini bilirsin.',
         ],
       },
       {
-        title: 'TYT ve AYT dengesi',
+        title: 'TYT ile AYT aynı haftaya nasıl sığar?',
         body: [
-          'YKS’de yerleştirme puanına TYT yüzde 40, AYT yüzde 60 katkı yapıyor. Bu oran, öğrencilerin çoğunu iki uç arasında savuruyor: Ya TYT’yi bırakıp AYT’ye geçiyorlar ya da TYT’de takılıp AYT’ye hiç başlayamıyorlar.',
-          'Bir YKS koçunun asıl işlerinden biri bu dengeyi senin netlerine, sınıfına ve hedefine göre kurmak. TYT’si 60 netin altında olan bir öğrenciyle, TYT’si 100’ü geçmiş bir öğrencinin haftası aynı olamaz.',
-          'Bu konuyu ayrıntılı olarak “TYT mi AYT mi Öncelikli?” yazımızda anlattık.',
+          'Bir mezun öğrenci sabah iki kesintisiz çalışma bloğu açabilir. Okuldan geç dönen bir 12. sınıf öğrencisinin salı akşamı ise belki tek bir bloğu vardır. İki öğrencinin denemesi benzer gelse bile programları böylece ayrı yollara gider.',
+          'Hedef bölümün puan türü için ÖSYM kılavuzuna bakılır. Ardından hangi AYT konusunun temel eksiği yüzünden beklediğine, hangi TYT çalışmasının kısa tekrarlarla sürdürülebileceğine karar verilir. Hafta aksadığında yapılacak ilk iş, kalan saatlere yeniden bakmaktır.',
         ],
       },
       {
         title: 'En iyi YKS koçu nasıl seçilir?',
         body: [
-          '“En iyi YKS koçu” diye arama yapan birine dürüst bir cevap vermek istiyorum: Herkes için en iyi tek bir koç yok. Senin için en iyi koç, senin ihtiyacına uyan koç.',
-          'Yine de seçerken bakabileceğin birkaç ölçüt var. Birincisi: Koç, senin hakkında karar vermeden önce seni dinliyor mu? İlk görüşmede sana hazır bir program uzatan biri, senin hayatını tanımadan plan yapıyor demektir.',
-          'İkincisi: Takip nasıl yapılıyor? Haftada bir görüşüp aradaki altı günü sana bırakan bir koçlukla, her gün ne çalıştığını görebilen bir koçluk aynı şey değil.',
-          'Üçüncüsü: Koç sadece dersle mi ilgileniyor? Sınav yılı yalnızca akademik bir süreç değil. Kaygı, motivasyon ve aile ilişkileri de netlerin içinde. Bu alanlarda eğitimi ve deneyimi olan bir koç, sana daha geniş bir destek sunar.',
-          'Dördüncüsü: Veli süreçten nasıl haberdar oluyor? Velinin sürekli “ders çalıştın mı?” diye sorduğu bir ev, öğrenciyi yorar. Velinin gelişimi düzenli olarak görebildiği bir sistem, evdeki gerginliği azaltır.',
-          'Beşincisi: Kendini rahat hissediyor musun? Bir koçla aylarca çalışacaksın. Ona zorlandığını, kaçtığını, korktuğunu söyleyebiliyor olman gerekiyor.',
+          'İlk görüşmede son denemeni yanında götür ve şu soruyu sor. “Önümüzdeki hafta tek bir şeyi değiştirecek olsak neyi seçerdiniz?” Yanıtın senin kâğıdındaki bir örneğe dayanması, çalışma biçimi hakkında fikir verir.',
+          'Görüşmeler arasında iletişimin nasıl yürüdüğünü, program aksarsa kimin nasıl güncelleyeceğini ve ücretin hangi görüşmeleri kapsadığını konuş. Sonra kendine daha kişisel bir soru sor. Yapamadığın bir görevi, bir mazeret hazırlamadan, bu kişiye anlatabilecek misin? YKS yılı boyunca işinize yarayacak bilgi bazen tam oradadır.',
         ],
       },
       {
-        title: 'Koç Defterim’de YKS koçluğu nasıl işliyor?',
+        title: 'Ümraniye’de yüz yüze veya online görüşme',
         body: [
-          'İlk görüşmede hedefin, mevcut durumun ve haftalık zamanın konuşulur. Ardından ilk haftalık program hazırlanır ve Koç Defterim uygulamasına yüklenir.',
-          'Gün içinde bir görevi bitirdiğinde onu uygulamada işaretlersin ve kaç soru çözdüğünü yazarsın. Plan dışı çalıştıysan onu da eklersin. Çalışma serini, rozetlerini ve hedef netine ne kadar yaklaştığını görürsün.',
-          'Koçun her gün ne çalıştığını görür. Bir görev üç gündür bekliyorsa ya da bir dersten hiç soru çözülmüyorsa bunu fark eder ve seninle konuşur. Deneme sonuçların ders ders kaydedilir; görüşmelerde bu veriler üzerinden konuşulur.',
-          'Velin de kendi panelinden programını ve gelişimini görebilir. Koçun ona düzenli olarak bir gelişim raporu da gönderebilir.',
-        ],
-      },
-      {
-        title: 'Koç kim?',
-        body: [
-          'Koç Defterim’deki YKS koçluğunu Psikolojik Danışman Musa İşler yürütüyor. 2014 yılında Marmara Üniversitesi Psikolojik Danışmanlık ve Rehberlik bölümünden mezun oldu; uzun yıllar okullarda öğrenci, veli ve öğretmenlerle rehberlik çalışmaları yürüttü.',
-          'Koçluk görüşmelerinde akademik planlamanın yanında sınav kaygısı, motivasyon ve çalışma alışkanlıkları da ele alınıyor. Görüşmeler İstanbul Ümraniye’de yüz yüze, Türkiye’nin her yerinden ise online yapılabiliyor.',
+          'İstanbul’da yüz yüze görüşmek istersen Ümraniye seçeneğini değerlendirebilirsin. Okul çıkışındaki ulaşımı da hesaba kat. Online görüşmede son denemeni ve haftalık programı ekranda birlikte açabilirsiniz. İki görüşme biçiminde de çalışma kaydın KoçDefterim’de kalır.',
+          'Ön kayıt formundan sonra tanışma görüşmesi için iletişime geçilir. Yanına son bir veya iki deneme sonucunu ve normal bir okul haftasını gösteren kısa bir not alman yeterli bir başlangıç.',
         ],
       },
     ],
     faq: [
-      { q: 'YKS koçu ne iş yapar?', a: 'YKS koçu öğrencinin hedefini, netlerini ve haftalık zamanını değerlendirip ona özel bir çalışma programı hazırlar, denemeleri birlikte analiz eder, programı her hafta bu analize göre günceller ve motivasyon, kaygı gibi sınav sürecindeki zorluklarda öğrenciye eşlik eder.' },
-      { q: 'YKS koçluğu kaçıncı sınıfta başlamalı?', a: 'Kesin bir kural yok. 11. sınıfta başlamak okul derslerini sağlam tutmak ve TYT temelini kurmak için zaman kazandırır. 12. sınıf ve mezun öğrenciler için ise koçluk, kalan zamanı en verimli şekilde kullanmayı sağlar.' },
-      { q: 'Online YKS koçluğu yüz yüze kadar işe yarar mı?', a: 'Takip düzenli yapıldığında evet. Koç Defterim’de öğrenci ve koç aynı uygulamayı kullandığı için koç, öğrencinin her gün ne çalıştığını online görüşmede de görebiliyor.' },
-      { q: 'En iyi YKS koçu nasıl anlaşılır?', a: 'Öğrenciyi dinleyerek program hazırlayan, takibi yalnızca haftalık görüşmeye bırakmayan, ders kadar motivasyon ve kaygıyla da ilgilenen, veliyi sürece dahil eden ve öğrencinin kendini rahat ifade edebildiği koç, o öğrenci için iyi bir koçtur.' },
-      { q: 'YKS koçluğuna nasıl başvurabilirim?', a: 'Sitedeki öğrenci kayıt formunu doldurarak başvurabilirsin. Başvurunun ardından tanışma görüşmesi için seninle iletişime geçilir.' },
+      { q: 'İstanbul’da YKS koçluğu nerede yapılıyor?', a: 'Yüz yüze görüşmeler İstanbul Ümraniye’de, online görüşmeler Türkiye genelinde yapılabiliyor.' },
+      { q: 'Mezun öğrenciler YKS koçluğuna başvurabilir mi?', a: 'Evet. Mezun öğrencinin programı önceki hazırlığı, son denemeleri, mevcut zamanı ve hedef bölümü üzerinden hazırlanır.' },
     ],
+    sources: [yksGuide, learningReview],
+    coaching: true,
   },
   {
     slug: 'lgs-kocu',
-    navLabel: 'LGS Koçu',
-    metaTitle: 'LGS Koçu: 8. Sınıf İçin Birebir LGS Koçluğu ve Takip | Koç Defterim',
-    description: 'LGS koçu ne yapar, en iyi LGS koçu nasıl seçilir? 7. ve 8. sınıf öğrencileri için birebir LGS koçluğu, haftalık program, deneme analizi, sınav kaygısı desteği ve veli paneli.',
-    keywords: ['LGS koçu', 'LGS koçluğu', 'en iyi LGS koçu', '8. sınıf koçluk', 'online LGS koçu', 'Ümraniye LGS koçu', 'liseye geçiş koçluğu'],
-    eyebrow: 'LGS Koçluğu',
-    h1: 'LGS koçu: 14 yaşında bir öğrencinin ilk büyük sınavında yanında olan biri.',
+    navLabel: 'İstanbul LGS Koçu',
+    metaTitle: 'İstanbul LGS Koçu ve 8. Sınıf Koçluğu | KoçDefterim',
+    description: 'İstanbul Ümraniye’de yüz yüze veya online LGS koçluğu. Okula uygun haftalık plan, deneme incelemesi ve veli görüşmeleri nasıl ilerler?',
+    eyebrow: 'Ümraniye’de yüz yüze · Türkiye geneli online',
+    h1: 'İstanbul LGS koçu ile okul ve sınav hazırlığını planlamak',
     intro: [
-      'LGS çoğu öğrencinin hayatındaki ilk büyük sınav. 13-14 yaşında bir çocuk, bir yandan okul derslerini yetiştirmeye, bir yandan yeni nesil sorulara alışmaya, bir yandan da bütün ailenin beklentisini taşımaya çalışıyor.',
-      'Bu yükü taşımak için yalnızca daha fazla test kitabına değil, bir düzene ve bir rehbere ihtiyaç var. LGS koçu tam olarak bunu sağlar.',
-      'Koç Defterim’de LGS koçluğu; öğrencinin yaşına uygun bir dille, birebir görüşmelerle ve aileyi de sürece dahil eden bir takip sistemiyle yürüyor.',
+      'Akşam yemeği bitmiş, matematik defteri açık. “Biraz daha çözsen?” diyorsunuz. Çocuğunuz “Zaten çözdüm” diyor. İkiniz de aynı akşamdan söz ediyorsunuz, ama biriniz defterdeki boş sayfayı, diğeriniz orada geçirdiği zamanı görüyor.',
+      'LGS koçluğunda o iki bakışa da yer açıyoruz. Psikolojik Danışman Musa İşler, öğrenciyle okul temposuna uyan bir plan hazırlıyor. Veli de görüşmelerde neyin işe yaradığını ve nerede desteğe gerek olduğunu konuşabiliyor.',
     ],
     sections: [
       {
-        title: 'LGS koçu ne yapar?',
+        title: 'İlk hafta okul çantasından başlar',
         body: [
-          'LGS koçu önce öğrenciyi tanır. Okulda hangi derslerde zorlanıyor? Ders çalışma alışkanlığı var mı? Deneme sonuçları nerede? Okul ve kurs dışında ne kadar zamanı var?',
-          'Sonra bu tabloya göre haftalık bir program hazırlar. LGS’de bir öğrencinin okul derslerinden kopmadan sınava hazırlanması gerekiyor; bu yüzden program okulda o hafta işlenen konularla uyumlu ilerler.',
-          'Denemeler ders ders analiz edilir. Türkçe, Matematik ve Fen Bilimlerinin katsayısı 4, diğer derslerin katsayısı 1 olduğu için bu üç derse özel bir dikkat gösterilir. Ama diğer derslerdeki kolay netler de ihmal edilmez.',
-          'Ve en az bunlar kadar değerli bir iş: Öğrencinin kaygısını, isteksiz olduğu dönemlerini ve aileyle yaşadığı gerginlikleri duymak.',
+          'Önce okulda hangi konuların işlendiğine, kurs ve ödev günlerine, öğrencinin eve kaçta döndüğüne bakarız. Perşembe ödevi ağırsa o akşama bir deneme daha eklemek kolaydır, masada oturup yapmak zor. İlk program bu farkı hesaba katar.',
+          'Öğrenci programdaki görevleri KoçDefterim’de görür. Neyi tamamladığını kaydedebilir, zorlandığı soruyu görüşmeye getirebilir. “Fen kötü” cümlesi zamanla yerini daha açık bir cümleye bırakır. “Grafiği okuyorum ama sorunun hangisini istediğini kaçırıyorum.” Şimdi çalışacak bir şeyimiz var.',
         ],
       },
       {
-        title: 'LGS koçluğunda veli nerede durur?',
+        title: 'Deneme günü eve hangi soru gelsin?',
         body: [
-          'YKS’de öğrenci genellikle kendi sürecini kendisi yönetir. LGS’de ise aile çok daha yakındadır. Bu yakınlık bazen destek, bazen de baskıya dönüşebiliyor.',
-          'Koç Defterim’de veliler kendilerine özel bir panelden çocuklarının haftalık programını, çözdüğü soruları, deneme sonuçlarını ve hedef netlerini görebiliyor. Böylece evde sürekli “ders çalıştın mı, kaç net yaptın?” sorusuna gerek kalmıyor; veri zaten görünür.',
-          'Veli görüşmelerinde ise rakamların ötesine geçiliyor. Çocuğun bu süreçte nasıl desteklenebileceği, evde nasıl bir dilin işe yaradığı, kaygının nasıl azaltılabileceği konuşuluyor.',
+          '“Kaç net?” merak edilir elbette. Öğrenci eve gelir gelmez sorulduğunda, denemeyi anlatacağı alan daralabilir. Sakin bir anda “Bugün seni şaşırtan soru hangisiydi?” diye sorun. Bazen iyi yaptığı bir şeyi de ilk kez o sırada duyarsınız.',
+          'Veli panelinde çalışma özeti ve deneme sonuçları görülebilir. Görüşmede ise rapordaki bir değişime bakıp evde uygulanabilecek küçük bir karar alırız. Örneğin iki haftadır aksayan akşam çalışmasını yeniden hatırlatmak yerine, çocuğun daha rahat başladığı bir saat seçilebilir.',
         ],
       },
       {
         title: 'En iyi LGS koçu nasıl seçilir?',
         body: [
-          '“En iyi LGS koçu” araması yapan bir veliye dürüst bir şey söylemek istiyorum: En iyi koç, çocuğunuzun ihtiyacına en iyi cevap veren koçtur. Bu da her çocuk için farklı.',
-          'Yine de seçerken bakabileceğiniz birkaç ölçüt var. Birincisi: Koç çocuğunuzla onun yaşına uygun bir dille konuşabiliyor mu? 8. sınıftaki bir öğrenciyle bir YKS öğrencisiyle aynı şekilde konuşulmaz.',
-          'İkincisi: Koç sadece dersle mi ilgileniyor? LGS sürecinde sınav kaygısı, motivasyon düşüklüğü ve ergenliğin getirdiği değişimler sıkça karşımıza çıkıyor. Psikolojik danışmanlık ve rehberlik alanında eğitimi olan bir koç, bu konularda çocuğunuza daha sağlıklı bir destek sunar.',
-          'Üçüncüsü: Siz süreçten nasıl haberdar oluyorsunuz? Düzenli rapor, veli paneli ya da veli görüşmesi gibi bir sistem var mı?',
-          'Dördüncüsü: Program okul düzeniyle uyumlu mu? Okulun yükünü görmezden gelen bir program, çocuğu kısa sürede yorar.',
-          'Beşincisi: Çocuğunuz koçuyla rahat konuşabiliyor mu? İlk görüşmeden sonra ona sorun. Cevabı, size çok şey anlatacak.',
+          'İlk görüşmede koçun çocuğunuza da söz verip vermediğini izleyin. Çocuğunuz “matematiği sevmiyorum” derse ardından ne geliyor? Hazır bir öğüt mü, hangi sorularda takıldığını merak eden bir soru mu? O kısa an, aylar sürecek iletişime dair fikir verir.',
+          'Okulla uyumlu haftalık planın nasıl değiştirildiğini, denemelerin nasıl okunduğunu ve veliye hangi aralıklarla bilgi verildiğini sorun. Görüşmeden sonra çocuğunuza da fikrini sorun. “Bir daha görüşsen ona ne anlatmak isterdin?” cevabı, ilk izlenimini çoğu zaman doğrudan söyler.',
         ],
       },
       {
-        title: 'Koç Defterim’de LGS koçluğu',
+        title: 'İstanbul’da ilk görüşmeye gelirken',
         body: [
-          'İlk görüşmede öğrenci ve veliyle birlikte hedef, mevcut durum ve haftalık düzen konuşulur. Ardından ilk haftalık program hazırlanır.',
-          'Öğrenci programını Koç Defterim uygulamasında görür, çalıştığı her görevi işaretler ve kaç soru çözdüğünü yazar. Çalışma serisi ve rozetler, özellikle bu yaş grubunda düzenli çalışma alışkanlığını desteklemek için tasarlandı.',
-          'Koç her gün öğrencinin ne çalıştığını görür. Deneme sonuçları ders ders kaydedilir ve görüşmelerde bu veriler üzerinden konuşulur. Veli de kendi panelinden süreci izler.',
-          'Koçluk görüşmelerini Psikolojik Danışman Musa İşler yürütüyor. Görüşmeler İstanbul Ümraniye’de yüz yüze, Türkiye’nin her yerinden ise online yapılabiliyor.',
+          'Yüz yüze görüşmeler Ümraniye’de yapılır. Okul çıkışı ulaşım süresi ağır geliyorsa online görüşme de mümkün. İlk buluşmada son deneme sonucu, ders ve kurs saatleri ile çocuğunuzun kendi sorusu işimizi kolaylaştırır.',
+          'Sınavın başvuru koşulları, oturumları ve yerleştirme kuralları için MEB’in ilgili yıl kılavuzunu kullanın. Çalışma planı ise daha küçük kararlarla kurulur. Bu hafta neyi deneyeceğiz? Pazar günü neye bakıp işe yaradı diyeceğiz?',
         ],
       },
     ],
     faq: [
-      { q: 'LGS koçu ne iş yapar?', a: 'LGS koçu öğrencinin okul düzenine uygun haftalık bir program hazırlar, denemeleri ders ders analiz eder, programı bu analize göre günceller, sınav kaygısı ve motivasyon gibi konularda öğrenciye eşlik eder ve veliyi sürece dahil eder.' },
-      { q: 'LGS koçluğuna ne zaman başlanmalı?', a: '7. sınıfın ikinci döneminde ya da 8. sınıfın başında başlamak, öğrencinin okul derslerini ve sınav hazırlığını birlikte yürütmesi için yeterli zaman sağlar. Ancak 8. sınıfın ortasında başlayan öğrenciler için de düzenli bir takip fark yaratabilir.' },
-      { q: 'Online LGS koçluğu 8. sınıf öğrencisi için uygun mu?', a: 'Evet. Koç Defterim’de öğrenci programını uygulamadan takip ediyor, koç da her gün ne çalışıldığını görüyor. Veli de kendi panelinden süreci izleyebildiği için online koçlukta takip kopmuyor.' },
-      { q: 'En iyi LGS koçu nasıl anlaşılır?', a: 'Çocuğunuzla yaşına uygun bir dille konuşan, ders kadar kaygı ve motivasyonla da ilgilenen, okul düzenine uygun program yapan, sizi süreçten düzenli olarak haberdar eden ve çocuğunuzun rahat iletişim kurabildiği koç, onun için iyi bir koçtur.' },
-      { q: 'Veliler LGS sürecini nasıl takip edebilir?', a: 'Koç Defterim’de veliler kendilerine açılan veli paneline giriş yaparak çocuklarının haftalık programını, çözdüğü soruları, deneme sonuçlarını ve hedef netlerini görebiliyor. Koç ayrıca PDF olarak indirilebilen bir gelişim raporu da gönderebiliyor.' },
+      { q: 'İstanbul LGS koçluğunda veli ilk görüşmeye katılabilir mi?', a: 'İlk görüşmede öğrenci ve veliyle hedef, okul düzeni ve takip biçimi konuşulabilir.' },
+      { q: 'Okul veya kurs programı değiştiğinde ne olur?', a: 'Haftalık plan güncellenirken öğrencinin okul, kurs ve dinlenme düzeni yeniden değerlendirilir.' },
     ],
+    sources: [lgsGuide, learningReview],
+    coaching: true,
   },
   {
     slug: 'egitim-kocu',
-    navLabel: 'Eğitim Koçu',
-    metaTitle: 'Eğitim Koçu Nedir, Ne Yapar? Öğrenci Koçluğu | Koç Defterim',
-    description: 'Eğitim koçu nedir, ne yapar, rehber öğretmenden ve özel dersten farkı ne? YKS ve LGS öğrencileri için birebir eğitim koçluğu, çalışma planı, motivasyon ve sınav kaygısı desteği.',
-    keywords: ['eğitim koçu', 'eğitim koçluğu', 'öğrenci koçu', 'öğrenci koçluğu', 'akademik koçluk', 'sınav koçu', 'online eğitim koçu'],
-    eyebrow: 'Eğitim Koçluğu',
-    h1: 'Eğitim koçu: Öğrencinin kendi çalışma düzenini kurmasına eşlik eden kişi.',
+    navLabel: 'İstanbul Eğitim Koçluğu',
+    metaTitle: 'İstanbul Eğitim Koçluğu | Ümraniye ve Online',
+    description: 'İstanbul Ümraniye’de birebir eğitim koçluğu. İlk görüşme, haftalık çalışma planı, öğrenci takibi ve veli iletişiminin nasıl ilerlediğini öğrenin.',
+    eyebrow: 'İstanbul · Ümraniye',
+    h1: 'İstanbul’da birebir eğitim koçluğu',
     intro: [
-      'Özel ders öğretmeni sana bir konuyu anlatır. Rehber öğretmen okuldaki yüzlerce öğrenciye yol göstermeye çalışır. Peki her hafta senin planına bakan, denemeden sonra seninle oturan, bir haftadır neden masaya oturamadığını soran kim?',
-      'İşte eğitim koçu tam bu boşluğu doldurur.',
-      'Eğitim koçluğu, öğrencinin ne çalışacağını bilmesinden çok, nasıl çalışacağını, neden çalıştığını ve zorlandığında ne yapacağını bulmasına yardım eder.',
+      'İstanbul’da okuldan eve dönmek de günün bir parçası. Bazen kitapla baş başa geçireceğin bir saat, iki aktarma ve eve varınca yenecek bir yemeğin arkasında durur. Masaya oturmadan önce de başlamıştır günün, çoktan.',
+      'KoçDefterim’de eğitim koçluğu bu günü olduğu haliyle ele alır. Psikolojik Danışman Musa İşler ile yüz yüze görüşmeler Ümraniye’de yapılır. Ulaşım ya da okul saatleri elvermiyorsa online görüşme seçeneği de var.',
     ],
     sections: [
       {
-        title: 'Eğitim koçu ne yapar?',
+        title: 'Eğitim koçu ilk görüşmede ne sorar?',
         body: [
-          'Eğitim koçu öğrenciyle birlikte bir hedef belirler ve o hedefe giden yolu haftalara böler. Her hafta bir çalışma programı hazırlar, haftanın sonunda programın ne kadarının yapıldığına, neyin aksadığına ve nedenine birlikte bakar.',
-          'Denemeleri analiz eder. Netin artmadığı dönemlerde sorunun nerede olduğunu bulmaya çalışır: Konu eksiği mi, zaman yönetimi mi, dikkat mi, yoksa kaygı mı?',
-          'Ve öğrencinin çalışma alışkanlıklarıyla ilgilenir. Erteleme, telefon, düzensiz uyku, sevdiği derse kaçma… Bunlar konu anlatımıyla çözülmeyen ama netleri doğrudan etkileyen meselelerdir.',
+          '“Son bir haftada hangi gün çalışman kolay oldu?” sorusu iyi bir başlangıç olabilir. Cevap çoğu kez programı kurmak için işe yarayan bir ayrıntı içerir. Pazartesi kurs varmış mesela, perşembe kütüphane daha sakininmiş. Görüşmede hedef, okul düzeni ve eldeki deneme sonuçları yan yana gelir.',
+          'Doğan Cüceloğlu’nun İletişim Donanımları kitabındaki dinleme vurgusu burada bir çağrışım yapıyor. Öğrencinin haftasını kendi kelimeleriyle duymadan o haftaya görev yerleştirmek kolay. Yerine getirilmesi zor olan da genellikle o görev.',
         ],
       },
       {
-        title: 'Eğitim koçu, rehber öğretmen ve özel ders arasındaki fark',
+        title: 'Özel dersle eğitim koçluğu arasındaki fark',
         body: [
-          'Özel ders öğretmeni belirli bir dersin içeriğini öğretir. Matematikte türevi anlamıyorsan, bunu sana o anlatır. Eğitim koçu ise ders anlatmaz; hangi konuyu ne zaman, hangi kaynakla, ne kadar çalışacağını planlar ve takip eder.',
-          'Okuldaki rehber öğretmen çok değerli bir iş yapar ama genellikle yüzlerce öğrenciden sorumludur. Her öğrencinin haftalık programını tek tek izlemesi çoğu zaman mümkün değildir. Eğitim koçu ise birebir çalışır ve öğrencinin sürecini haftalık olarak takip eder.',
-          'Yani bu üçü birbirinin alternatifi değil, tamamlayıcısı. Bir öğrenci aynı anda özel ders alabilir, okulun rehberlik servisinden destek görebilir ve bir eğitim koçuyla çalışabilir.',
+          'Özel derste bir denklem adım adım açıklanabilir. Koçluk görüşmesinde o denklemin neden üçüncü haftadır ertelendiğine, öğrencinin hangi kaynakla ilerlediğine ve ne zaman yardım isteyeceğine bakılır. İhtiyaca göre ikisi bir arada yürüyebilir.',
+          'Koçlukta okul yaşantısı ve sınav hazırlığının öğrenciyi nasıl etkilediği de konuşulabilir. Görüşmenin kapsamı eğitim ve çalışma düzenidir. Psikoterapi veya sağlık hizmeti gerekiyorsa bunun için ilgili uzmana başvurulur.',
         ],
       },
       {
-        title: 'Eğitim koçluğu kimlere iyi gelir?',
+        title: 'Yüz yüze mi, online mı?',
         body: [
-          'Çok çalıştığı halde netleri artmayan öğrencilere. Çoğu zaman sorun emek değil, emeğin yönüdür.',
-          'Plan yapan ama sürdüremeyen öğrencilere. Bir program yazmak kolaydır; zor olan, onu üç hafta sonra hâlâ uyguluyor olmaktır.',
-          'Sınav kaygısı yaşayan öğrencilere. Kaygı konuşulduğunda ve yönetmenin yolları öğrenildiğinde, bildiklerini sınavda gösterebilmek kolaylaşır.',
-          'Ve çocuğunun sürecini anlamak isteyen ama sürekli soru sorarak evde gerginlik yaratmak istemeyen velilere.',
-        ],
-      },
-      {
-        title: 'Eğitim koçu seçerken neye bakmalı?',
-        body: [
-          'Eğitim koçluğu alanında henüz tek tip bir yetkinlik belgesi yok. Bu yüzden seçerken koçun eğitimine ve deneyimine bakmakta fayda var. Psikolojik danışmanlık ve rehberlik, eğitim bilimleri ya da öğretmenlik gibi alanlarda eğitim almış ve öğrencilerle uzun süre çalışmış biri, hem akademik hem de duygusal konularda daha sağlam bir destek sunar.',
-          'Takibin nasıl yapıldığını sor. Haftada bir görüşme mi, yoksa günlük takip de var mı? Veli sürece nasıl dahil oluyor?',
-          'Ve ilk görüşmeye dikkat et. Seni dinlemeden sana hazır bir program uzatan bir koç, senin hayatını tanımadan plan yapıyor demektir.',
-        ],
-      },
-      {
-        title: 'Koç Defterim’de eğitim koçluğu',
-        body: [
-          'Koç Defterim’de eğitim koçluğunu Psikolojik Danışman Musa İşler yürütüyor. Marmara Üniversitesi Psikolojik Danışmanlık ve Rehberlik bölümünden 2014 yılında mezun oldu; okullarda uzun yıllar öğrenci, veli ve öğretmenlerle rehberlik çalışmaları yürüttü.',
-          'Koçluk görüşmeleri, Koç Defterim uygulamasıyla destekleniyor. Öğrenci programını uygulamadan takip edip çalıştıklarını işaretliyor; koç her gün süreci görüyor; veli de kendi panelinden gelişimi izliyor.',
-          'Görüşmeler İstanbul Ümraniye’de yüz yüze, Türkiye’nin her yerinden ise online yapılabiliyor.',
+          'Kararı verirken bir haftayı gözünüzün önüne getirin. Ümraniye’ye geliş gidiş okul çıkışı sizi zorluyor mu? Evde yarım saat kesintisiz konuşabileceğiniz bir yer var mı? Görüşme biçimini düzenli sürdürebilmek, ilk buluşmanın rahat geçmesi kadar önemli.',
+          'İlk görüşmede takip düzenini, görüşme sıklığını ve veliye nasıl bilgi verileceğini konuşabilirsiniz. Sınava göre ayrıntıları İstanbul YKS koçu ve İstanbul LGS koçu sayfalarında bulabilirsiniz.',
         ],
       },
     ],
     faq: [
-      { q: 'Eğitim koçu nedir?', a: 'Eğitim koçu, öğrencinin akademik hedefini belirlemesine, bu hedefe uygun bir çalışma düzeni kurmasına ve bu düzeni sürdürmesine birebir eşlik eden kişidir. Ders anlatmaz; planlar, takip eder, analiz eder ve öğrencinin zorlandığı noktalarda yol gösterir.' },
-      { q: 'Eğitim koçu ile özel ders öğretmeni arasındaki fark nedir?', a: 'Özel ders öğretmeni belirli bir dersin konularını öğretir. Eğitim koçu ise ders anlatmaz; öğrencinin bütün derslerdeki çalışma planını, deneme sonuçlarını, çalışma alışkanlıklarını ve motivasyonunu takip eder.' },
-      { q: 'Eğitim koçluğu ne kadar sürer?', a: 'Genellikle bir sınav dönemi boyunca, yani birkaç ay ile bir yıl arasında sürer. Bazı öğrenciler kısa bir süre çalışma düzenini kurmak için, bazıları ise sınava kadar düzenli takip için koçluk alır.' },
-      { q: 'Online eğitim koçluğu mümkün mü?', a: 'Evet. Koç Defterim’de görüşmeler online da yapılabiliyor ve öğrenci ile koç aynı uygulamayı kullandığı için takip mesafeden etkilenmiyor.' },
+      { q: 'İstanbul’da yüz yüze eğitim koçluğu nerede?', a: 'Yüz yüze görüşmeler Ümraniye’de yapılır. Tanışma görüşmesinin ayrıntıları başvuru sonrası paylaşılır.' },
+      { q: 'İstanbul dışında yaşayanlar başvurabilir mi?', a: 'Evet. Türkiye’nin her yerinden online görüşme yapılabilir.' },
     ],
+    sources: [
+      { title: 'Doğan Cüceloğlu, İletişim Donanımları', detail: 'Dinleme ve kişiyi kendi bağlamı içinde anlamaya ilişkin okuma önerisi.' },
+      { title: 'Engin Geçtan, İnsan Olmak', detail: 'Kişinin kendi beklentileriyle çevresinin beklentileri arasındaki ilişki üzerine okuma önerisi.' },
+    ],
+    coaching: true,
   },
   {
     slug: 'ders-takibi',
     navLabel: 'Ders Takibi',
-    metaTitle: 'Ders Takibi: Öğrenci Ders ve Çalışma Takip Sistemi | Koç Defterim',
-    description: 'Öğrencinin ders takibi nasıl yapılır? Haftalık program, günlük çalışma kaydı, soru takibi, deneme analizi, konu ilerleyişi ve veli raporunu bir araya getiren ders takip sistemi.',
-    keywords: ['ders takibi', 'ders takip sistemi', 'öğrenci takip sistemi', 'çalışma takibi', 'soru takibi', 'deneme takibi', 'veli takip'],
-    eyebrow: 'Ders Takibi',
-    h1: 'Ders takibi: “Ders çalıştın mı?” sorusunun yerine geçen düzen.',
+    metaTitle: 'Ders Takibi Nasıl Yapılır? Öğrenci ve Veli Rehberi',
+    description: 'Haftalık planı, günlük çalışma kaydını ve deneme sonuçlarını birlikte okuyun. Öğrenci ve veli için örnek haftayla ders takip rehberi.',
+    eyebrow: 'Öğrenci ve veli rehberi',
+    h1: 'Ders takibi nasıl yapılır? Bir haftayı birlikte okuyalım',
     intro: [
-      'Akşam yemeği. Masada bir sessizlik. Sonra o soru geliyor: “Bugün ders çalıştın mı?” Cevap genellikle kısa: “Çalıştım.” Konu kapanıyor. Ama kimse tam olarak ne çalışıldığını bilmiyor. Öğrenci bile bazen.',
-      'Ders takibi, bu belirsizliğin yerine bir düzen koymak demek. Ne planlandı, ne yapıldı, kaç soru çözüldü, hangi konu geride kaldı, denemeler nereye gidiyor… Hepsi bir yerde, herkesin görebileceği şekilde.',
-      'Koç Defterim tam olarak bunun için tasarlandı.',
+      '“Bu hafta 240 soru çözdüm.” Güzel. Peki perşembe takıldığın soruya pazar günü geri döndün mü? Sayı emeği gösterir. Bazen emeğin nereye gittiğini anlamak için defterin kenarına yazılmış tek bir cümleye ihtiyaç duyarsın.',
+      'Ders takibi, o cümleyi bir sonraki haftanın programına taşıyabildiğinde işe yarar. Bir örnek üzerinden bakalım.',
     ],
     sections: [
       {
-        title: 'İyi bir ders takibi neleri kapsar?',
+        title: 'Pazartesi planla, çarşamba bir not bırak',
         body: [
-          'Haftalık plan: Hangi ders, hangi konu, hangi kaynak, kaç soru. Genel bir “matematik çalış” görevi değil, net bir iş tanımı.',
-          'Günlük kayıt: O gün gerçekten ne yapıldı? Plandaki görev bitti mi, kaç soru çözüldü, kaçı doğru, kaçı yanlış? Plan dışında yapılan çalışmalar da bu kayda girer.',
-          'Deneme takibi: Her denemenin sonucu ders ders kaydedilir. Tek bir denemeye değil, netlerin birkaç haftalık seyrine bakılır.',
-          'Konu ilerleyişi: Hangi konular bitti, hangileri devam ediyor, hangileri hiç başlanmadı? Denemede zayıf çıkan bir konu, “bitti” işaretli olsa bile tekrar programa döner.',
-          'Hedef: Öğrencinin ulaşmak istediği net ve bu nete ne kadar yaklaştığı.',
+          'Pazartesi iki kısa problem oturumu ve cuma bir branş denemesi yaz. Çarşamba problem oturumundan sonra kaç soru çözdüğünü ve bir zorlanma nedenini kaydet. “Oranla yüzdeyi ayırmakta zorlandım” gibi. Böyle bir not, pazar günü “çalıştım” tikinden daha çok iş görür.',
+          'Plan elbette her zaman böyle terbiyeli davranmaz. Kâğıdın üstünde bir haftaya altı kaynak, üç deneme, bir de yepyeni hayat sığdırmış olabilirsin. Oğuz Atay okurken insanın kendi ciddiyetine gülmesi gibi, o listeye bir de uzaktan bak. Yarın açacağın ilk kitabı seçmen yeter, şimdilik.',
+          'KoçDefterim’de planlı görevlerle gün içinde yaptığın ek çalışmaları aynı haftada görebilirsin. Cuma zor bir deneme geldiyse, çarşamba tuttuğun notu açıp hangi soruların yeniden inceleneceğine karar ver.',
         ],
       },
       {
-        title: 'Koç Defterim’de ders takibi nasıl yapılıyor?',
+        title: 'Pazar günü üç satırlık değerlendirme',
         body: [
-          'Koç her hafta öğrenciye uygulama üzerinden bir program gönderiyor. Öğrenci gün içinde bir görevi bitirdiğinde onu işaretliyor ve uygulama ona kısa bir soru soruyor: Kaç soru çözdün, kaçı doğru, kaçı yanlış, kaç dakika çalıştın? Böylece görevi işaretlemek ile günlük kaydı tutmak tek bir adımda oluyor.',
-          'Öğrenci plan dışında bir şey çalıştıysa onu da ekleyebiliyor. Çalışma serisi, rozetler ve hedef net kartı, düzenli çalışmayı görünür ve biraz da eğlenceli kılıyor.',
-          'Koç her öğrencinin günlük kayıtlarını, deneme sonuçlarını ve konu ilerleyişini tek ekranda görüyor. Bir görev günlerdir bekliyorsa ya da bir dersten hiç soru çözülmüyorsa bunu hemen fark ediyor.',
-        ],
-      },
-      {
-        title: 'Veliler için ders takibi',
-        body: [
-          'Veliler için ders takibinin en büyük kazancı, evdeki o akşam yemeği sorusunun gereksizleşmesi.',
-          'Koç Defterim’de velilere özel bir panel var. Veli telefon numarasıyla giriş yapıp çocuğunun bu haftaki programını, son 14 günde çözdüğü soruları, deneme sonuçlarını ve hedef netlerini görebiliyor. Koç ayrıca veliye giriş gerektirmeyen bir rapor linki gönderebiliyor; bu rapor PDF olarak da indirilebiliyor.',
-          'Bu şeffaflık bir denetim aracı değil. Amaç, veliyle öğrenci arasındaki konuşmayı “çalıştın mı?” sorusundan kurtarıp “bu hafta nasıl gitti, nerede zorlandın?” sorusuna taşımak.',
-        ],
-      },
-      {
-        title: 'Takip mi, baskı mı?',
-        body: [
-          'Ders takibi yanlış kullanıldığında bir baskı aracına dönüşebiliyor. Her kaçan görev için bir uyarı, her düşük deneme için bir sorgu… Bu durumda öğrenci kaydı tutmayı bırakır ya da gerçeği yazmamaya başlar.',
-          'Koç Defterim’de takibin amacı yargılamak değil, görmek. Bir görev yapılmadıysa bunun bir nedeni vardır; belki program çok ağırdı, belki o hafta okul çok yoğundu, belki de öğrenci bir konuda tıkanmıştı. Veri, bu nedenleri konuşmak için bir başlangıç noktası.',
-          'İyi bir takip, öğrenciye “Seni izliyorum” değil, “Seni görüyorum” der.',
-        ],
-      },
-      {
-        title: 'Kurumlar için ders takibi',
-        body: [
-          'Koç Defterim yalnızca bireysel koçluk için değil, okul rehberlik servisleri, kurslar ve yurtlar gibi kurumlar için de kullanılabiliyor.',
-          'Kurumlar öğrencilerini kurum ve sınıf/şube bazında gruplayabiliyor. Rehber öğretmen, koç, stajyer öğretmen gibi farklı roller için farklı yetkiler tanımlanabiliyor. Böylece herkes kendi sorumluluğundaki öğrencileri görüyor, öğrenci bilgileri kontrolsüz biçimde dağılmıyor.',
+          'İlk satıra sürdüreceğin bir işi yaz. İkinciye değiştireceğin bir şeyi. Üçüncüye, aradan birkaç gün geçince defteri kapatıp kendine soracağın bir soru ekle. Dunlosky ve arkadaşlarının derlemesi, kendini sınamayı ve çalışmayı zamana yaymayı farklı öğrenme koşullarında inceliyor. Bu üçüncü satır ikisini bir araya getirmek için küçük bir fırsat.',
+          'Aileyle paylaşılan raporda da önce bir örnek seçilebilir. Bir konuda üç hafta boyunca kaydedilen çalışma, tek bir denemeden daha uzun bir hikâye anlatır. Konuşmaya oradan başlamak yeter bazen.',
         ],
       },
     ],
     faq: [
-      { q: 'Ders takibi nasıl yapılır?', a: 'Etkili bir ders takibi; haftalık bir çalışma planı, o planın günlük olarak ne kadarının yapıldığını gösteren bir kayıt, çözülen soru sayıları, deneme sonuçları ve konu ilerleyişinden oluşur. Koç Defterim bu kayıtların hepsini tek bir uygulamada topluyor.' },
-      { q: 'Öğrenci ders takip sistemi ne işe yarar?', a: 'Öğrencinin ne planladığını ve gerçekte ne yaptığını görünür kılar. Böylece koç programı veriye göre güncelleyebilir, öğrenci kendi ilerleyişini görebilir, veli de çocuğunun sürecini tahmin etmek yerine bilerek takip edebilir.' },
-      { q: 'Veliler ders takibini nasıl görebilir?', a: 'Koç Defterim’de veliler kendilerine açılan veli paneline telefon numaralarıyla giriş yaparak çocuklarının programını, çözdüğü soruları ve deneme sonuçlarını görebiliyor. Koç ayrıca PDF olarak indirilebilen bir rapor linki de gönderebiliyor.' },
-      { q: 'Koç Defterim’i kurumlar kullanabilir mi?', a: 'Evet. Okul rehberlik servisleri, kurslar ve yurtlar öğrencilerini kurum ve sınıf bazında izleyebiliyor; farklı roller için farklı yetkiler tanımlanabiliyor.' },
+      { q: 'Ders takibinde sadece soru sayısı yeterli mi?', a: 'Soru sayısının yanına çalışılan konu ve nerede zorlanıldığı da yazıldığında, sonraki haftanın planını değiştirmek kolaylaşır.' },
+      { q: 'Plan dışı çalışma da kaydedilebilir mi?', a: 'Evet. KoçDefterim’de öğrenci, programında yer almayan bir çalışmayı da günlük kaydına ekleyebilir.' },
+    ],
+    sources: [
+      learningReview,
+      { title: 'Oğuz Atay, Tutunamayanlar', detail: 'Gündelik hayatın ciddiyetine mizahla bakma üzerine edebî bir gönderme.', url: 'https://iletisim.com.tr/kitap/tutunamayanlar/7279' },
     ],
   },
-];
+] as const satisfies readonly LandingPage[];
 
-export function getLandingPage(slug: string) {
+export type LandingSlug = (typeof LANDING_PAGES)[number]['slug'];
+
+export function getLandingPage(slug: LandingSlug): LandingPage | undefined {
   return LANDING_PAGES.find((page) => page.slug === slug);
 }

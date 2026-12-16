@@ -1,4 +1,5 @@
 import type { Article } from '../marketing-content';
+import { cuceloglu, frankl, learningReview, osymResults, yksGuide } from '../editorial-sources';
 
 // Dil sınavı (YDT) rehber yazıları: dil puanıyla tercih yapacak öğrenciye doğrudan hitap eden yazılar.
 export const dilGuideArticles: Article[] = [
@@ -70,15 +71,15 @@ export const dilGuideArticles: Article[] = [
       },
     ],
     references: [
-      { title: 'Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) - 2026-YKS Sınav Sonuçları.', detail: 'YDT başvuru ve katılım sayıları ile YDT İngilizce ortalaması için kullanılmıştır.' },
-      { title: 'Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) - 2026-YKS Kılavuzu.', detail: 'YDT soru sayısı, süresi ve DİL puan türünde TYT ile YDT ağırlıkları için kullanılmıştır.' },
+      osymResults,
+      yksGuide,
     ],
   },
   {
     category: 'dil-sinav-koclugu',
     slug: 'gunde-kac-kelime-ogrenilmeli-kelime-nasil-kalici-ogrenilir',
-    title: 'Günde Kaç Kelime Öğrenilmeli? Kelime Nasıl Kalıcı Öğrenilir?',
-    description: 'YDT ve YDS için günde kaç kelime öğrenilmeli? Kelimeyi kalıcı öğrenmek için aralıklı tekrar, bağlam, kelime ailesi ve kendini test etme yöntemlerini örneklerle anlatıyoruz.',
+    title: 'YDT ve YDS İçin Günde Kaç Kelime Çalışılmalı?',
+    description: 'İngilizce kelime çalışmasında günlük sayını bul. Aralıklı tekrar, örnek cümle ve kendini sınamayla bir haftalık YDT ve YDS kelime planı kur.',
     intro: [
       'Bir pazar akşamı, büyük bir kararlılıkla oturuyorsun: “Bu hafta günde 50 kelime öğreneceğim.” Pazartesi 50 kelimeyi bitiriyorsun. Salı 50 kelime daha. Çarşamba sabahı pazartesi öğrendiğin kelimelere bakıyorsun ve yarısını hatırlamıyorsun.',
       'Bu deneyimi yaşamayan dil öğrencisi yok gibi. Ve çoğu öğrenci buradan yanlış bir sonuç çıkarıyor: “Benim hafızam kötü.”',
@@ -88,9 +89,8 @@ export const dilGuideArticles: Article[] = [
       {
         title: 'Günde kaç kelime makul?',
         body: [
-          'Çoğu öğrenci için günde 15-20 yeni kelime iyi bir başlangıç noktası. Sana az gelebilir. Ama hesabı yapalım: Günde 15 kelime, haftada 6 gün, yılda yaklaşık 45 hafta. Bu yaklaşık 4 bin kelime ediyor. YDT için çok güçlü bir kelime hazinesi.',
-          'Burada kilit nokta yeni kelime sayısı değil, tekrar. Günde 50 kelime öğrenip hiç tekrar etmeyen öğrenci, ay sonunda günde 15 kelime öğrenip düzenli tekrar eden öğrencinin gerisinde kalır.',
-          'Bu yüzden yeni kelimeye ayırdığın süre kadar, belki daha fazlasını tekrara ayırmayı planla. Örneğin günde 40 dakika kelime çalışıyorsan, 15 dakikası yeni kelimeye, 25 dakikası tekrara gidebilir.',
+          'İlk oturumda 10 kelimeyle başla. İki gün sonra anlamlarını örtüp onları hatırlamaya çalış. Cümlede gördüğünde tanıdığın ama tek başına aklına gelmeyen kelimeleri ayır. Ertesi günün tekrar süresini asıl onlar belirleyecek.',
+          'Günde 40 dakika ayırabiliyorsan ilk 15 dakikada yeni kelime seç, kalan sürede eski kartları karıştır ve birkaçını cümlede kullan. İkinci haftada tekrar süresi yetmiyorsa listeyi küçült. Birikiyor çünkü kelimeler, senin okul ve deneme saatlerinse aynı kalıyor.',
         ],
       },
       {
@@ -137,12 +137,13 @@ export const dilGuideArticles: Article[] = [
       {
         title: 'Haftalık bir kelime düzeni',
         body: [
-          'Haftanın 6 günü 15-20 yeni kelime öğren. Her yeni kelimeyi bir cümleyle ve ailesiyle birlikte kaydet. Her gün önceki günlerin kelimelerini aralıklı tekrar mantığıyla tekrar et.',
+          'Hafta boyunca ilk denemende kaldırabildiğin sayıda yeni kelime ekle. Her birini bir cümle içinde gör ve birkaç gün sonra kartı kapatarak hatırla. Önceki kartların çoksa bir akşamı sadece onlara ayır.',
           'Haftanın 7. günü yeni kelime öğrenme. Sadece o haftanın kelimelerini tekrar et ve kendini test et. Hatırlayamadıklarını bir sonraki haftanın tekrar listesine ekle.',
           'Ve o çarşamba sabahına dönersek: Pazartesi öğrendiğin kelimelerin yarısını hatırlamıyorsan, bu bir başarısızlık değil. Bu, tam o kelimeleri tekrar etme zamanının geldiğini gösteren bir işaret.',
         ],
       },
     ],
+    references: [learningReview],
   },
   {
     category: 'dil-sinav-koclugu',
@@ -207,6 +208,7 @@ export const dilGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [yksGuide, learningReview],
   },
   {
     category: 'dil-sinav-koclugu',
@@ -332,6 +334,7 @@ export const dilGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [yksGuide, learningReview],
   },
   {
     category: 'dil-sinav-koclugu',
@@ -395,5 +398,6 @@ export const dilGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [yksGuide, { title: 'YÖK Lisans Atlası', detail: 'Programların puan türü ve geçmiş yerleştirme koşullarını incelemek için.', url: 'https://yokatlas.yok.gov.tr/lisans-anasayfa.php' }, frankl, cuceloglu],
   },
 ];

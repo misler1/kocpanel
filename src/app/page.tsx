@@ -5,10 +5,16 @@ import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { HomeSections } from '@/components/marketing/HomeSections';
 import { getSiteContent } from '@/lib/site/content';
+import { marketingImages } from '@/lib/marketing-images';
+import { safeImage } from '@/lib/site/safe';
 
 // Başlık ve açıklama Ayarlar > Web sitesi > Ana sayfa'dan (arama motoru)
 export async function generateMetadata(): Promise<Metadata> {
   const home = await getSiteContent('home');
+  const hero = Array.isArray(home.sections)
+    ? home.sections.find((section) => section?.type === 'hero' && !section.hidden)
+    : undefined;
+  const selectedImage = hero?.type === 'hero' ? safeImage(hero.image) : '';
   return {
     title: home.seoTitle,
     description: home.seoDescription,
@@ -17,6 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: '/',
       title: home.seoTitle,
       description: home.seoDescription,
+      images: [selectedImage ? { url: selectedImage } : { url: marketingImages.home.src, alt: marketingImages.home.alt }],
     },
   };
 }
@@ -54,7 +61,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <MarketingHeader />
 
-      <HomeSections sections={home.sections} />
+      <main><HomeSections sections={home.sections} heroFallback={marketingImages.home} /></main>
 
       <MarketingFooter />
     </div>

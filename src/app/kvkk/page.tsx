@@ -2,14 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { COMPANY } from '@/lib/legal';
+import { marketingImages } from '@/lib/marketing-images';
 
 export const metadata: Metadata = {
   title: 'KVKK Aydınlatma Metni | KoçDefterim',
   description: 'KoçDefterim kişisel verilerin işlenmesine ilişkin aydınlatma metni (6698 sayılı KVKK).',
   alternates: { canonical: '/kvkk' },
+  openGraph: { images: [{ url: marketingImages['kvkk'].src, alt: marketingImages['kvkk'].alt }] },
 };
 
-// Yer tutucular (köşeli parantez) şirket kurulunca src/lib/legal.ts'te doldurulmalı; metin bir hukukçuya kontrol ettirilmelidir.
 export default function KvkkPage() {
   return (
     <LegalPage title="Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni" href="/kvkk">
@@ -20,13 +21,14 @@ export default function KvkkPage() {
 
       <h2>1. Veri sorumlusu</h2>
       <p>
-        {COMPANY.title} (&quot;{COMPANY.brand}&quot;), adres: {COMPANY.address}, e-posta: {COMPANY.email}, KEP: {COMPANY.kep}.
+        Veri sorumlusu {COMPANY.brand} hizmetini sunan {COMPANY.title}&apos;dir. İletişim için{' '}
+        <a href={`mailto:${COMPANY.email}`} className="underline">{COMPANY.email}</a> adresine yazabilirsiniz.
       </p>
       <p>
         <b>Koç ve kurumların öğrencileri için önemli not:</b> Bir koç ya da kurum, kendi öğrencilerinin bilgilerini {COMPANY.brand}&apos;e
         kendisi giriyorsa, o öğrencilerin verileri bakımından <b>veri sorumlusu ilgili koç/kurumdur</b>; {COMPANY.brand} bu verileri koç/kurum
         adına ve talimatıyla işleyen <b>veri işleyendir</b>. Bu durumda öğrenciyi ve veliyi bilgilendirmek ve gerekli onayları almak koçun/kurumun
-        sorumluluğundadır. Kendi kendine kayıt olan öğrenciler ile koç ve kurum hesapları bakımından veri sorumlusu {COMPANY.brand}&apos;dir.
+        sorumluluğundadır. Kendi kendine kayıt olan öğrenciler ile koç ve kurum hesapları bakımından veri sorumlusu Musa İşler&apos;dir.
       </p>
 
       <h2>2. İşlenen kişisel veriler</h2>
@@ -82,8 +84,8 @@ export default function KvkkPage() {
 
       <h2>7. Saklama süresi</h2>
       <p>
-        Veriler hesap açık olduğu sürece saklanır. Hesap silindiğinde ya da abonelik sona erip hesap kapandıktan sonra [süre, ör. 6 ay] içinde
-        silinir veya anonim hale getirilir; mevzuatın daha uzun süre saklamayı gerektirdiği kayıtlar (ör. fatura) bu süre boyunca tutulur.
+        Saklama süresi kayıt türüne, işleme amacına ve varsa mevzuatta öngörülen süreye göre belirlenir. Kişisel veriler,
+        işlenmesini gerektiren sebepler ortadan kalktığında yürürlükteki mevzuata uygun olarak silinir, yok edilir veya anonim hâle getirilir.
       </p>
 
       <h2>8. Haklarınız (KVKK m. 11)</h2>
@@ -96,8 +98,9 @@ export default function KvkkPage() {
         <li>Kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme.</li>
       </ul>
       <p>
-        Başvurularınızı {COMPANY.email} adresine e-postayla, {COMPANY.kep} KEP adresine ya da {COMPANY.address} adresine yazılı olarak
-        iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz sonuçlandırılır. 18 yaşından küçük öğrenciler için başvuru velisi tarafından yapılabilir.
+        KVKK kapsamındaki başvurunuzu, daha önce veri sorumlusuna bildirdiğiniz ve sistemde kayıtlı olan e-posta adresinizi kullanarak{' '}
+        <a href={`mailto:${COMPANY.email}`} className="underline">{COMPANY.email}</a> adresine iletebilirsiniz. Başvurunuz en geç 30 gün içinde
+        yanıtlanır. Başvurunun ayrıca bir maliyet doğurması hâlinde Kurulun belirlediği tarifedeki ücret alınabilir.
       </p>
     </LegalPage>
   );

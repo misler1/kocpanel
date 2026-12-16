@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import { ArticleDetailPage } from '@/components/marketing/ArticleDetailPage';
 import { ARTICLE_CATEGORIES } from '@/lib/marketing-content';
-import { getArticleContent } from '@/lib/site/articles';
+import { articleMetadata } from '@/lib/article-seo';
 
 const CATEGORY = 'lgs';
 
@@ -13,13 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticleContent(CATEGORY, slug);
-
-  return {
-    title: article ? `${article.title} | KoçDefterim` : 'LGS | KoçDefterim',
-    description: article?.description,
-    alternates: { canonical: article ? `/lgs/${article.slug}` : '/lgs' },
-  };
+  return articleMetadata(CATEGORY, slug);
 }
 
 export default async function LgsArticlePage({ params }: PageProps) {

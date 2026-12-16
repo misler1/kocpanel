@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { COMPANY } from '@/lib/legal';
+import { marketingImages } from '@/lib/marketing-images';
 
 export const metadata: Metadata = {
   title: 'Açık Rıza Metni | KoçDefterim',
   description: 'KoçDefterim yurt dışına aktarım ve yapay zekâ destekli analizler için açık rıza metni.',
   alternates: { canonical: '/acik-riza' },
+  openGraph: { images: [{ url: marketingImages['acik-riza'].src, alt: marketingImages['acik-riza'].alt }] },
 };
 
 export default function AcikRizaPage() {

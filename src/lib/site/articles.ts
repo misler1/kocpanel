@@ -2,7 +2,9 @@
 // panelde düzenlenen yazı 'article:<kategori>:<adres>' anahtarıyla onun yerine geçer, yeni yazı listeye eklenir.
 // Özel sayfalar 'page:<adres>' anahtarıyla saklanır ve /sayfa/<adres> adresinde görünür.
 import { ALL_ARTICLES, ARTICLE_CATEGORIES } from '@/lib/marketing-content';
+import { getArticleCover } from '@/lib/marketing-images';
 import { getContentMap } from './content';
+import { safeImage } from './safe';
 import {
   ARTICLE_CATS, ARTICLE_KEY_RE, PAGE_KEY_RE, articleKey, pageKey,
   type ArticleCat, type ArticleContent, type PageContent,
@@ -15,6 +17,7 @@ const paras = (body: string | string[]) => (Array.isArray(body) ? body : [body])
 export function codeArticle(cat: string, slug: string): ArticleContent | null {
   const a = ALL_ARTICLES.find((x) => x.category === cat && x.slug === slug);
   if (!a) return null;
+  const cover = getArticleCover(cat, slug);
   return {
     category: a.category as ArticleCat,
     slug: a.slug,
@@ -22,20 +25,24 @@ export function codeArticle(cat: string, slug: string): ArticleContent | null {
     description: a.description,
     hidden: false,
     introHtml: paras(a.intro),
+    image: cover?.src,
+    imageAlt: cover?.alt,
     sections: a.sections.map((s) => ({ title: s.title, html: paras(s.body) })),
-    references: (a.references ?? []).map((r) => ({ title: r.title, detail: r.detail })),
+    references: a.references ?? [],
   };
 }
 
 function asArticle(base: ArticleContent | null, saved: unknown, cat: ArticleCat, slug: string): ArticleContent | null {
   if (!saved || typeof saved !== 'object') return base;
   const s = saved as Partial<ArticleContent>;
-  const b = base ?? { category: cat, slug, title: '', description: '', hidden: false, introHtml: '', sections: [], references: [] };
+  const b: ArticleContent = base ?? { category: cat, slug, title: '', description: '', hidden: false, introHtml: '', sections: [], references: [] };
   return {
     ...b,
     ...s,
     category: cat,
     slug,
+    image: s.image === undefined ? b.image : safeImage(s.image),
+    imageAlt: typeof s.imageAlt === 'string' ? s.imageAlt : b.imageAlt,
     sections: Array.isArray(s.sections) ? s.sections : b.sections,
     references: Array.isArray(s.references) ? s.references : b.references,
   };

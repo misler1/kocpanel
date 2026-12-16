@@ -1,6 +1,6 @@
 'use client';
 
-import { TextInput, Toggle, ListEditor } from './fields';
+import { TextInput, Toggle, ListEditor, ImageInput } from './fields';
 import { RichTextEditor } from './RichTextEditor';
 import { HomeEditor } from './SectionEditors';
 import type { ArticleContent, PageContent } from '@/lib/site/article-types';
@@ -25,6 +25,8 @@ export function ArticleEditor({ value, onChange }: { value: ArticleContent; onCh
         <Toggle label="Yazıyı gizle (sitede ve menülerde görünmez)" value={value.hidden} onChange={(v) => set({ hidden: v })} />
         <TextInput label="Başlık" value={value.title} onChange={(v) => set({ title: v })} />
         <TextInput label="Kısa açıklama" hint={`Yazı listesinde, başlığın altında ve Google'da görünür · ${value.description?.length ?? 0} karakter (150-160 ideal)`} multiline value={value.description} onChange={(v) => set({ description: v })} />
+        <ImageInput label="Yazıya özel kapak görseli" value={value.image ?? ''} onChange={(image) => set({ image, imageAlt: '' })} />
+        {value.image && <TextInput label="Görsel açıklaması" value={value.imageAlt ?? ''} onChange={(imageAlt) => set({ imageAlt })} />}
         <RichTextEditor label="Giriş" value={value.introHtml} onChange={(v) => set({ introHtml: v })} />
       </Box>
       <Box title="Bölümler" desc="Her bölüm ara başlıklı bir kutu olarak görünür.">
@@ -46,6 +48,7 @@ export function ArticleEditor({ value, onChange }: { value: ArticleContent; onCh
             <>
               <TextInput label="Kaynak" value={r.title} onChange={(v) => up({ title: v })} />
               <TextInput label="Açıklama" multiline value={r.detail} onChange={(v) => up({ detail: v })} />
+              <TextInput label="Kaynak bağlantısı (isteğe bağlı)" value={r.url ?? ''} onChange={(v) => up({ url: v })} />
             </>
           )} />
       </Box>

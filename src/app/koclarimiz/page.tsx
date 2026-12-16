@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { EditorialImage } from '@/components/marketing/EditorialImage';
+import { marketingImages } from '@/lib/marketing-images';
 import {
   IconArrowUpRight, IconCalendarCheck, IconChartLine, IconMessageCircle, IconDeviceMobile, IconUsersGroup, IconSparkles,
 } from '@tabler/icons-react';
@@ -9,6 +11,7 @@ export const metadata: Metadata = {
   title: 'Koçlarımız | KoçDefterim',
   description: 'KoçDefterim eğitim koçlarını tanıyın. LGS, YKS ve akademik takip alanlarında çalışan koçlarımızın eğitimlerini ve deneyimlerini inceleyin.',
   alternates: { canonical: '/koclarimiz' },
+  openGraph: { images: [{ url: marketingImages.koclarimiz.src, alt: marketingImages.koclarimiz.alt }] },
 };
 
 const COACHES = [
@@ -42,14 +45,17 @@ export default function KoclarimizPage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-navy-700 via-navy-600 to-aqua-600">
         <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-aqua-400/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-aqua-300/30 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-14 sm:pt-20">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[12.5px] font-medium text-white ring-1 ring-white/25">
-            <IconSparkles size={15} /> KoçDefterim
-          </span>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl leading-tight text-white sm:text-5xl">Koçlarımız</h1>
-          <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-white/85">
-            Sınava hazırlık sürecinde size eşlik edecek eğitim koçlarımızı tanıyın.
-          </p>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pb-28 pt-14 sm:pt-20 md:grid-cols-2">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[12.5px] font-medium text-white ring-1 ring-white/25">
+              <IconSparkles size={15} /> KoçDefterim
+            </span>
+            <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl leading-tight text-white sm:text-5xl">Koçlarımız</h1>
+            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-white/85">
+              Sınava hazırlık sürecinde size eşlik edecek eğitim koçlarımızı tanıyın.
+            </p>
+          </div>
+          <EditorialImage image={marketingImages.koclarimiz} sizes="(min-width: 1152px) 540px, (min-width: 768px) 47vw, calc(100vw - 40px)" className="max-h-[245px] ring-1 ring-white/20" />
         </div>
       </section>
 

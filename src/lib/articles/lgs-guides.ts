@@ -1,12 +1,13 @@
 import type { Article } from '../marketing-content';
+import { cuceloglu, eOkul, frankl, learningReview, lgsGuide } from '../editorial-sources';
 
 // LGS rehber yazıları: 8. sınıf öğrencisine ve veliye hitap eden, MEB 2026 verilerine dayanan yazılar.
 export const lgsGuideArticles: Article[] = [
   {
     category: 'lgs',
     slug: 'son-senenin-taban-puanlari',
-    title: 'Son Senenin Taban Puanları: 2026 LGS Taban Puanları Nasıl Okunur?',
-    description: '2026 LGS taban puanları, en yüksek puanla öğrenci alan liseler, kontenjan ve doluluk verileri ile taban puanı ve yüzdelik dilimi tercihte doğru okumanın yolları.',
+    title: '2026 LGS Taban Puanları ve Yüzdelik Dilimler Nasıl Okunur?',
+    description: '2026 LGS taban puanını, yüzdelik dilimi, kontenjanı ve yerleştirme dönemini e-Okul’da karşılaştırın. Örnek bir lise tercih tablosuyla başlayın.',
     intro: [
       'Ağustosun ilk haftası. Mutfak masasında bir dizüstü bilgisayar, yanında bir kâğıt, kâğıtta okul isimleri ve yanlarında puanlar. Anne bir satırı işaret ediyor: “Bak, burası geçen yıl 471’le kapatmış.” Çocuk bir şey söylemiyor. Ekrana değil, kâğıttaki o rakama bakıyor.',
       'Taban puanları, LGS sürecinin en çok konuşulan ve en çok yanlış anlaşılan sayıları. Bir rakam gibi görünüyorlar ama arkalarında binlerce öğrencinin tercihi, o yılın sınavının zorluğu ve kontenjanlar var.',
@@ -23,12 +24,11 @@ export const lgsGuideArticles: Article[] = [
         ],
       },
       {
-        title: 'En yüksek taban puanlı liseler',
+        title: 'e-Okul’da aynı programı karşılaştırdığından emin ol',
         body: [
-          '2026 ilk yerleştirmede listenin en üstünde iki program 500 tam puanla kapandı: İstanbul Erkek Lisesi ve Kabataş Erkek Lisesinin Almanca programı. Galatasaray Lisesi 497,4323 ile onları izledi.',
-          'Fen liselerinde ilk sırada 494,8872 ile İstanbul Atatürk Fen Lisesinin Almanca programı vardı. Ankara Fen Lisesi 494,4243, İzmir Fen Lisesi 492,1823 puanla kapandı. Cağaloğlu Anadolu Lisesi 493,3585, Hüseyin Avni Sözen Anadolu Lisesi 491,8566, İzmir Atatürk Lisesi 491,4327 ve Prof. Dr. Aziz Sancar Fen Lisesi 489,4430 puanla ilk 10’daydı.',
-          'İlk 10 listesinin tamamını, okulların hazırlık, pansiyon ve dil programı farklarıyla birlikte “Türkiye’nin En İyi Liseleri 2026” yazımızda ayrıntılı olarak bulabilirsin.',
-          'Bu üst grupta gözden kaçan bir şey var: Sıralar arasındaki puan farkları çok küçük. İstanbul Atatürk Fen ile Ankara Fen arasındaki fark yarım puan bile değil. Üst sıralarda tek bir soru, birkaç okul atlatabiliyor.',
+          'Bir satıra okul adını ve programını yaz. Yanına yabancı dili, hazırlık sınıfı olup olmadığını, kontenjanı ve ülke geneli yüzdelik dilimi ekle. Aynı okulun iki farklı programını tek satırda birleştirirsen geçen seneyle bu seneyi yanlış karşılaştırabilirsin.',
+          'Verinin hangi turdan geldiğine de bak. İlk yerleştirme ile nakil dönemini aynı sütuna koyma. Örneğin bir okulun ilk yerleştirmedeki dilimi yüzde 3,2, nakilde yüzde 2,8 görünüyorsa iki ayrı yerleştirmeyi görüyorsun. İkisine de dönemini yazarak sakla.',
+          'Bir satır daha ekle, bu kez tabloya sığmayan şeyler için. Sabah yol ne kadar sürüyor? Hazırlık yılı öğrencinin isteğine uyuyor mu? Okulun başka bir programını tercih etse bunlardan hangisi değişir?',
         ],
       },
       {
@@ -70,6 +70,8 @@ export const lgsGuideArticles: Article[] = [
       { title: 'Millî Eğitim Bakanlığı - 2026 LGS Kapsamında Merkezî Sınav Sonuçları.', detail: 'Sınava katılan 994.358 öğrenci ve 500 tam puan alan 452 öğrenci verisi için kullanılmıştır.' },
       { title: 'Millî Eğitim Bakanlığı - 2026 LGS İlk Yerleştirme Sonuç Raporu.', detail: 'Kontenjan, yerleşen öğrenci, doluluk oranı ve üst yüzde 5’lik dilimin okul türlerine dağılımı için kullanılmıştır.' },
       { title: 'Millî Eğitim Bakanlığı - LGS Tercih Süreci İçin Öğrenci ve Velilere Yönelik Kılavuz, 9 Temmuz 2026.', detail: 'Tercihte yüzdelik dilimin esas alınması önerisi için kullanılmıştır.' },
+      eOkul,
+      cuceloglu,
     ],
   },
   {
@@ -134,6 +136,7 @@ export const lgsGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [lgsGuide, learningReview],
   },
   {
     category: 'lgs',
@@ -172,11 +175,10 @@ export const lgsGuideArticles: Article[] = [
         ],
       },
       {
-        title: 'Korktuğun şeye gülümseyerek bakmak',
+        title: 'Zor bir sorudan sonra ne yapabilirsin?',
         body: [
-          'Viktor Frankl’ın geliştirdiği ilginç bir yöntem var: paradoksal niyet. Mantığı şöyle: Bir şeyden korktukça, o şey daha çok olur. Ellerimin titremesinden korkarsam, daha çok titrer. Peki ya tam tersini istersem?',
-          'Sınav anında elin titremeye başladıysa, içinden şunu söylemeyi dene: “Hadi bakalım, ne kadar titreyebileceksin, görelim.” Kulağa tuhaf geliyor, biliyorum. Ama korkuyla savaşmayı bıraktığında, korku da gücünü kaybediyor. Çoğu zaman birkaç saniye içinde titreme azalır, çünkü onu artık beslemiyorsun.',
-          'Bu yöntem herkes için aynı derecede işe yaramayabilir. Ama denemekte bir zarar yok. Bir dahaki deneme sabahı dene ve ne olduğunu gözlemle.',
+          'Bir soruyu üç kez okuyup hâlâ başlayamadığın oldu mu? Denemede o soruyu işaretleyip bir sonrakine geçmeyi dene. Süren kalırsa geri dönersin. Bir sayfa sonra o soruyu hâlâ hatırlıyor olabilirsin. Önündeki soruyu okumaya devam et yine de.',
+          'Deneme bitince güvendiğin bir yetişkinle o anı konuş. “Matematik zordu” demekle “Üçüncü soruda donup kaldım, sonra diğerlerini de okuyamadım” demek başka kapılar açar. Okuldaki rehber öğretmenin de bu konuşmaya yardımcı olabilir.',
         ],
       },
       {
@@ -206,8 +208,10 @@ export const lgsGuideArticles: Article[] = [
       },
     ],
     references: [
-      { title: 'Ramirez, G. ve Beilock, S. L. - Writing About Testing Worries Boosts Exam Performance in the Classroom. Science, 2011.', detail: 'Sınav öncesi kaygıları yazmanın sınav performansına etkisi için kullanılmıştır.' },
-      { title: 'Frankl, V. E. - İnsanın Anlam Arayışı.', detail: 'Paradoksal niyet yaklaşımı için kullanılmıştır.' },
+      { title: 'Ramirez, G. ve Beilock, S. L. - Writing About Testing Worries Boosts Exam Performance in the Classroom. Science, 2011.', detail: 'Sınav öncesi kaygıları yazma üzerine yapılan çalışma.', url: 'https://www.science.org/doi/10.1126/science.1199427' },
+      { title: 'NHS, Help your child beat exam stress', detail: 'Evde sınav stresini konuşma ve destek alma hakkında veli rehberi.', url: 'https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-beat-exam-stress/' },
+      lgsGuide,
+      cuceloglu,
     ],
   },
   {
@@ -287,6 +291,7 @@ export const lgsGuideArticles: Article[] = [
         ],
       },
     ],
+    references: [learningReview, frankl],
   },
   {
     category: 'lgs',

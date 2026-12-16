@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import { IconArrowRight } from '@tabler/icons-react';
-import { HeroVisual } from './HeroVisual';
+import { EditorialImage } from './EditorialImage';
+import type { MarketingImage } from '@/lib/marketing-images';
 import type { ButtonItem, CardItem, HomeSection, SlideItem } from '@/lib/site/defaults';
 import { cleanHtml } from '@/lib/site/sanitize';
 import { safeHref, safeImage } from '@/lib/site/safe';
@@ -36,7 +37,7 @@ function RichText({ html, className = '' }: { html: string; className?: string }
   return <div className={`site-richtext ${className}`} dangerouslySetInnerHTML={{ __html: clean }} />;
 }
 
-function Hero({ s }: { s: Extract<HomeSection, { type: 'hero' }> }) {
+function Hero({ s, fallback }: { s: Extract<HomeSection, { type: 'hero' }>; fallback?: MarketingImage }) {
   const image = safeImage(s.image);
   const appHref = safeHref(s.appLinkHref);
   return (
@@ -44,7 +45,7 @@ function Hero({ s }: { s: Extract<HomeSection, { type: 'hero' }> }) {
       <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-navy-200/40 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-aqua-200/40 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className={image || fallback ? 'grid items-center gap-12 lg:grid-cols-2' : 'max-w-3xl'}>
           <div>
             {s.badge && (
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/80 px-3.5 py-1.5 text-[12.5px] font-medium text-navy-700 shadow-sm">
@@ -63,7 +64,9 @@ function Hero({ s }: { s: Extract<HomeSection, { type: 'hero' }> }) {
               </Link>
             )}
           </div>
-          {image ? <img src={image} alt="" className="w-full rounded-3xl object-cover shadow-xl" /> : <HeroVisual />}
+          {image
+            ? <img src={image} alt="" className="w-full rounded-3xl object-cover shadow-xl" />
+            : fallback && <EditorialImage image={fallback} sizes="(min-width: 1152px) 532px, (min-width: 1024px) 47vw, calc(100vw - 40px)" />}
         </div>
       </div>
     </section>
@@ -222,14 +225,16 @@ function Cta({ s }: { s: Extract<HomeSection, { type: 'cta' }> }) {
   );
 }
 
-export function HomeSections({ sections }: { sections: HomeSection[] }) {
+export function HomeSections({ sections, heroFallback }: { sections: HomeSection[]; heroFallback?: MarketingImage }) {
+  const visible = arr<HomeSection>(sections).filter((s) => s && !s.hidden);
+  const firstHero = visible.findIndex((s) => s.type === 'hero');
   return (
     <>
-      {arr<HomeSection>(sections).filter((s) => s && !s.hidden).map((s, i) => {
+      {visible.map((s, i) => {
         const key = s.id || `${s.type}-${i}`;
         let el: React.ReactNode = null;
         switch (s.type) {
-          case 'hero': el = <Hero s={s} />; break;
+          case 'hero': el = <Hero s={s} fallback={i === firstHero ? heroFallback : undefined} />; break;
           case 'slider': el = <Slider s={s} />; break;
           case 'steps': el = <Steps s={s} />; break;
           case 'cards': el = <Cards s={s} />; break;

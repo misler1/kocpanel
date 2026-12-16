@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: 'Musa İşler | Psikolojik Danışman ve Eğitim Koçu | KoçDefterim',
   description: 'Psikolojik Danışman Musa İşler’in eğitimi, mesleki deneyimi ve LGS, YKS eğitim koçluğu çalışmaları. Ümraniye’de yüz yüze, tüm Türkiye’ye online görüşmeler.',
   alternates: { canonical: '/koclarimiz/musa-isler' },
+  openGraph: { images: [{ url: '/images/musa-isler-portre.webp', alt: 'Psikolojik Danışman ve Eğitim Koçu Musa İşler' }] },
 };
 
 const certificates = [

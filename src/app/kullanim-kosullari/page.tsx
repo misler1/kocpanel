@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { COMPANY } from '@/lib/legal';
+import { marketingImages } from '@/lib/marketing-images';
 
 export const metadata: Metadata = {
   title: 'Kullanım Koşulları | KoçDefterim',
   description: 'KoçDefterim üyelik ve kullanım koşulları, abonelik, deneme süresi ve iptal.',
   alternates: { canonical: '/kullanim-kosullari' },
+  openGraph: { images: [{ url: marketingImages['kullanim-kosullari'].src, alt: marketingImages['kullanim-kosullari'].alt }] },
 };
 
 export default function KullanimKosullariPage() {
@@ -72,17 +74,17 @@ export default function KullanimKosullariPage() {
       <h2>7. Sorumluluğun sınırı</h2>
       <p>
         {COMPANY.brand} hizmetin kesintisiz ve hatasız olması için makul çabayı gösterir; ancak bakım, altyapı sağlayıcılarından kaynaklanan kesintiler
-        ve mücbir sebepler nedeniyle oluşan zararlardan, kanunun izin verdiği ölçüde sorumlu değildir. [Sorumluluk üst sınırı, ör. &quot;son 12 ayda ödenen ücret&quot;.]
+        ve mücbir sebepler nedeniyle meydana gelen kesintilerden doğan taleplerde yürürlükteki mevzuat uygulanır.
       </p>
 
       <h2>8. Değişiklikler ve uygulanacak hukuk</h2>
       <p>
-        Bu koşullar güncellenebilir; önemli değişiklikler uygulama içinde duyurulur. Uyuşmazlıklarda Türkiye Cumhuriyeti hukuku uygulanır;
-        [il] mahkemeleri ve icra daireleri yetkilidir. Tüketici sıfatıyla işlem yapanların Tüketici Hakem Heyetlerine başvuru hakkı saklıdır.
+        Bu koşullar güncellenebilir. Önemli değişiklikler uygulama içinde duyurulur. Uyuşmazlıklarda Türkiye Cumhuriyeti hukuku uygulanır.
+        Tüketiciler, başvuru tarihinde geçerli görev ve yetki kuralları çerçevesinde tüketici hakem heyetine veya tüketici mahkemesine başvurabilir.
       </p>
 
       <h2>9. İletişim</h2>
-      <p>{COMPANY.title} · {COMPANY.address} · {COMPANY.email} · MERSİS: {COMPANY.mersis}</p>
+      <p>{COMPANY.brand} · {COMPANY.title} · <a href={`mailto:${COMPANY.email}`} className="underline">{COMPANY.email}</a></p>
     </LegalPage>
   );
 }

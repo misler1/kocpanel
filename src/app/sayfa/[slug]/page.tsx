@@ -5,6 +5,7 @@ import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { HomeSections } from '@/components/marketing/HomeSections';
 import { getCustomPage } from '@/lib/site/articles';
+import { safeImage } from '@/lib/site/safe';
 
 // Web sitesi panelinden (Ayarlar > Web sitesi > Sayfalar) eklenen sayfalar: ana sayfadaki bölümlerle kurulur.
 type PageProps = { params: Promise<{ slug: string }> };
@@ -13,10 +14,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const page = await getCustomPage(slug);
   if (!page) return { title: 'Sayfa bulunamadı | KoçDefterim' };
+  const cover = page.sections.find((section) =>
+    !section?.hidden && (section?.type === 'hero' || section?.type === 'imageText') && safeImage(section.image)
+  );
+  const image = cover && 'image' in cover ? safeImage(cover.image) : '';
   return {
     title: page.seoTitle || `${page.title} | KoçDefterim`,
     description: page.seoDescription || undefined,
     alternates: { canonical: `/sayfa/${slug}` },
+    openGraph: image ? { images: [image] } : undefined,
   };
 }
 

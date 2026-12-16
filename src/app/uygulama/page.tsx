@@ -4,11 +4,14 @@ import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { InstallGuide } from './InstallGuide';
+import { EditorialImage } from '@/components/marketing/EditorialImage';
+import { marketingImages } from '@/lib/marketing-images';
 
 export const metadata: Metadata = {
   title: 'Uygulamayı Yükle | KoçDefterim',
   description: 'KoçDefterim’i iPhone, iPad, Android telefon ve bilgisayara uygulama olarak yükle; program, görüşme ve mesaj bildirimlerini telefonundan al.',
   alternates: { canonical: '/uygulama' },
+  openGraph: { images: [{ url: marketingImages.uygulama.src, alt: marketingImages.uygulama.alt }] },
 };
 
 const NOTIFY_STEPS = [
@@ -59,6 +62,7 @@ export default function UygulamaPage() {
         <div className="mt-9">
           <InstallGuide />
         </div>
+        <EditorialImage image={marketingImages.uygulama} sizes="(min-width: 768px) 728px, calc(100vw - 40px)" className="mt-10 max-h-[320px]" />
 
         <section className="mt-12">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">Yükledin, şimdi ne yapacaksın?</h2>

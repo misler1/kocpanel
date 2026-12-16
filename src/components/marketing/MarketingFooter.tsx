@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getSiteContent } from '@/lib/site/content';
 import { autoLinks, cleanLinks } from '@/lib/site/menus';
 import { getResolvedCategories } from '@/lib/site/articles';
+import { COMPANY } from '@/lib/legal';
 
 // Tanıtım sitesinin alt bilgisi: içerik Ayarlar > Web sitesi > Alt bilgi'den (yoksa koddaki varsayılanlar)
 export async function MarketingFooter() {
@@ -17,6 +18,12 @@ export async function MarketingFooter() {
         <div>
           <div className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#1D2B3A]">{footer.brand}</div>
           {footer.tagline && <p className="mt-2 max-w-xs text-[13px] text-[#6B6558]">{footer.tagline}</p>}
+          <address className="mt-4 flex flex-col items-start gap-1 text-[13px] not-italic text-[#51493D]">
+            <span className="font-medium">{COMPANY.title}</span>
+            <span>{COMPANY.serviceArea}</span>
+            <a href={`mailto:${COMPANY.email}`} className="underline underline-offset-4">{COMPANY.email}</a>
+            <a href={`mailto:${COMPANY.secondaryEmail}`} className="underline underline-offset-4">{COMPANY.secondaryEmail}</a>
+          </address>
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-6 text-[13px]">
           {columns.map((col, i) => (

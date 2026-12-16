@@ -1,5 +1,6 @@
 // Yazı ve özel sayfa içerik tipleri, anahtar biçimleri (sunucu ve tarayıcıda ortak).
 import type { HomeSection } from './defaults';
+import type { EditorialSource } from '../editorial-sources';
 
 export const ARTICLE_CATS = [
   { slug: 'yks', label: 'YKS' },
@@ -15,8 +16,10 @@ export type ArticleContent = {
   description: string;
   hidden: boolean;
   introHtml: string;
+  image?: string;
+  imageAlt?: string;
   sections: { title: string; html: string }[];
-  references: { title: string; detail: string }[];
+  references: EditorialSource[];
 };
 
 export type PageContent = {
