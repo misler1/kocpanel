@@ -9,6 +9,8 @@ import { studentEmailFromPhone } from '@/lib/student-account';
 import { HONEYPOT_FIELD } from '@/lib/spam-guard';
 import { ConsentChecks } from '@/components/legal/ConsentChecks';
 import { isMinor } from '@/lib/legal';
+import { recordCoachLead } from '@/lib/site-analytics';
+import { MeasurementPreferencesButton } from '@/components/SiteMeasurement';
 
 export default function OgrenciKayitPage() {
   const router = useRouter();
@@ -39,11 +41,13 @@ export default function OgrenciKayitPage() {
       body: JSON.stringify({ fullName, phone, birthDate, password, coachMode, terms, consent, parentConsent: parentOk, [HONEYPOT_FIELD]: honeypot, formStartedAt }),
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) {
+    if (!res.ok || json.ok !== true) {
       setError(json.error ?? 'Kayıt sırasında bir hata oluştu.');
       setLoading(false);
       return;
     }
+
+    if (coachMode === 'iletisim') recordCoachLead();
 
     const email = studentEmailFromPhone(phone)!;
     const { error: signErr } = await supabase.auth.signInWithPassword({ email, password });
@@ -114,6 +118,7 @@ export default function OgrenciKayitPage() {
           Zaten hesabın var mı?{' '}
           <Link href="/giris/ogrenci" className="font-medium text-[var(--accent-dark)] hover:underline">Giriş yap</Link>
         </p>
+        <MeasurementPreferencesButton className="mx-auto mt-3 block text-xs text-[var(--ink-muted)] underline underline-offset-2" />
       </div>
     </div>
   );

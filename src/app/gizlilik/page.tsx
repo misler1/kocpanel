@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { COMPANY } from '@/lib/legal';
 import { marketingImages } from '@/lib/marketing-images';
+import { MeasurementPreferencesButton } from '@/components/SiteMeasurement';
+import { ANALYTICS_PREFERENCE_DAYS, GA_MEASUREMENT_ID } from '@/lib/site-analytics';
 
 export const metadata: Metadata = {
   title: 'Gizlilik ve Çerez Politikası | KoçDefterim',
@@ -15,8 +17,8 @@ export default function GizlilikPage() {
   return (
     <LegalPage title="Gizlilik ve Çerez Politikası" href="/gizlilik">
       <p>
-        {COMPANY.brand}, öğrencilerin ve koçların verilerini yalnızca eğitim koçluğu hizmetini sunmak için kullanır. Verileriniz satılmaz,
-        reklam amacıyla kullanılmaz ve reklam ağlarıyla paylaşılmaz. Kişisel verilerin işlenmesine ilişkin ayrıntılar
+        {COMPANY.brand}, öğrenci ve koç hesaplarındaki bilgileri eğitim koçluğu hizmetini sunmak için kullanır. Bu bilgiler satılmaz
+        veya kişiselleştirilmiş reklam için paylaşılmaz. Kişisel verilerin işlenmesine ilişkin ayrıntılar
         <Link href="/kvkk" className="underline"> KVKK Aydınlatma Metni</Link>&apos;ndedir.
       </p>
 
@@ -37,7 +39,7 @@ export default function GizlilikPage() {
       </ul>
 
       <h2>Çerezler ve tarayıcı depolaması</h2>
-      <p>{COMPANY.brand} reklam ya da üçüncü taraf takip çerezi kullanmaz. Yalnızca uygulamanın çalışması için zorunlu olanlar kullanılır:</p>
+      <p>Oturum ve güvenlik çerezleri ile uygulamanın işlevlerine ilişkin tarayıcı depolaması aşağıda açıklanmıştır.</p>
       <table>
         <thead><tr><th>Ne</th><th>Neden</th><th>Süre</th></tr></thead>
         <tbody>
@@ -47,6 +49,25 @@ export default function GizlilikPage() {
           <tr><td>Service worker</td><td>Telefon bildirimleri ve çevrimdışı sayfa</td><td>Uygulama yüklü olduğu sürece</td></tr>
         </tbody>
       </table>
+      {GA_MEASUREMENT_ID && (
+        <>
+          <h2>İsteğe bağlı site ölçümü</h2>
+          <p>
+            Analitik ölçüme izin verirseniz Google Analytics 4, tanıtım sayfalarını ve öğrenci kayıt sayfasını nasıl kullandığınızı
+            ölçer. Bu ölçüm sayfa görüntülemelerini, sayfanın etkin olduğu süreyi ve bir koçluk başvurusunun başarıyla gönderildiğini
+            gösteren olayı kapsar. Başvuru formuna yazdığınız ad, telefon, doğum tarihi ve şifre ölçüm olayına eklenmez.
+          </p>
+          <p>
+            Reklam ölçümüne de izin verirseniz Google, reklam tıklama tanımlayıcılarını başvurunun hangi reklamdan geldiğini ölçmek için
+            kullanabilir. Google’a gönderilen ölçüm bilgileri yurt dışında işlenebilir. İlk taraf analitik çerezleri ve bu tarayıcıdaki
+            ölçüm tercihi en fazla {ANALYTICS_PREFERENCE_DAYS} gün saklanacak şekilde ayarlanmıştır.
+          </p>
+          <p>
+            Tercihinizi dilediğiniz zaman değiştirebilirsiniz.{' '}
+            <MeasurementPreferencesButton className="font-semibold underline underline-offset-2" />
+          </p>
+        </>
+      )}
       <p>
         Koçun paylaştığı YouTube, Vimeo, Instagram gibi içerikler açıldığında, o sitenin kendi çerezleri ve gizlilik politikası geçerli olur.
         YouTube videoları mümkün olduğunda &quot;gelişmiş gizlilik&quot; (youtube-nocookie) adresiyle gösterilir.

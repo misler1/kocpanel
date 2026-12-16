@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { COMPANY } from '@/lib/legal';
 import { marketingImages } from '@/lib/marketing-images';
+import { GA_MEASUREMENT_ID } from '@/lib/site-analytics';
 
 export const metadata: Metadata = {
   title: 'KVKK Aydınlatma Metni | KoçDefterim',
@@ -75,6 +76,13 @@ export default function KvkkPage() {
         <li>Kanunen yetkili kamu kurumları ve mahkemeler, talep halinde.</li>
       </ul>
       <p>Yurt dışına aktarım KVKK m. 9 kapsamında yapılır.</p>
+      {GA_MEASUREMENT_ID && (
+        <p>
+          Tanıtım sayfalarında isteğe bağlı ziyaret ve reklam ölçümü, seçtiğiniz çerez izinlerine göre Google Analytics ile yapılır.
+          Veri türleri, ölçüm amaçları ve izninizi değiştirme yöntemi{' '}
+          <Link href="/gizlilik" className="underline">Gizlilik ve Çerez Politikası</Link>&apos;nda açıklanır.
+        </p>
+      )}
 
       <h2>6. Toplama yöntemi</h2>
       <p>

@@ -3,6 +3,7 @@ import { getSiteContent } from '@/lib/site/content';
 import { autoLinks, cleanLinks } from '@/lib/site/menus';
 import { getResolvedCategories } from '@/lib/site/articles';
 import { COMPANY } from '@/lib/legal';
+import { MeasurementPreferencesButton } from '@/components/SiteMeasurement';
 
 // Tanıtım sitesinin alt bilgisi: içerik Ayarlar > Web sitesi > Alt bilgi'den (yoksa koddaki varsayılanlar)
 export async function MarketingFooter() {
@@ -24,6 +25,7 @@ export async function MarketingFooter() {
             <a href={`mailto:${COMPANY.email}`} className="underline underline-offset-4">{COMPANY.email}</a>
             <a href={`mailto:${COMPANY.secondaryEmail}`} className="underline underline-offset-4">{COMPANY.secondaryEmail}</a>
           </address>
+          <MeasurementPreferencesButton className="mt-3 text-[13px] text-[#51493D] underline underline-offset-4" />
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-6 text-[13px]">
           {columns.map((col, i) => (

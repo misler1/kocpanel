@@ -4,6 +4,8 @@ import { ExamFilterProvider } from "@/lib/exam-filter-context";
 import { SITE_URL } from "@/lib/site";
 import { PwaRegister } from "@/components/PwaRegister";
 import { NavigationProgress } from "@/components/NavigationProgress";
+import { SiteMeasurement } from "@/components/SiteMeasurement";
+import { GA_MEASUREMENT_ID } from "@/lib/site-analytics";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -62,6 +64,7 @@ export default function RootLayout({
         <ExamFilterProvider>
           {children}
         </ExamFilterProvider>
+        {GA_MEASUREMENT_ID && <Suspense><SiteMeasurement /></Suspense>}
       </body>
     </html>
   );
