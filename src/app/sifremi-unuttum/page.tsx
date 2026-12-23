@@ -8,15 +8,23 @@ export default function SifremiUnuttumPage() {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setError('');
     setLoading(true);
-    await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/sifre-sifirla`,
-    });
-    setSent(true);
-    setLoading(false);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/sifre-sifirla`,
+      });
+      if (error) setError('Bağlantı şu anda gönderilemedi. Biraz sonra tekrar deneyin.');
+      else setSent(true);
+    } catch {
+      setError('Bağlantı şu anda gönderilemedi. Biraz sonra tekrar deneyin.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   if (sent) {
@@ -26,8 +34,8 @@ export default function SifremiUnuttumPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--success-soft)]">
             <span className="text-2xl">✉️</span>
           </div>
-          <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">E-posta gönderildi</h2>
-          <p className="mb-6 text-sm text-[var(--ink-muted)]">Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.</p>
+          <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">E-posta kutunuzu kontrol edin</h2>
+          <p className="mb-6 text-sm text-[var(--ink-muted)]">Adresiniz kayıtlıysa şifre sıfırlama bağlantısı e-posta kutunuza ulaşır.</p>
           <Link href="/giris" className="text-sm font-medium text-[var(--accent-dark)] hover:underline">
             Giriş sayfasına dön
           </Link>
@@ -53,6 +61,7 @@ export default function SifremiUnuttumPage() {
               placeholder="ornek@email.com"
             />
           </div>
+          {error && <p role="alert" className="text-sm text-[var(--danger)]">{error}</p>}
           <button
             type="submit"
             disabled={loading}

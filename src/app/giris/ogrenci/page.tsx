@@ -79,6 +79,9 @@ export default function OgrenciGirisPage() {
           </button>
         </form>
 
+        <p className="mt-4 text-center text-sm">
+          <Link href="/sifremi-unuttum/ogrenci" className="font-medium text-[var(--accent-dark)] hover:underline">Şifremi unuttum</Link>
+        </p>
         <p className="mt-4 text-center text-sm text-[var(--ink-muted)]">
           Hesabın yok mu?{' '}
           <Link href="/kayit/ogrenci" className="font-medium text-[var(--accent-dark)] hover:underline">Kayıt ol</Link>

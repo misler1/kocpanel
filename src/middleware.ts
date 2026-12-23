@@ -55,6 +55,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/anket') ||
     pathname.startsWith('/kayit-formu') ||
     pathname === '/api/ogrenci/kayit' ||
+    pathname === '/api/ogrenci/sifre-sifirla' ||
     pathname === '/api/ogrenci/kocler' ||
     // Veliye gönderilen rapor linki: giriş gerektirmez, erişim linkteki tahmin edilemez anahtarla
     pathname.startsWith('/rapor/') ||

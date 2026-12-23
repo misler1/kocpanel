@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 
@@ -17,9 +17,11 @@ function setRecoveryCookie(on: boolean) {
 }
 
 function SifreSifirlaForm() {
-  const supabase = createClient();
+  const [supabase] = useState(createClient);
   const router = useRouter();
   const searchParams = useSearchParams();
+  const student = searchParams.get('ogrenci') === '1';
+  const verifiedOnce = useRef(false);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -28,10 +30,13 @@ function SifreSifirlaForm() {
   const [verifying, setVerifying] = useState(true);
 
   useEffect(() => {
+    if (verifiedOnce.current) return;
+    verifiedOnce.current = true;
     async function verify() {
       const code = searchParams.get('code');
-      const tokenHash = searchParams.get('token_hash');
-      const type = searchParams.get('type');
+      const hash = new URLSearchParams(window.location.hash.slice(1));
+      const tokenHash = searchParams.get('token_hash') ?? hash.get('token_hash');
+      const type = searchParams.get('type') ?? hash.get('type');
 
       if (code || (tokenHash && type === 'recovery')) {
         const { error } = code
@@ -44,7 +49,7 @@ function SifreSifirlaForm() {
         }
         setRecoveryCookie(true);
         // Tek kullanımlık kodu adres çubuğundan sil (sayfa yenilenince tekrar denenmesin)
-        router.replace('/sifre-sifirla');
+        router.replace(student ? '/sifre-sifirla?ogrenci=1' : '/sifre-sifirla');
         setReady(true);
         setVerifying(false);
         return;
@@ -62,9 +67,11 @@ function SifreSifirlaForm() {
       setError('Geçersiz veya eksik şifre sıfırlama linki.');
       setVerifying(false);
     }
-    verify();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    verify().catch(() => {
+      setError('Bağlantı doğrulanamadı. Lütfen tekrar deneyin.');
+      setVerifying(false);
+    });
+  }, [router, searchParams, student, supabase]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -78,6 +85,10 @@ function SifreSifirlaForm() {
       setError('Şifre en az 8 karakter olmalı.');
       return;
     }
+    if (student && /^\d{8}$/.test(password)) {
+      setError('Sekiz haneli bir şifrede en az bir harf kullan.');
+      return;
+    }
 
     setLoading(true);
     const { error } = await supabase.auth.updateUser({ password });
@@ -88,8 +99,12 @@ function SifreSifirlaForm() {
     }
     // Diğer tüm oturumları (bu cihaz hariç) kapat
     await supabase.auth.signOut({ scope: 'others' });
+    if (student) {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) await supabase.from('profiles').update({ must_change_password: false }).eq('id', user.id).eq('role', 'ogrenci');
+    }
     setRecoveryCookie(false);
-    router.push('/anasayfa');
+    router.push(student ? '/ogrenci' : '/anasayfa');
     router.refresh();
   }
 
@@ -98,7 +113,7 @@ function SifreSifirlaForm() {
     setLoading(true);
     await supabase.auth.signOut();
     setRecoveryCookie(false);
-    router.push('/giris');
+    router.push(student ? '/giris/ogrenci' : '/giris');
     router.refresh();
   }
 
@@ -115,7 +130,7 @@ function SifreSifirlaForm() {
       <div className="flex min-h-screen items-center justify-center bg-[var(--navy-900)] px-4">
         <div className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 text-center shadow-xl">
           <p className="text-sm font-medium text-[var(--danger)]">{error}</p>
-          <a href="/sifremi-unuttum" className="mt-4 inline-block text-sm text-[var(--accent)] hover:underline">
+          <a href={student ? '/sifremi-unuttum/ogrenci' : '/sifremi-unuttum'} className="mt-4 inline-block text-sm text-[var(--accent)] hover:underline">
             Yeni link iste →
           </a>
         </div>
@@ -134,6 +149,7 @@ function SifreSifirlaForm() {
             <input
               type="password"
               required
+              autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
@@ -145,6 +161,7 @@ function SifreSifirlaForm() {
             <input
               type="password"
               required
+              autoComplete="new-password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               className="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
