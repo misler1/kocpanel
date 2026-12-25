@@ -16,6 +16,7 @@ export type ExamRankings = { katilimci?: Record<string, number> } & Record<strin
 
 export interface ExtractedPdfRecord {
   rawName: string;
+  sourceStudentNumber?: string; // yalnızca PDF içindeki adaş öğrencileri ayırmak için
   results: Record<string, { dogru: string; yanlis: string }>;
   // Aşağıdakiler isteğe bağlı (eski şablonlar vermez)
   puan?: number;

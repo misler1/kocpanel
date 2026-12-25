@@ -17,6 +17,7 @@ interface PreviewRow {
   examName?: string | null;
   examDate?: string | null;
   questions?: unknown[]; // konu/kazanım analizi (PDF karnelerinde)
+  topicQuestionCount?: number;
   averages?: Record<string, number>;
   rankings?: Record<string, unknown>;
   match: {
@@ -41,6 +42,7 @@ export default function TopluYuklePage() {
   const savingRef = useRef(false);
   const [error, setError] = useState<string | null>(null); 
   const [rows, setRows] = useState<PreviewRow[]>([]);
+  const [duplicateCount, setDuplicateCount] = useState(0);
   const [allStudents, setAllStudents] = useState<{ id: string; full_name: string }[]>([]);
     // manuel eşleştirme: satır index -> seçilen öğrenci id
   const [overrides, setOverrides] = useState<Record<number, string>>({});
@@ -69,6 +71,7 @@ export default function TopluYuklePage() {
         throw new Error(msg);
       }
       setRows(data.preview);
+      setDuplicateCount(data.duplicateCount ?? 0);
       if (data.examType) setExamType(data.examType as ExamType);
       setAllStudents(data.students ?? []);
       setOverrides({});
@@ -92,8 +95,8 @@ export default function TopluYuklePage() {
         if (data.examName) setExamName(data.examName);
         if (data.examDate) setExamDate(data.examDate);
       }
-    } catch (e: any) {
-      setError(e.message ?? 'Bir hata oluştu.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Bir hata oluştu.');
     } finally {
       setLoading(false);
     }
@@ -182,7 +185,7 @@ export default function TopluYuklePage() {
         });
         // Sunucu boş/JSON olmayan yanıt dönerse "Unexpected end of JSON input" yerine gerçek durumu göster
         const raw = await res.text();
-        let data: any = null;
+        let data: { error?: string; inserted?: number; skipped?: number } | null = null;
         try { data = raw ? JSON.parse(raw) : null; } catch { /* JSON değil */ }
         if (!res.ok || !data) {
           throw new Error(
@@ -198,8 +201,8 @@ export default function TopluYuklePage() {
       setSaved(`${inserted} kayıt eklendi${skipped ? `, ${skipped} öğrencide bu deneme zaten kayıtlı olduğu için atlandı` : ''}. Denemeler sayfasına yönlendiriliyor…`);
       router.push('/denemeler');
       router.refresh();
-    } catch (e: any) {
-      setError(e.message ?? 'Bir hata oluştu.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Bir hata oluştu.');
     } finally {
       // Başarılı kayıttan sonra kilit açılmaz (sayfadan çıkılana kadar düğme kapalı kalır)
       if (!ok) {
@@ -266,6 +269,7 @@ export default function TopluYuklePage() {
             <h2 className="text-[13px] font-semibold uppercase tracking-wide text-gray-400">
               Eşleştirme Önizlemesi ({rows.length} satır)
             </h2>
+            {duplicateCount > 0 && <span className="text-xs text-gray-600">{duplicateCount} yinelenen satır birleştirildi</span>}
             {skippedRows.length > 0 && (
               <span className="flex items-center gap-1 text-[12px] text-gray-500">
                 <IconCheck size={14} /> {skippedRows.length} öğrenci zaten yüklü (seçilmedi)
@@ -282,7 +286,7 @@ export default function TopluYuklePage() {
             <table className="w-full text-[12px]">
               <thead className="sticky top-0 bg-gray-50">
                 <tr className="border-b border-gray-200">
-                  <th className="px-2 py-2 text-left font-medium text-gray-500">Excel'deki İsim</th>
+                  <th className="px-2 py-2 text-left font-medium text-gray-500">Dosyadaki isim</th>
                   <th className="px-2 py-2 text-left font-medium text-gray-500">Eşleşen Öğrenci</th>
                   <th className="px-2 py-2 text-center font-medium text-gray-500">Skor</th>
                   <th className="px-2 py-2 text-center font-medium text-gray-500">Durum</th>
@@ -302,6 +306,11 @@ export default function TopluYuklePage() {
                           <div className="text-[10.5px] text-gray-400">
                             <span className="mr-1 rounded bg-blue-50 px-1 font-medium text-blue-700">{r.examType}</span>
                             {r.examName}
+                          </div>
+                        )}
+                        {r.topicQuestionCount !== undefined && (
+                          <div className={`text-[11px] ${r.topicQuestionCount ? 'text-emerald-700' : 'text-gray-500'}`}>
+                            {r.topicQuestionCount ? `${r.topicQuestionCount} sorunun kazanımı okundu` : 'Kazanım okunmadı'}
                           </div>
                         )}
                         {skipped && (
@@ -339,7 +348,7 @@ export default function TopluYuklePage() {
                       <td className="px-2 py-2 text-center text-gray-500">{Math.round(r.match.score * 100)}%</td>
                       <td className="px-2 py-2 text-center">
                         {dupManual ? (
-                          <span title="Bu öğrencide bu deneme zaten kayıtlı; yine de kaydedilecek" className="text-[10.5px] font-medium text-amber-600">Zaten kayıtlı!</span>
+                          <span className="text-[10.5px] font-medium text-amber-600">Zaten kayıtlı</span>
                         ) : skipped ? (
                           <span className="text-[10.5px] text-gray-400">Atlandı</span>
                         ) : resolvedId ? (

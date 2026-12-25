@@ -41,7 +41,7 @@ function YeniGorusmeForm() {
   const [createdByOtherName, setCreatedByOtherName] = useState('');
   const [formOpenedAt, setFormOpenedAt] = useState(() => new Date());
   const [scheduledAt, setScheduledAt] = useState(() => toLocalDatetime(formOpenedAt));
-  const [duration, setDuration] = useState(1);
+  const [duration, setDuration] = useState('1');
   const [durationEditedManually, setDurationEditedManually] = useState(false);
   const [topic, setTopic] = useState('');
   const [topicOptions, setTopicOptions] = useState<string[]>([]);
@@ -65,7 +65,7 @@ function YeniGorusmeForm() {
     setPhotos(d.photos ?? []);
     setHaftalikTakipGetirdi(d.haftalikTakipGetirdi ?? '');
     if (d.durationEditedManually || Date.now() - d.openedAt > DURATION_RESUME_MS) {
-      setDuration(d.duration);
+      setDuration(d.duration === 0 ? '' : String(d.duration ?? ''));
       setDurationEditedManually(true);
     } else {
       setFormOpenedAt(new Date(d.openedAt)); // süre sayacı ilk açılıştan devam eder
@@ -114,7 +114,7 @@ function YeniGorusmeForm() {
     setMeetingType('ogrenci');
     setFormOpenedAt(now);
     setScheduledAt(toLocalDatetime(now));
-    setDuration(1);
+    setDuration('1');
     setDurationEditedManually(false);
     setRestoredDraftAt(null);
   }
@@ -124,7 +124,7 @@ useEffect(() => {
   if (durationEditedManually) return;
   const interval = setInterval(() => {
     const elapsedMs = Date.now() - formOpenedAt.getTime();
-    setDuration(Math.max(1, Math.round(elapsedMs / 60000)));
+    setDuration(String(Math.max(1, Math.round(elapsedMs / 60000))));
   }, 1000);
   return () => clearInterval(interval);
 }, [durationEditedManually, formOpenedAt]);
@@ -254,7 +254,7 @@ useEffect(() => {
       created_by_other_name: createdBy === 'other' ? createdByOtherName.trim() || null : null,
       meeting_type: meetingType,
       scheduled_at: new Date(scheduledAt).toISOString(),
-      duration_minutes: duration,
+      duration_minutes: Number(duration),
       topic: topic.trim() || null,
       notes: notes.trim() || null,
       // fotoğraflar seçili öğrencinin klasöründe olmalı (öğrenci sonradan değiştirildiyse eskiler alınmaz)
@@ -380,10 +380,12 @@ useEffect(() => {
             <label className="mb-1.5 block text-[13px] font-medium text-gray-700">Süre (dakika)</label>
             <input
               type="number"
+              inputMode="numeric"
+              required
               min={1}
               max={180}
               value={duration}
-              onChange={(e) => { setDuration(Number(e.target.value)); setDurationEditedManually(true); }}
+              onChange={(e) => { setDuration(e.target.value); setDurationEditedManually(true); }}
               className={formInputCls}
             />
             {!durationEditedManually && (

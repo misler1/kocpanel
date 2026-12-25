@@ -52,7 +52,7 @@ export function GorusmeOgrenciClient({
   const [meetingType, setMeetingType] = useState<'ogrenci' | 'veli'>('ogrenci');
   const [formOpenedAt, setFormOpenedAt] = useState(() => new Date());
   const [scheduledAt, setScheduledAt] = useState(() => toLocalDatetime(new Date()));
-  const [duration, setDuration] = useState(1);
+  const [duration, setDuration] = useState('1');
   const [durationEditedManually, setDurationEditedManually] = useState(false);
   const [topic, setTopic] = useState('');
   const [notes, setNotes] = useState('');
@@ -78,7 +78,7 @@ export function GorusmeOgrenciClient({
     setPhotos(d.photos ?? []);
     setHaftalikTakipGetirdi(d.haftalikTakipGetirdi ?? '');
     if (d.durationEditedManually || Date.now() - d.openedAt > DURATION_RESUME_MS) {
-      setDuration(d.duration);
+      setDuration(d.duration === 0 ? '' : String(d.duration ?? ''));
       setDurationEditedManually(true);
     } else {
       setFormOpenedAt(new Date(d.openedAt)); // süre sayacı ilk açılıştan devam eder
@@ -138,7 +138,7 @@ export function GorusmeOgrenciClient({
     setMeetingType('ogrenci');
     setFormOpenedAt(now);
     setScheduledAt(toLocalDatetime(now));
-    setDuration(1);
+    setDuration('1');
     setDurationEditedManually(false);
     setRestoredDraftAt(null);
   }
@@ -155,7 +155,7 @@ export function GorusmeOgrenciClient({
     if (durationEditedManually) return;
     const interval = setInterval(() => {
       const elapsedMs = Date.now() - formOpenedAt.getTime();
-      setDuration(Math.max(1, Math.round(elapsedMs / 60000)));
+      setDuration(String(Math.max(1, Math.round(elapsedMs / 60000))));
     }, 1000);
     return () => clearInterval(interval);
   }, [durationEditedManually, formOpenedAt]);
@@ -251,7 +251,7 @@ export function GorusmeOgrenciClient({
         created_by_other_name: createdBy === 'other' ? createdByOtherName.trim() || null : null,
         meeting_type: meetingType,
         scheduled_at: new Date(scheduledAt).toISOString(),
-        duration_minutes: duration,
+        duration_minutes: Number(duration),
         topic: topic.trim() || null,
         notes: notes.trim() || null,
         haftalik_takip_getirdi: showHaftalikTakip && haftalikTakipGetirdi ? haftalikTakipGetirdi === 'evet' : null,
@@ -362,8 +362,8 @@ export function GorusmeOgrenciClient({
             </div>
             <div>
               <label className={labelCls}>Süre (dakika)</label>
-              <input type="number" min={1} max={180} value={duration}
-                onChange={(e) => { setDuration(Number(e.target.value)); setDurationEditedManually(true); }}
+              <input type="number" inputMode="numeric" required min={1} max={180} value={duration}
+                onChange={(e) => { setDuration(e.target.value); setDurationEditedManually(true); }}
                 className={inputCls} />
               {!durationEditedManually && (
                 <p className="mt-1 text-[11px] text-[var(--ink-muted)]">Sayfa açıldığından beri otomatik sayılıyor — elle değiştirebilirsin.</p>

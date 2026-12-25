@@ -16,7 +16,7 @@ export interface MeetingDraft {
   createdBy: string;
   createdByOtherName: string;
   scheduledAt: string;
-  duration: number;
+  duration: number | string;
   durationEditedManually: boolean;
   topic: string;
   notes: string;

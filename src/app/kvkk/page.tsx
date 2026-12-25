@@ -72,6 +72,7 @@ export default function KvkkPage() {
         <li><b>Öğrencinin koçu, öğretmenleri ve (öğrenci bir kurumdaysa) yetkili kurum personeli; velisi</b>: hizmetin doğası gereği.</li>
         <li><b>Barındırma ve veritabanı</b> (Supabase), <b>uygulama sunucusu</b> (Vercel): verilerin saklanması ve uygulamanın çalışması. Bu hizmetlerin sunucuları yurt dışında olabilir.</li>
         <li><b>Yapay zekâ hizmetleri</b> (Google Gemini, Groq): deneme analizi, program önerisi, defter fotoğrafından yazı okuma. Bu hizmetlere <b>öğrencinin adı gönderilmez</b>; yalnızca analiz için gerekli sayısal veriler ve notlar gönderilir.</li>
+        <li><b>Alternatif sesli dikte</b> (Groq): kayıt, yalnızca kullanıcı &quot;Yazıya çevir&quot; düğmesine bastığında metne dönüştürülmek üzere gönderilir. Öğrencinin kimlik bilgileri kayda uygulama tarafından eklenmez. Kullanıcıdan kişisel bilgi söylememesi istenir. KoçDefterim ses dosyasını görüşme kaydına eklemez.</li>
         <li><b>E-posta gönderimi</b> (Resend) ve <b>anlık bildirim</b> (tarayıcı/telefon bildirim servisleri).</li>
         <li>Kanunen yetkili kamu kurumları ve mahkemeler, talep halinde.</li>
       </ul>

@@ -1,6 +1,6 @@
 import type { PdfTemplate, ExtractedPdfRecord, ExamRankings } from './types';
 import { mergeAdjacent, type PdfItem } from './items';
-import { trDateToIso, trUpper, toResults, type DY } from './shared';
+import { positiveStudentNumber, trDateToIso, trUpper, toResults, type DY } from './shared';
 import { parseKazanimTable, expandKazanim, sumBySubject } from './kazanimTablosu';
 
 // ───────────────────────── Şablon: AKBİM "SINAV SONUÇ BELGESİ" (TYT, sayfa başına bir öğrenci) ─────────────────────────
@@ -65,6 +65,7 @@ function parsePage(raw: PdfItem[]): ExtractedPdfRecord | null {
   const nameItem = closest(hName);
   const rawName = nameItem?.str.replace(/\s+/g, ' ').trim() ?? '';
   if (!rawName || /\*/.test(rawName)) return null;
+  const sourceStudentNumber = positiveStudentNumber(closest(find(/^ÖĞR\.?\s*NO\.?$/))?.str.trim());
   const examItem = closest(hExam);
   const examName = examItem && examItem !== nameItem ? examItem.str.replace(/\s+/g, ' ').trim() : null;
   const examDate = trDateToIso(below.find((i) => /\d{1,2}\.\d{1,2}\.\d{4}/.test(i.str))?.str);
@@ -146,6 +147,7 @@ function parsePage(raw: PdfItem[]): ExtractedPdfRecord | null {
   const questions = expandKazanim(kaz);
   return {
     rawName,
+    sourceStudentNumber,
     examName,
     examDate,
     examType: 'TYT',

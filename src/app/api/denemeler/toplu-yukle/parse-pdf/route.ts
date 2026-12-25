@@ -5,6 +5,7 @@ import { diag as birlesikDiag } from '@/lib/importers/pdfTemplates/tytAytBirlesi
 import { qDiag } from '@/lib/importers/pdfTemplates/questionsFromItems';
 import { dsDiag } from '@/lib/importers/pdfTemplates/denemeSonucBelgesi';
 import { readPdfTexts } from '@/lib/importers/readPdfTexts';
+import { countTopicQuestions } from '@/lib/importers/examTopics';
 import { matchStudentName } from '@/lib/matching/matchStudent';
 import { getUploadCandidates } from '@/lib/matching/uploadCandidates';
 
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     throw e;
   }
 
-  const { result, templateId, examType } = parsedPdf;
+  const { result, templateId, examType, duplicateCount } = parsedPdf;
   if (qDiag.info) console.log('[parse-pdf] kazanım teşhis:', qDiag.info);
 
   // Kendi öğrencileri + stajyerlerinin öğrencileri (stajyer öğrencileri de eşleşebilsin)
@@ -53,6 +54,7 @@ export async function POST(req: NextRequest) {
     puanlar: r.puanlar,
     examType: r.examType ?? examType,
     questions: r.questions,
+    topicQuestionCount: countTopicQuestions(r.questions),
     averages: r.averages,
     rankings: r.rankings,
     examName: r.examName ?? result.examName,
@@ -63,6 +65,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     preview,
     templateId,
+    duplicateCount,
     examType,
     examName: result.examName,
     examDate: result.examDate,

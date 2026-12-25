@@ -385,35 +385,35 @@ function SampleStudentBox({ hasSample, empty }: { hasSample: boolean; empty: boo
 
   if (hasSample) {
     return (
-      <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#C5EEEE] bg-[#E6F7F7] px-4 py-3 text-[13px] text-[#0B595E]">
+      <div className="mb-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border border-[#C5EEEE] bg-[#E6F7F7] px-4 py-3 text-[13px] text-[#0B595E] sm:grid-cols-[auto_minmax(0,1fr)_auto]">
         <IconSparkles size={18} className="flex-shrink-0" />
         <span className="min-w-0 flex-1">Listede bir <b>örnek öğrenci</b> var. Sistemi tanıdıktan sonra silebilirsiniz.</span>
         <button type="button" disabled={busy} onClick={remove}
-          className="flex items-center gap-1 rounded-lg border border-[#94DEDE] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#0B7076] hover:bg-[#F3FBFB] disabled:opacity-50">
+          className="col-start-2 flex w-fit items-center gap-1 rounded-lg border border-[#94DEDE] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#0B7076] hover:bg-[#F3FBFB] disabled:opacity-50 sm:col-start-3">
           <IconTrash size={14} /> {busy ? 'Siliniyor…' : 'Örnek öğrenciyi sil'}
         </button>
-        {err && <p className="w-full text-[12px] text-[var(--danger)]">{err}</p>}
+        {err && <p className="col-span-full text-[12px] text-[var(--danger)]">{err}</p>}
       </div>
     );
   }
   if (hidden && !empty) return null;
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[13px] text-[var(--ink)]">
+    <div className="mb-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[13px] leading-relaxed text-[var(--ink)] sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:items-center">
       <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1B4A8A] to-[#0FA3A8] text-white"><IconSparkles size={18} /></span>
       <span className="min-w-0 flex-1">
         <b>Sistemi örnek bir öğrenciyle tanıyın.</b>
         <span className="block text-[12px] text-[var(--ink-muted)]">Görüşmeler, denemeler, haftalık program, günlükler ve konu ilerleyişi dolu bir öğrenci eklenir; istediğinizde silersiniz.</span>
       </span>
       <button type="button" disabled={busy} onClick={create}
-        className="rounded-lg bg-[var(--accent)] px-3.5 py-2 text-[12.5px] font-semibold text-white hover:bg-[var(--accent-dark)] disabled:opacity-50">
+        className="col-span-2 col-start-2 row-start-2 w-fit rounded-lg bg-[var(--accent)] px-3.5 py-2 text-[12.5px] font-semibold text-white hover:bg-[var(--accent-dark)] disabled:opacity-50 sm:col-span-1 sm:col-start-3 sm:row-start-1">
         {busy ? 'Ekleniyor…' : 'Örnek öğrenci ekle'}
       </button>
       {!empty && (
         <button type="button" aria-label="Gizle" title="Bir daha gösterme"
           onClick={() => { setHidden(true); try { localStorage.setItem('kd:sample-hint-hidden', '1'); } catch {} }}
-          className="text-[var(--ink-muted)] hover:text-[var(--ink)]"><IconX size={16} /></button>
+          className="col-start-3 row-start-1 -mr-2 -mt-2 grid h-9 w-9 place-items-center text-[var(--ink-muted)] hover:text-[var(--ink)] sm:col-start-4 sm:mt-0"><IconX size={16} /></button>
       )}
-      {err && <p className="w-full text-[12px] text-[var(--danger)]">{err}</p>}
+      {err && <p className="col-span-full text-[12px] text-[var(--danger)]">{err}</p>}
     </div>
   );
 }

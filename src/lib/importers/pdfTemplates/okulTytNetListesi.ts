@@ -1,6 +1,6 @@
 import type { PdfTemplate, ExtractedPdfRecord, ExamQuestion, ExamRankings } from './types';
 import { tokenize, clusterRows, type PdfItem, type Row, type Tok } from './items';
-import { trUpper, toResults, type DY } from './shared';
+import { positiveStudentNumber, trUpper, toResults, type DY } from './shared';
 import { parseKazanimTable, expandKazanim } from './kazanimTablosu';
 
 // ───────────────────────── Şablon: "OKUL TYT NET LİSTESİ" + öğrenci karneleri ─────────────────────────
@@ -92,19 +92,27 @@ function nearest<T extends { x: number }>(cands: T[], x: number, maxDist: number
   return best && Math.abs(best.x - x) <= maxDist ? best : null;
 }
 
+function studentHeader(row: Row | undefined) {
+  if (!row || row.toks[0]?.s !== 'Öğrenci') return null;
+  const classIndex = row.toks.findIndex(token => token.s === 'Sınıf');
+  if (classIndex < 2) return null;
+  const rawName = row.toks.slice(1, classIndex).map(token => token.s).join(' ').trim();
+  const numberIndex = row.toks.findIndex(token => /^Öğr\.?No\.?[:]?$/i.test(token.s));
+  const sourceStudentNumber = numberIndex < 0 ? undefined : positiveStudentNumber(row.toks[numberIndex + 1]?.s);
+  return { rawName, sourceStudentNumber };
+}
+
 // ───────────── 1) Öğrenci karnesi (sayfa başına bir öğrenci) ─────────────
 
 function parseKarnePage(rows: Row[]): ExtractedPdfRecord | null {
   const txt = (r: Row) => r.toks.map((t) => t.s).join(' ');
-  const oi = rows.findIndex((r) => r.toks[0]?.s === 'Öğrenci' && r.toks.some((t) => t.s === 'Sınıf'));
+  const oi = rows.findIndex((r) => studentHeader(r) !== null);
   const hi = rows.findIndex((r) => /^Ders \/ Test\b/.test(txt(r)));
   if (oi < 0 || hi < 0) return null;
 
   // Öğrenci adı: "Öğrenci" ile "Sınıf" arası
-  const ot = rows[oi].toks;
-  const si = ot.findIndex((t) => t.s === 'Sınıf');
-  const rawName = ot.slice(1, si).map((t) => t.s).join(' ').trim();
-  if (!rawName) return null;
+  const identity = studentHeader(rows[oi]);
+  if (!identity) return null;
   const examName = oi > 0 ? txt(rows[oi - 1]).trim() || null : null;
 
   // Puan + sıralamalar
@@ -204,7 +212,7 @@ function parseKarnePage(rows: Row[]): ExtractedPdfRecord | null {
   }
 
   return {
-    rawName,
+    ...identity,
     examName,
     examDate: null,
     examType: 'TYT',
@@ -489,7 +497,9 @@ function parseListPages(raw: PdfItem[]): { records: ExtractedPdfRecord[]; examNa
       const rankings: ExamRankings = puan !== undefined ? { kurum: parseInt(sira.str, 10) } : {};
       if (genel !== undefined) rankings.genel = genel;
       if (Object.keys(katilimci).length) rankings.katilimci = { ...katilimci };
-      records.push({ rawName, examName, examDate: null, examType: 'TYT', ...(puan !== undefined ? { puan } : {}), results: toResults(results), rankings });
+      const numberCell = its[1];
+      const sourceStudentNumber = positiveStudentNumber(numberCell && numberCell.x < 55 ? numberCell.str.trim() : undefined);
+      records.push({ rawName, sourceStudentNumber, examName, examDate: null, examType: 'TYT', ...(puan !== undefined ? { puan } : {}), results: toResults(results), rankings });
     }
   }
   return { records, examName };
@@ -515,8 +525,9 @@ export const okulTytNetListesiTemplate: PdfTemplate = {
       if (!rec) continue;
       // Sonraki sayfa aynı öğrencinin kazanım sayfasıysa kazanım özetini ekle
       const next = items.filter((i) => i.page === page + 1);
-      const nextName = clusterRows(byPage.get(page + 1) ?? []).find((r) => r.toks[0]?.s === 'Öğrenci');
-      const sameStudent = nextName && trUpper(nextName.toks.map((t) => t.s).join(' ')).includes(trUpper(rec.rawName));
+      const nextStudent = clusterRows(byPage.get(page + 1) ?? []).map(studentHeader).find(Boolean);
+      const sameStudent = nextStudent && trUpper(nextStudent.rawName) === trUpper(rec.rawName) &&
+        (!nextStudent.sourceStudentNumber || !rec.sourceStudentNumber || nextStudent.sourceStudentNumber === rec.sourceStudentNumber);
       if (sameStudent && !next.some((i) => /^Ders \/ Test/.test(i.str.trim()))) {
         const kz = parseKazanimPage(next);
         if (kz.length) rec.questions = [...(rec.questions ?? []), ...kz];

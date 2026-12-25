@@ -16,6 +16,10 @@ export function trDateToIso(s: string | undefined | null): string | null {
 
 export const trUpper = (s: string) => s.toLocaleUpperCase('tr-TR');
 
+export function positiveStudentNumber(raw: string | undefined): string | undefined {
+  return raw && /^0*[1-9]\d*$/.test(raw) ? raw.replace(/^0+/, '') : undefined;
+}
+
 export type DY = { d: number; y: number };
 
 export function toResults(map: Record<string, DY>): ExtractedPdfRecord['results'] {

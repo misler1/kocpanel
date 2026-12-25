@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { IconList, IconListNumbers, IconMicrophone, IconPlayerStopFilled } from '@tabler/icons-react';
+import { RecordedDictation, recordingSupported } from './RecordedDictation';
 
 // Sesli dikte: tarayıcının konuşma tanıması (Chrome, Edge, Safari). Konuşulanlar Türkçe yazıya dökülüp notun sonuna eklenir.
 // Dikte, "Durdur"a basılana kadar açık kalır (tarayıcı sessizlikte kapatırsa kendiliğinden yeniden başlar).
-const speechSupported = () =>
-  typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
+const speechSupported = () => {
+  if (typeof window === 'undefined') return false;
+  const speech = window as Window & { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
+  return typeof speech.SpeechRecognition === 'function' || typeof speech.webkitSpeechRecognition === 'function';
+};
 const noopSubscribe = () => () => {};
 
 /** Dikte ile alt satıra geçerken satır başı: düz, madde (•) ya da numaralı (1.) */
@@ -51,9 +55,12 @@ const nowMs = () => Date.now();
 export function NotesEditor({ value, onChange, rows = 5, placeholder, className, dictation = true }: Props) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const canDictate = useSyncExternalStore(noopSubscribe, speechSupported, () => false);
+  const canRecord = useSyncExternalStore(noopSubscribe, recordingSupported, () => false);
+  const [showRecording, setShowRecording] = useState(false);
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState('');
   const [micError, setMicError] = useState<string | null>(null);
+  const recordingOpen = dictation && canRecord && (showRecording || !canDictate);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recRef = useRef<any>(null);
   const wantRef = useRef(false);
@@ -370,7 +377,7 @@ export function NotesEditor({ value, onChange, rows = 5, placeholder, className,
 
   return (
     <div>
-      <div className="mb-1.5 flex gap-1.5">
+      <div className="mb-1.5 flex flex-wrap gap-1.5">
         <button type="button" onClick={insertBullet}
           className="flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] text-gray-600 hover:bg-gray-50">
           <IconList size={13} /> Madde
@@ -379,7 +386,7 @@ export function NotesEditor({ value, onChange, rows = 5, placeholder, className,
           className="flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] text-gray-600 hover:bg-gray-50">
           <IconListNumbers size={13} /> Numaralı
         </button>
-        {dictation && canDictate && (
+        {dictation && canDictate && !recordingOpen && (
           listening ? (
             <button type="button" onClick={stopDictation}
               className="ml-auto flex items-center gap-1.5 rounded-md bg-rose-600 px-2.5 py-1 text-[11.5px] font-semibold text-white hover:bg-rose-700">
@@ -392,6 +399,13 @@ export function NotesEditor({ value, onChange, rows = 5, placeholder, className,
             </button>
           )
         )}
+        {dictation && canRecord && canDictate && !listening && (
+          <button type="button" aria-expanded={recordingOpen}
+            onClick={() => { setMicError(null); setShowRecording(!showRecording); }}
+            className="rounded-md border border-violet-200 px-2 py-1 text-[11px] font-medium text-violet-700">
+            {recordingOpen ? 'Canlı dikteye dön' : 'Alternatif dikte'}
+          </button>
+        )}
       </div>
       <textarea
         ref={textareaRef}
@@ -402,6 +416,10 @@ export function NotesEditor({ value, onChange, rows = 5, placeholder, className,
         placeholder={placeholder}
         className={className ?? 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none'}
       />
+      {recordingOpen && <RecordedDictation onText={text => appendSpoken(text, true)} />}
+      {dictation && !canDictate && !canRecord && (
+        <p className="mt-1 text-xs text-[var(--ink-muted)]">Bu tarayıcıda mikrofon özelliği varsa klavyenin mikrofon tuşuyla dikte edebilirsiniz.</p>
+      )}
       {listening && (
         <>
           <p className="mt-1 min-h-[1.25rem] text-[12px] italic text-violet-700">

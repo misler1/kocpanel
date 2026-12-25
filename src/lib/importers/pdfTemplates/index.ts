@@ -5,6 +5,7 @@ import { tytAytBirlesikKarneTemplate } from './tytAytBirlesikKarne';
 import { okulTytNetListesiTemplate } from './okulTytNetListesi';
 import { denemeSonucBelgesiTemplate } from './denemeSonucBelgesi';
 import { akbimTytKarneTemplate } from './akbimTytKarne';
+import { mergeRepeatedRecords } from './mergeRepeatedRecords';
 import type { PdfItem, FillRect } from './items';
 import type { PdfTemplate, PdfParseResult, PdfExamType } from './types';
 
@@ -26,7 +27,7 @@ export function parsePdfWithTemplates(
   spaced?: string,
   items?: PdfItem[],
   rects?: FillRect[],
-): { result: PdfParseResult; templateId: string; examType: PdfExamType } {
+): { result: PdfParseResult; templateId: string; examType: PdfExamType; duplicateCount: number } {
   for (const t of TEMPLATES) {
     if (!t.canParse(text, items)) continue;
     const result = t.parse(text, spaced, items, rects);
@@ -35,7 +36,9 @@ export function parsePdfWithTemplates(
       if (t.id === tytAytBirlesikKarneTemplate.id) throw new Error('UNKNOWN_FORMAT');
       continue;
     }
-    return { result, templateId: t.id, examType: t.examType ?? 'LGS' };
+    const examType = t.examType ?? 'LGS';
+    const records = mergeRepeatedRecords(result, examType);
+    return { result: { ...result, records }, templateId: t.id, examType, duplicateCount: result.records.length - records.length };
   }
   throw new Error('UNKNOWN_FORMAT');
 }
