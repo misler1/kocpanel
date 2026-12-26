@@ -59,7 +59,7 @@ export function KurulumClient({ name, initialStep, currentEmail }: { name: strin
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-7 shadow-sm">
-        <div className="mb-5 flex justify-center"><Image src="/brand/kocdefterim-logo.png" alt="KoçDefterim" width={260} height={75} className="h-12 w-auto object-contain" priority /></div>
+        <div className="mb-5 flex justify-center"><Image src="/brand/kocdefterim-logo.png?v=2" alt="KoçDefterim" width={260} height={75} className="h-12 w-auto object-contain" priority /></div>
         <div className="mb-5 flex items-center justify-center gap-2 text-[12px] font-semibold text-gray-400">
           <span className={step === 'sifre' ? 'text-teal-600' : ''}>1. Şifre</span><span>›</span>
           <span className={step === 'eposta' ? 'text-teal-600' : ''}>2. E-posta</span>

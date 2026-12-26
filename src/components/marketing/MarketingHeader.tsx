@@ -11,6 +11,7 @@ import { SiteTheme } from './SiteTheme';
 export async function MarketingHeader() {
   const [header, theme, preview, cats] = await Promise.all([getSiteContent('header'), getSiteContent('theme'), getSitePreviewMode(), getResolvedCategories()]);
   const appHref = safeHref(header.appButtonHref);
+  const logoUrl = safeImage(theme.logoUrl) || DEFAULT_THEME.logoUrl;
   return (
     <>
       <SiteTheme theme={theme} />
@@ -21,7 +22,7 @@ export async function MarketingHeader() {
         </div>
       )}
       <MarketingHeaderClient
-        logoUrl={safeImage(theme.logoUrl) || DEFAULT_THEME.logoUrl}
+        logoUrl={logoUrl === DEFAULT_THEME.logoUrl ? `${logoUrl}?v=2` : logoUrl}
         logoAlt={theme.logoAlt || 'KoçDefterim'}
         items={resolveNav(header.items, cats)}
         secondary={cleanLinks(header.secondary)}

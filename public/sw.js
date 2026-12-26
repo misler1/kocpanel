@@ -1,11 +1,11 @@
 // KoçDefterim service worker: telefon bildirimleri + bağlantı yokken gösterilen sayfa.
 // Panel sayfaları kişiye özel olduğu için önbelleğe alınmaz; yalnızca çevrimdışı sayfası saklanır.
-const OFFLINE_CACHE = 'kd-offline-v1';
+const OFFLINE_CACHE = 'kd-offline-v2';
 // Bu dosya her değiştiğinde tarayıcı yeni sürümü kendisi kurar (sw.js önbelleğe alınmaz: updateViaCache 'none').
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(OFFLINE_CACHE).then((c) => c.addAll([OFFLINE_URL, '/icon-192.png'])));
+  event.waitUntil(caches.open(OFFLINE_CACHE).then((c) => c.addAll([OFFLINE_URL, '/icon-192.png?v=2'])));
   self.skipWaiting();
 });
 
@@ -41,8 +41,8 @@ self.addEventListener('push', (event) => {
   }
   event.waitUntil(self.registration.showNotification(data.title || 'KoçDefterim', {
     body: data.body || '',
-    icon: '/icon-192.png',
-    badge: '/icon-badge-96.png',
+    icon: '/icon-192.png?v=2',
+    badge: '/icon-badge-96.png?v=2',
     tag: data.tag,
     renotify: Boolean(data.tag),
     data: { url: data.url || '/' },

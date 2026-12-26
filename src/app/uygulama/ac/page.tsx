@@ -29,7 +29,7 @@ export default async function UygulamaAcPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-[#F7F6FC] px-5 py-10">
-      <Image src="/icon-192.png" alt="KoçDefterim" width={80} height={80} className="rounded-[22px] shadow-sm" priority />
+      <Image src="/icon-192.png?v=2" alt="KoçDefterim" width={80} height={80} className="rounded-[22px] shadow-sm" priority />
       <h1 className="mt-4 text-[22px] font-extrabold text-[#1F1B2E]">KoçDefterim’e hoş geldin</h1>
       <p className="mt-1 text-[14.5px] text-[#6B6680]">Nasıl giriş yapacaksın?</p>
       <div className="mt-7 w-full max-w-sm space-y-3">

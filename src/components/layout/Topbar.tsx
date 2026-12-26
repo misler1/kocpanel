@@ -55,7 +55,7 @@ export function Topbar({ profile }: { profile: Profile | null }) {
     <header className="relative z-40 border-b border-[var(--border)] bg-[var(--card)]">
       <div className="flex h-14 items-center justify-between px-4 md:px-6">
         <Link href="/anasayfa" className="flex items-center gap-2" aria-label="KoçDefterim anasayfa">
-          <Image src="/brand/kocdefterim-mark-beyaz-k-v2.png" alt="KoçDefterim" width={32} height={32} className="h-8 w-8 object-contain" priority />
+          <Image src="/brand/kocdefterim-mark-beyaz-k-v2.png?v=2" alt="KoçDefterim" width={32} height={32} className="h-8 w-8 object-contain" priority />
           <span className="text-[16px] font-semibold tracking-tight text-[var(--ink)]">KoçDefterim</span>
         </Link>
 

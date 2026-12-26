@@ -47,7 +47,7 @@ export function StudentReportView({ report, note, actions }: { report: StudentRe
 
       <header className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5">
         <div>
-          <Image src="/brand/kocdefterim-logo.png" alt="KoçDefterim" width={180} height={52} className="mb-3 h-10 w-auto" priority />
+          <Image src="/brand/kocdefterim-logo.png?v=2" alt="KoçDefterim" width={180} height={52} className="mb-3 h-10 w-auto" priority />
           <h1 className="text-[20px] font-semibold text-gray-900">{r.student.full_name}</h1>
           {subtitle && <p className="text-[13px] text-gray-500">{subtitle}</p>}
         </div>

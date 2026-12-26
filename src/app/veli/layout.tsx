@@ -21,7 +21,7 @@ export default async function VeliLayout({ children }: { children: React.ReactNo
       <header className="no-print border-b border-gray-200 bg-white">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
           <Link href="/veli" aria-label="Veli paneli">
-            <Image src="/brand/kocdefterim-logo.png" alt="KoçDefterim" width={150} height={44} className="h-8 w-auto" priority />
+            <Image src="/brand/kocdefterim-logo.png?v=2" alt="KoçDefterim" width={150} height={44} className="h-8 w-auto" priority />
           </Link>
           <div className="flex items-center gap-2 text-[13px] text-gray-600">
             <span className="hidden sm:inline">{profile?.full_name}</span>

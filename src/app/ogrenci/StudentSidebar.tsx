@@ -15,7 +15,7 @@ export function StudentSidebar() {
   return (
     <aside className="hidden md:flex md:h-full md:w-64 md:flex-col md:overflow-y-auto md:border-r md:border-[var(--border)] md:bg-white/80 md:px-4 md:py-6 md:backdrop-blur">
       <Link href="/ogrenci" className="mb-6 flex items-center gap-2.5 px-2" aria-label="KoçDefterim ana sayfa">
-        <Image src="/brand/kocdefterim-mark-beyaz-k-v2.png" alt="KoçDefterim" width={40} height={40} className="h-10 w-10 flex-shrink-0 rounded-xl object-contain" priority />
+        <Image src="/brand/kocdefterim-mark-beyaz-k-v2.png?v=2" alt="KoçDefterim" width={40} height={40} className="h-10 w-10 flex-shrink-0 rounded-xl object-contain" priority />
         <span className="text-[18px] font-extrabold tracking-tight text-[var(--ink)]">KoçDefterim</span>
       </Link>
 

@@ -30,7 +30,7 @@ function Tap({ children, className = '' }: { children: React.ReactNode; classNam
 function PageSkeleton() {
   return (
     <div className="space-y-1.5 px-2.5 pt-6">
-      <Image src="/brand/kocdefterim-logo.png" alt="" width={80} height={23} className="h-4 w-auto" />
+      <Image src="/brand/kocdefterim-logo.png?v=2" alt="" width={80} height={23} className="h-4 w-auto" />
       <div className="h-2 w-[85%] rounded bg-[#E8E5F1]" />
       <div className="h-2 w-[70%] rounded bg-[#E8E5F1]" />
       <div className="mt-2 h-12 rounded-lg bg-[#F3EEFF]" />
@@ -41,7 +41,7 @@ function PageSkeleton() {
 }
 
 function AppIcon({ size = 30 }: { size?: number }) {
-  return <Image src="/icon-192.png" alt="" width={size} height={size} className="rounded-[22%] shadow-sm" style={{ width: size, height: size }} />;
+  return <Image src="/icon-192.png?v=2" alt="" width={size} height={size} className="rounded-[22%] shadow-sm" style={{ width: size, height: size }} />;
 }
 
 function HomeScreen() {

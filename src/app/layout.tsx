@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     siteName: "Koç Defterim",
   },
-  manifest: "/manifest.json",
+  manifest: "/manifest.json?v=2",
   icons: {
-    icon: "/icon.png",
-    apple: "/apple-icon.png",
+    icon: "/icon.png?v=2",
+    apple: "/apple-icon.png?v=2",
   },
   appleWebApp: {
     capable: true,
@@ -48,8 +48,8 @@ export default function RootLayout({
   return (
     <html lang="tr" className="h-full antialiased" suppressHydrationWarning>
       <head>
-        <link rel="apple-touch-icon" href="/apple-icon.png" />
-        <link rel="icon" href="/icon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-icon.png?v=2" />
+        <link rel="icon" href="/icon.png?v=2" type="image/png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="KoçDefterim" />

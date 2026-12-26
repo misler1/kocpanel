@@ -51,7 +51,7 @@ export default function GirisPage() {
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
         <div className="mb-6">
-          <Image src="/brand/kocdefterim-logo.png" alt="KoçDefterim" width={260} height={75} className="h-14 w-auto max-w-full object-contain" priority />
+          <Image src="/brand/kocdefterim-logo.png?v=2" alt="KoçDefterim" width={260} height={75} className="h-14 w-auto max-w-full object-contain" priority />
         </div>
 
         <h2 className="mb-1 text-xl font-semibold text-gray-900">Giriş yap</h2>
