@@ -2,7 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { answerSheets } from '@/lib/answer-pattern';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
@@ -148,6 +148,31 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
     setStudentIds(new Set(initialFilter ? [initialFilter] : []));
   }, [initialFilter]);
   const [showStudentPicker, setShowStudentPicker] = useState(false);
+  const studentPickerRef = useRef<HTMLDivElement>(null);
+  const studentPickerButtonRef = useRef<HTMLButtonElement>(null);
+  const studentPickerId = useId();
+
+  useEffect(() => {
+    if (!showStudentPicker) return;
+    function onOutsidePress(event: PointerEvent) {
+      if (event.target instanceof Node && !studentPickerRef.current?.contains(event.target)) {
+        setShowStudentPicker(false);
+      }
+    }
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      setShowStudentPicker(false);
+      if (event.target instanceof Node && studentPickerRef.current?.contains(event.target)) {
+        studentPickerButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener('pointerdown', onOutsidePress, true);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.removeEventListener('pointerdown', onOutsidePress, true);
+      document.removeEventListener('keydown', onEscape);
+    };
+  }, [showStudentPicker]);
 
   const [manualOpen, setManualOpen] = useState<Record<string, boolean>>({});
   const [groupSort, setGroupSort] = useState<Record<string, { key: SortKey; dir: 'asc' | 'desc' }>>({});
@@ -437,11 +462,13 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
       />
 
       {/* Filtreler */}
-      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white p-3">
-        <div className="flex gap-1 rounded-lg bg-gray-100 p-1">
+      <div className={`relative mb-4 grid grid-cols-2 items-center gap-2 rounded-xl border border-gray-200 bg-white p-3 sm:flex sm:flex-wrap ${showStudentPicker ? 'z-[25]' : ''}`}>
+        <div className="col-span-2 grid grid-cols-4 gap-1 rounded-lg bg-gray-100 p-1 sm:flex">
           {(['ALL', 'TYT', 'AYT', 'LGS'] as const).map((t) => (
             <button
               key={t}
+              type="button"
+              aria-pressed={typeFilter === t}
               onClick={() => { setTypeFilter(t); setDenemeFilter(''); }}
               className={`rounded-md px-3 py-1.5 text-[12px] font-medium transition ${
                 typeFilter === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
@@ -454,56 +481,64 @@ export function DenemelerClient({ initialExams, students, initialFilter, readOnl
 
         {availableSiniflar.length > 0 && (
           <select
+            aria-label="Sınıf filtresi"
             value={sinifFilter}
             onChange={(e) => { setSinifFilter(e.target.value); setDenemeFilter(''); }}
-            className="rounded-lg border border-gray-200 px-2.5 py-1.5 text-[12px] text-gray-700"
+            className="h-10 w-full min-w-0 rounded-lg border border-gray-200 px-2.5 text-[12px] text-gray-700 sm:h-8 sm:w-auto"
           >
             <option value="">Tüm sınıflar</option>
             {availableSiniflar.map((s: any) => <option key={s} value={s}>{s}</option>)}
           </select>
         )}
 
+        <div ref={studentPickerRef} className={`relative min-w-0 ${availableSiniflar.length === 0 ? 'col-span-2' : ''}`}>
+          <button
+            ref={studentPickerButtonRef}
+            type="button"
+            aria-expanded={showStudentPicker}
+            aria-controls={showStudentPicker ? studentPickerId : undefined}
+            onClick={() => setShowStudentPicker((v) => !v)}
+            className="flex h-10 w-full min-w-0 items-center justify-between gap-1 rounded-lg border border-gray-200 px-2.5 text-left text-[12px] text-gray-700 hover:bg-gray-50 sm:h-8 sm:w-auto"
+          >
+            <span className="truncate">{studentIds.size === 0 ? 'Tüm öğrenciler' : `${studentIds.size} öğrenci seçili`}</span>
+            <IconChevronDown size={13} className="shrink-0" />
+          </button>
+          {showStudentPicker && (
+            <div id={studentPickerId} role="group" aria-label="Öğrenci seçenekleri"
+              className="absolute right-0 top-full z-10 mt-1 flex max-h-[min(16rem,45dvh)] w-64 max-w-[calc(100vw-4rem)] flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg sm:left-0 sm:right-auto">
+              <div className="flex shrink-0 justify-between border-b border-gray-100 px-3 py-2 text-[12px]">
+                <button type="button" onClick={() => setStudentIds(new Set(candidateStudents.map((s: any) => s.id)))} className="text-blue-600 hover:underline">
+                  Tümünü seç
+                </button>
+                <button type="button" onClick={() => setStudentIds(new Set())} className="text-gray-500 hover:underline">Temizle</button>
+              </div>
+              <div className="min-h-0 overflow-y-auto overscroll-contain p-1">
+                {candidateStudents.length === 0 && <p className="px-2 py-2 text-[12px] text-gray-500">Öğrenci yok.</p>}
+                {candidateStudents.map((s: any) => (
+                  <label key={s.id} className="flex min-h-9 cursor-pointer items-center gap-2 rounded px-2 py-1 text-[12px] hover:bg-gray-50">
+                    <input type="checkbox" checked={studentIds.has(s.id)} onChange={() => toggleStudent(s.id)} className="h-4 w-4 shrink-0 accent-blue-600" />
+                    <span className="min-w-0 break-words">{s.full_name}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
         <select
+          aria-label="Deneme filtresi"
           value={denemeFilter}
           onChange={(e) => setDenemeFilter(e.target.value)}
-          className="min-w-[170px] rounded-lg border border-gray-200 px-2.5 py-1.5 text-[12px] text-gray-700"
+          className="col-span-2 h-10 w-full min-w-0 rounded-lg border border-gray-200 px-2.5 text-[12px] text-gray-700 sm:h-8 sm:w-auto sm:min-w-[170px] sm:max-w-full"
         >
           <option value="">Tüm denemeler</option>
           {denemeOptions.map((d) => <option key={d.key} value={d.key}>{d.label}</option>)}
         </select>
 
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setShowStudentPicker((v) => !v)}
-            className="flex items-center gap-1 rounded-lg border border-gray-200 px-2.5 py-1.5 text-[12px] text-gray-700 hover:bg-gray-50"
-          >
-            {studentIds.size === 0 ? 'Tüm öğrenciler' : `${studentIds.size} öğrenci seçili`}
-            <IconChevronDown size={13} />
-          </button>
-          {showStudentPicker && (
-            <div className="absolute left-0 z-20 mt-1 max-h-64 w-56 overflow-y-auto rounded-lg border border-gray-200 bg-white p-2 shadow-lg">
-              <div className="mb-1 flex justify-between px-1 text-[11px]">
-                <button onClick={() => setStudentIds(new Set(candidateStudents.map((s: any) => s.id)))} className="text-blue-600 hover:underline">
-                  Tümünü seç
-                </button>
-                <button onClick={() => setStudentIds(new Set())} className="text-gray-400 hover:underline">Temizle</button>
-              </div>
-              {candidateStudents.length === 0 && <p className="px-1.5 py-1 text-[12px] text-gray-400">Öğrenci yok.</p>}
-              {candidateStudents.map((s: any) => (
-                <label key={s.id} className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1 text-[12px] hover:bg-gray-50">
-                  <input type="checkbox" checked={studentIds.has(s.id)} onChange={() => toggleStudent(s.id)} className="h-3.5 w-3.5 accent-blue-600" />
-                  {s.full_name}
-                </label>
-              ))}
-            </div>
-          )}
-        </div>
-
         {filtersActive && (
           <button
             onClick={() => { setTypeFilter('ALL'); setSinifFilter(''); setDenemeFilter(''); setStudentIds(new Set()); }}
-            className="text-[12px] text-gray-400 underline hover:text-gray-600"
+            className="col-span-2 justify-self-start text-[12px] text-gray-400 underline hover:text-gray-600"
           >
             Filtreleri temizle
           </button>
