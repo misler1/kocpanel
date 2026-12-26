@@ -17,6 +17,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['recess-upstage-kindness.ngrok-free.dev'],
   poweredByHeader: false,
+  images: {
+    localPatterns: [
+      { pathname: '/**', search: '' },
+      { pathname: '/brand/kocdefterim-logo.png', search: '?v=2' },
+      { pathname: '/brand/kocdefterim-mark-beyaz-k-v2.png', search: '?v=2' },
+      { pathname: '/icon-192.png', search: '?v=2' },
+    ],
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
