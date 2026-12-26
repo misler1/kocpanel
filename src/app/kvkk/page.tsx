@@ -39,6 +39,7 @@ export default function KvkkPage() {
           <tr><td>Koç, öğretmen, kurum personeli</td><td>Kimlik (ad soyad), iletişim (e-posta, telefon), hesap ve oturum bilgileri, kurum ve görev bilgisi, abonelik ve ödeme bildirimi kayıtları (banka hesap bilgisi tutulmaz), uygulamada girdiği kayıtlar.</td></tr>
           <tr><td>Öğrenci</td><td>Kimlik (ad soyad, doğum tarihi), iletişim (telefon), eğitim bilgileri (sınıf, okul/kurum, sınav türü, hedefler), çalışma programı ve günlük kayıtları, deneme sonuçları ve analizleri, konu ilerleyişi, koçla görüşme notları ve defter fotoğrafları, mesajlar, izlenen içerik bilgisi, anket cevapları.</td></tr>
           <tr><td>Veli</td><td>Kimlik ve iletişim bilgileri, veli görüşme notları, veli rapor bağlantısının kullanımı.</td></tr>
+          <tr><td>Koçluk görüşmesi isteyenler</td><td>Ad, telefon ve seçilen koçluk beklentileri görüşmeye hazırlanmak ve iletişime geçmek için yönetici panelinde saklanır. Bu taleple öğrenci hesabı oluşturulmaz.</td></tr>
           <tr><td>Herkes</td><td>İşlem güvenliği bilgileri (giriş kayıtları, IP adresi, cihaz/tarayıcı bilgisi), bildirim tercihleri, &quot;Bize bildir&quot; ile iletilen mesajlar.</td></tr>
         </tbody>
       </table>

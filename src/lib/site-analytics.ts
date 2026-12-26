@@ -9,7 +9,7 @@ const PUBLIC_PAGES = new Set([
   '/', '/hakkimizda', '/koclarimiz', '/koclarimiz/musa-isler', '/hizmetlerimiz',
   '/yks', '/lgs', '/dil-sinav-koclugu', '/diger-sinavlar', '/koc-defterim',
   '/yks-kocu', '/lgs-kocu', '/egitim-kocu', '/ders-takibi', '/uygulama',
-  '/kvkk', '/acik-riza', '/gizlilik', '/kullanim-kosullari', '/kayit/ogrenci',
+  '/kvkk', '/acik-riza', '/gizlilik', '/kullanim-kosullari', '/kayit/ogrenci', '/gorusme-talebi',
 ]);
 
 export function isAnalyticsPage(pathname: string) {
@@ -177,7 +177,7 @@ export function updateSiteAnalytics(pathname: string, preference: MeasurementPre
 }
 
 export function recordCoachLead() {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || location.pathname !== '/kayit/ogrenci'
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || location.pathname !== '/gorusme-talebi'
     || !canMeasure(readMeasurementPreference())) return;
   const google = window;
   if (!configured || google[`ga-disable-${GA_MEASUREMENT_ID}`]) return;

@@ -92,7 +92,7 @@ export const LANDING_PAGES = [
         title: 'Ümraniye’de yüz yüze veya online görüşme',
         body: [
           'İstanbul’da yüz yüze görüşmek istersen Ümraniye seçeneğini değerlendirebilirsin. Okul çıkışındaki ulaşımı da hesaba kat. Online görüşmede son denemeni ve haftalık programı ekranda birlikte açabilirsiniz. İki görüşme biçiminde de çalışma kaydın KoçDefterim’de kalır.',
-          'Ön kayıt formundan sonra tanışma görüşmesi için iletişime geçilir. Yanına son bir veya iki deneme sonucunu ve normal bir okul haftasını gösteren kısa bir not alman yeterli bir başlangıç.',
+          'Görüşme talebinden sonra tanışma görüşmesi için iletişime geçilir. Yanına son bir veya iki deneme sonucunu ve normal bir okul haftasını gösteren kısa bir not alman yeterli bir başlangıç.',
         ],
       },
     ],

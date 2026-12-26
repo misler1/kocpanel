@@ -46,7 +46,8 @@ export const BAGLANTI_NAV: NavItem[] = [
 ];
 
 export const YONETIM_NAV: NavItem[] = [
-  { href: '/kazanim-havuzu', label: 'Kazanım havuzu', icon: IconDatabase, section: 'Yönetim' },
+  { href: '/kocluk-talepleri', label: 'Koçluk talepleri', icon: IconMessageCircle, section: 'Yönetim' },
+  { href: '/kazanim-havuzu', label: 'Kazanım havuzu', icon: IconDatabase },
 ];
 
 export const HESAP_NAV: NavItem[] = [

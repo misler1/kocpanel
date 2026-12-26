@@ -9,7 +9,6 @@ import { studentEmailFromPhone } from '@/lib/student-account';
 import { HONEYPOT_FIELD } from '@/lib/spam-guard';
 import { ConsentChecks } from '@/components/legal/ConsentChecks';
 import { isMinor } from '@/lib/legal';
-import { recordCoachLead } from '@/lib/site-analytics';
 import { MeasurementPreferencesButton } from '@/components/SiteMeasurement';
 
 export default function OgrenciKayitPage() {
@@ -47,8 +46,6 @@ export default function OgrenciKayitPage() {
       return;
     }
 
-    if (coachMode === 'iletisim') recordCoachLead();
-
     const email = studentEmailFromPhone(phone)!;
     const { error: signErr } = await supabase.auth.signInWithPassword({ email, password });
     if (signErr) { router.push('/giris/ogrenci'); return; }
@@ -66,6 +63,7 @@ export default function OgrenciKayitPage() {
         <h2 className="mb-1 text-xl font-semibold text-[var(--ink)]">Öğrenci kaydı</h2>
         <p className="mb-6 text-sm text-[var(--ink-muted)]">Programını yap, çalışmalarını ve denemelerini takip et.</p>
 
+        <Link href="/gorusme-talebi" className="mb-5 block text-sm font-semibold underline">Hesap açmadan koçluk görüşmesi iste</Link>
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Bot tuzağı: ekranda ve klavye gezintisinde görünmez, yalnızca botlar doldurur */}
           <input type="text" name={HONEYPOT_FIELD} value={honeypot} onChange={(e) => setHoneypot(e.target.value)}

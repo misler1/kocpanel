@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
 const PUBLIC_MARKETING_PREFIXES = [
+  '/gorusme-talebi',
   '/hakkimizda',
   '/koclarimiz',
   '/hizmetlerimiz',
@@ -54,6 +55,7 @@ export async function middleware(request: NextRequest) {
   const isPublicPage =
     pathname.startsWith('/anket') ||
     pathname.startsWith('/kayit-formu') ||
+    pathname === '/api/gorusme-talebi' ||
     pathname === '/api/ogrenci/kayit' ||
     pathname === '/api/ogrenci/sifre-sifirla' ||
     pathname === '/api/ogrenci/kocler' ||

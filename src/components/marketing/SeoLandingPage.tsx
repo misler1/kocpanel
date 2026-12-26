@@ -115,8 +115,8 @@ export async function SeoLandingPage({ slug }: { slug: LandingSlug }) {
               {page.intro.map((p) => <p key={p}>{p}</p>)}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={productPage ? '/uygulama' : '/kayit/ogrenci'} className="rounded-full bg-[#A13D29] px-6 py-3 text-[14px] font-medium text-white transition hover:bg-[#85321F]">
-                {productPage ? 'Uygulama kurulum rehberi' : 'Öğrenci ön kayıt formu'}
+              <Link href={productPage ? '/uygulama' : '/gorusme-talebi'} className="rounded-full bg-[#A13D29] px-6 py-3 text-[14px] font-medium text-white transition hover:bg-[#85321F]">
+                {productPage ? 'Uygulama kurulum rehberi' : 'Koçluk görüşmesi iste'}
               </Link>
               <Link href="/koclarimiz/musa-isler" className="rounded-full border border-[#D9D2C2] bg-white px-6 py-3 text-[14px] font-medium text-[#1D2B3A] transition hover:bg-[#F3EFE6]">
                 Koçla tanış
@@ -192,10 +192,10 @@ export async function SeoLandingPage({ slug }: { slug: LandingSlug }) {
           <div className="mx-auto max-w-4xl px-5 py-12 text-center">
             <h2 className="font-[family-name:var(--font-display)] text-3xl">Bir tanışma görüşmesiyle başlayalım.</h2>
             <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-white/75">
-              Ön kayıt formunu doldurduğunda seninle iletişime geçiyoruz. Ümraniye’de yüz yüze ya da Türkiye’nin her yerinden online.
+              Görüşme formunu doldurduğunda seninle iletişime geçiyoruz. Ümraniye’de yüz yüze ya da Türkiye’nin her yerinden online.
             </p>
-            <Link href="/kayit/ogrenci" className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#1D2B3A] transition hover:bg-[#F3EFE6]">
-              Ön kayıt formu
+            <Link href="/gorusme-talebi" className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#1D2B3A] transition hover:bg-[#F3EFE6]">
+              Görüşme talebi oluştur
             </Link>
           </div>
         </section>}

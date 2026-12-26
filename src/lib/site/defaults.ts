@@ -130,7 +130,7 @@ export const DEFAULT_HOME: HomeContent = {
       highlight: 'artık dijital.',
       text: 'Haftanın planı, son deneme ve bir sonraki görüşmede konuşulacaklar aynı defterde. YKS ve LGS koçluğuna Ümraniye’de yüz yüze veya online başlayabilirsiniz.',
       buttons: [
-        { label: 'Öğrenci ön kayıt formu', href: '/kayit/ogrenci', style: 'primary' },
+        { label: 'Koçluk görüşmesi iste', href: '/gorusme-talebi', style: 'primary' },
         { label: 'Öğrenci Girişi', href: '/giris/ogrenci', style: 'secondary' },
       ],
       appLinkLabel: 'Uygulama kurulum rehberi',
@@ -173,9 +173,9 @@ export const DEFAULT_HOME: HomeContent = {
     },
     {
       id: 'cta', type: 'cta', hidden: false,
-      title: 'İlk görüşmede öğrencinin haftasını konuşalım', text: 'Ümraniye’de yüz yüze ya da online görüşme için öğrenci ön kayıt formunu doldurabilirsiniz.',
+      title: 'İlk görüşmede öğrencinin haftasını konuşalım', text: 'Ümraniye’de yüz yüze ya da online görüşme için öğrenci görüşme formunu doldurabilirsiniz.',
       buttons: [
-        { label: 'Öğrenci ön kayıt formu', href: '/kayit/ogrenci', style: 'primary' },
+        { label: 'Koçluk görüşmesi iste', href: '/gorusme-talebi', style: 'primary' },
         { label: 'Koçla tanışın', href: '/koclarimiz/musa-isler', style: 'secondary' },
       ],
     },
