@@ -25,7 +25,10 @@ export function MarketingHeaderClient({ logoUrl, logoAlt, items, secondary, appB
   // kendi paneline (koç, öğrenci, veli) yönlendirdiği için tek bağlantı herkes için doğru yere gider.
   const [loggedIn, setLoggedIn] = useState(false);
   useEffect(() => {
-    createClient().auth.getSession().then(({ data }) => setLoggedIn(!!data.session));
+    // Session display is optional: a runtime without WebSocket must still
+    // render the navigation and the normal sign-in link.
+    if (typeof WebSocket !== 'function') return;
+    createClient().auth.getSession().then(({ data }) => setLoggedIn(!!data.session)).catch(() => {});
   }, []);
 
   return (

@@ -91,7 +91,11 @@ const ExamFilterContext = createContext<ExamFilterContextType>({
 });
 
 export function ExamFilterProvider({ children }: { children: ReactNode }) {
-  const supabase = useMemo(() => createClient(), []);
+  // Public marketing pages also use this provider. Supabase initializes Realtime
+  // eagerly, so a browser without WebSocket must not crash the whole page.
+  const supabase = useMemo(() => (
+    typeof window !== 'undefined' && typeof WebSocket !== 'function' ? null : createClient()
+  ), []);
 
   const [examGroup, setExamGroupState] = useState<ExamGroup>(null);
   const [yksTrack, setYksTrackState] = useState<YksTrack>(null);
@@ -159,6 +163,7 @@ export function ExamFilterProvider({ children }: { children: ReactNode }) {
 
   // ---- 3) Veri yükleme (paralel + tekrar deneme) ----
   const loadAll = useCallback(async (userIdArg?: string, force = false) => {
+    if (!supabase) return;
     let userId = userIdArg;
     if (!userId) {
       const { data: { session } } = await supabase.auth.getSession();
@@ -222,6 +227,7 @@ export function ExamFilterProvider({ children }: { children: ReactNode }) {
 
   // ---- 4) Oturum olaylarını dinle (oturum geç hazırlansa da yükler) ----
   useEffect(() => {
+    if (!supabase) return;
     let cancelled = false;
 
     supabase.auth.getSession().then(({ data: { session } }) => {
