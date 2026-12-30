@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { expectations } from '@/lib/coaching-request';
 import { HONEYPOT_FIELD } from '@/lib/spam-guard';
 import { recordCoachLead } from '@/lib/site-analytics';
@@ -10,15 +10,18 @@ export default function Consultation() {
   const [formStartedAt] = useState(() => Date.now());
   const [state, setState] = useState<'ready' | 'sending' | 'done'>('ready');
   const [error, setError] = useState('');
+  const submissionLocked = useRef(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (state !== 'ready') return;
+    if (state !== 'ready' || submissionLocked.current) return;
     const form = new FormData(event.currentTarget);
     const choices = form.getAll('expectations');
     if (!choices.length) return setError('Lütfen en az bir beklenti seç.');
+    submissionLocked.current = true;
     setError('');
     setState('sending');
+    let conversionId: unknown;
     try {
       const response = await fetch('/api/gorusme-talebi', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -28,15 +31,18 @@ export default function Consultation() {
       if (!response.ok || !result.ok) {
         setError(result.error || 'Talep kaydedilemedi.');
         setState('ready');
+        submissionLocked.current = false;
         return;
       }
+      conversionId = result.conversionId;
     } catch {
       setError('Bağlantı sorunu oluştu. Gönderimi doğrulayamadık.');
       setState('ready');
+      submissionLocked.current = false;
       return;
     }
     setState('done');
-    recordCoachLead();
+    recordCoachLead(conversionId);
   }
 
   const field = 'mt-1 block w-full rounded-xl border border-stone-300 p-3 font-normal focus:outline-teal-700';

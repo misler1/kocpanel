@@ -3,6 +3,8 @@ const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 export const GA_MEASUREMENT_ID = measurementId && /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : null;
 export const ANALYTICS_PREFERENCE_DAYS = 180;
 const COACH_LEAD_EVENT = 'generate_lead';
+const GOOGLE_ADS_ID = 'AW-18658752620';
+const GOOGLE_ADS_COACH_LEAD = GOOGLE_ADS_ID + '/dPe5CL_ay9UdEOzwl8FF';
 
 // Only the public website and its student application form belong in GA4.
 const PUBLIC_PAGES = new Set([
@@ -34,6 +36,8 @@ declare global {
 
 let memoryPreference: MeasurementPreference | null = null;
 let configured = false;
+let adsConfigured = false;
+const recordedCoachLeads = new Set<string>();
 let appliedPreference: MeasurementPreference | null = null;
 let lastPage: { pathname: string; location: string; referrer: string } | null = null;
 
@@ -172,14 +176,38 @@ export function updateSiteAnalytics(pathname: string, preference: MeasurementPre
   } else {
     google.gtag?.('set', page);
   }
+  // The existing Google tag serves both destinations; do not load a second tag.
+  // The Ads destination is configured only after explicit advertising consent.
+  if (preference === 'analytics-and-ads' && !adsConfigured && google.gtag) {
+    google.gtag('config', GOOGLE_ADS_ID, {
+      ...page,
+      send_page_view: false,
+      allow_ad_personalization_signals: false,
+    });
+    adsConfigured = true;
+  }
   if (!samePage) google.gtag?.('event', 'page_view', { ...page, send_to: GA_MEASUREMENT_ID });
   lastPage = { pathname, location: pageLocation, referrer: pageReferrer };
 }
 
-export function recordCoachLead() {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || location.pathname !== '/gorusme-talebi'
-    || !canMeasure(readMeasurementPreference())) return;
+export function recordCoachLead(conversionId?: unknown) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || location.pathname !== '/gorusme-talebi') return;
+  const preference = readMeasurementPreference();
+  if (!canMeasure(preference)) return;
   const google = window;
-  if (!configured || google[`ga-disable-${GA_MEASUREMENT_ID}`]) return;
-  google.gtag?.('event', COACH_LEAD_EVENT, { send_to: GA_MEASUREMENT_ID });
+  if (!configured || google[`ga-disable-${GA_MEASUREMENT_ID}`] || !google.gtag) return;
+  // Only the random ID of the persisted request may be used as a transaction ID.
+  // Never send form names, phone numbers, expectations or contact data to Google.
+  const id = typeof conversionId === 'string' &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(conversionId)
+    ? conversionId.toLowerCase() : null;
+  if (id && recordedCoachLeads.has(id)) return;
+  if (id) recordedCoachLeads.add(id);
+  google.gtag('event', COACH_LEAD_EVENT, { send_to: GA_MEASUREMENT_ID });
+  if (id && preference === 'analytics-and-ads' && adsConfigured) {
+    google.gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_COACH_LEAD,
+      transaction_id: id,
+    });
+  }
 }
