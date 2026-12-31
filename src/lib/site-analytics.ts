@@ -10,7 +10,7 @@ const GOOGLE_ADS_COACH_LEAD = GOOGLE_ADS_ID + '/dPe5CL_ay9UdEOzwl8FF';
 const PUBLIC_PAGES = new Set([
   '/', '/hakkimizda', '/koclarimiz', '/koclarimiz/musa-isler', '/hizmetlerimiz',
   '/yks', '/lgs', '/dil-sinav-koclugu', '/diger-sinavlar', '/koc-defterim',
-  '/yks-kocu', '/lgs-kocu', '/egitim-kocu', '/ders-takibi', '/uygulama',
+  '/yks-kocu', '/online-yks-kocu', '/lgs-kocu', '/egitim-kocu', '/ders-takibi', '/uygulama',
   '/kvkk', '/acik-riza', '/gizlilik', '/kullanim-kosullari', '/kayit/ogrenci', '/gorusme-talebi',
 ]);
 

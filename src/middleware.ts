@@ -13,6 +13,7 @@ const PUBLIC_MARKETING_PREFIXES = [
   // Arama odaklı tanıtım sayfaları (src/lib/landing-content.ts)
   '/koc-defterim',
   '/yks-kocu',
+  '/online-yks-kocu',
   '/lgs-kocu',
   '/egitim-kocu',
   '/ders-takibi',

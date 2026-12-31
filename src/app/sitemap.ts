@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/koclarimiz', priority: 0.8 },
     { path: '/koclarimiz/musa-isler', priority: 0.7 },
     { path: '/yks', priority: 0.8 },
+    { path: '/online-yks-kocu', priority: 0.9 },
     { path: '/lgs', priority: 0.8 },
     { path: '/dil-sinav-koclugu', priority: 0.7 },
     { path: '/diger-sinavlar', priority: 0.6 },
