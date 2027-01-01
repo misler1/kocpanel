@@ -46,15 +46,15 @@ export default function Consultation() {
   }
 
   const field = 'mt-1 block w-full rounded-xl border border-stone-300 p-3 font-normal focus:outline-teal-700';
-  return <main className="min-h-screen bg-[#F6F3EC] px-4 py-10 text-[#1D2B3A]">
-    <section className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-sm sm:p-9">
-      <Link href="/" className="font-bold text-[#A13D29]">KoçDefterim</Link>
+  return <main className="kd-premium kd-consultation min-h-screen bg-[#F6F3EC] px-4 py-10 text-[#1D2B3A]">
+    <section className="kd-consultation-card mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-sm sm:p-9">
+      <Link href="/" className="kd-form-brand font-bold text-[#A13D29]">KoçDefterim</Link>
       {state === 'done' ? <div role="status" className="mt-6 space-y-4">
         <h1 className="text-2xl font-bold">Görüşme talebini aldık.</h1>
         <p>Koçluk beklentilerini konuşmak için verdiğin numaradan sana ulaşacağız. Öğrenci hesabı açılmadı.</p>
         <Link className="inline-block underline" href="/">Ana sayfaya dön</Link>
       </div> : <>
-        <h1 className="mt-5 text-3xl font-semibold">Koçluk görüşmesi iste</h1>
+        <h1 className="kd-form-title mt-5 text-3xl font-semibold">Koçluk görüşmesi iste</h1>
         <p className="mt-2 text-sm leading-6">Sana nasıl destek olabileceğimizi konuşalım. Bu form öğrenci hesabı açmaz ve kayıt yükümlülüğü oluşturmaz.</p>
         <form className="mt-6 space-y-5 accent-teal-700" onSubmit={submit}>
           <input hidden name={HONEYPOT_FIELD} autoComplete="off" />

@@ -14,8 +14,8 @@ export async function MarketingFooter() {
   const copyright = String(footer.copyright ?? '').replace('{yil}', String(new Date().getFullYear()));
 
   return (
-    <footer className="border-t border-[#D9D2C2] bg-[#FBF9F4] px-5 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-start md:justify-between">
+    <footer className="kd-footer border-t border-[#D9D2C2] bg-[#FBF9F4] px-5 py-10">
+      <div className="kd-footer-inner mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div>
           <div className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#1D2B3A]">{footer.brand}</div>
           {footer.tagline && <p className="mt-2 max-w-xs text-[13px] text-[#6B6558]">{footer.tagline}</p>}
@@ -27,7 +27,7 @@ export async function MarketingFooter() {
           </address>
           <MeasurementPreferencesButton className="mt-3 text-[13px] text-[#51493D] underline underline-offset-4" />
         </div>
-        <div className="flex flex-wrap gap-x-12 gap-y-6 text-[13px]">
+        <div className="kd-footer-links flex flex-wrap gap-x-12 gap-y-6 text-[13px]">
           {columns.map((col, i) => (
             <div key={i} className="flex flex-col gap-2">
               <span className="font-medium text-[#1D2B3A]">{col.title}</span>

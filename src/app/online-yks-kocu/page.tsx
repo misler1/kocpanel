@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { IconArrowRight, IconCalendarCheck, IconChartBar, IconDeviceLaptop } from '@tabler/icons-react';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
-import { EditorialImage } from '@/components/marketing/EditorialImage';
+import { PremiumCoachPortrait } from '@/components/marketing/PremiumCoachPortrait';
 import { fraunces, inter } from '@/lib/fonts';
 import { marketingImages } from '@/lib/marketing-images';
 
@@ -23,30 +23,30 @@ const services = [
 ];
 
 function ConsultationLink() {
-  return <Link href="/gorusme-talebi" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A13D29] px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-[#85321F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A13D29]">Koçluk görüşmesi iste <IconArrowRight size={18} aria-hidden="true" /></Link>;
+  return <Link href="/gorusme-talebi" className="kd-button kd-button--primary inline-flex items-center justify-center gap-2 rounded-full bg-[#A13D29] px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-[#85321F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A13D29]">Koçluk görüşmesi iste <IconArrowRight size={18} aria-hidden="true" /></Link>;
 }
 
 export default function OnlineYksKocuPage() {
   return (
-    <div className={[fraunces.variable, inter.variable, 'min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium kd-online-yks min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
       <MarketingHeader />
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-10 md:grid-cols-2 md:gap-12 md:pt-16">
+        <section className="kd-online-hero mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-10 md:grid-cols-2 md:gap-12 md:pt-16">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-wide text-[#9C3925]">Türkiye geneli · Birebir online</p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight text-[#1D2B3A] md:text-5xl">Birebir online YKS koçluğu</h1>
             <p className="mt-4 text-[17px] leading-relaxed text-[#4A4538]">TYT ve AYT hazırlığını hedefine uygun bir planla sürdür. Psikolojik Danışman Musa İşler ile online görüşmeler, kişiye özel çalışma programı ve deneme takibi.</p>
-            <div className="mt-6 rounded-2xl border border-[#D9D2C2] bg-white p-5">
+            <div className="kd-price-panel mt-6 rounded-2xl border border-[#D9D2C2] bg-white p-5">
               <p className="text-sm font-medium text-[#6B6558]">Birebir online koçluk ücreti</p>
               <p className="mt-1 text-2xl font-semibold text-[#1D2B3A]">Haftalık 3.500 TL</p>
               <div className="mt-4"><ConsultationLink /></div>
               <p className="mt-3 text-sm leading-relaxed text-[#6B6558]">Formu doldurduğunda tanışma görüşmesi için seninle iletişime geçiyoruz.</p>
             </div>
           </div>
-          <EditorialImage image={marketingImages['yks-kocu']} sizes="(min-width: 1152px) 530px, (min-width: 768px) 46vw, calc(100vw - 40px)" />
+          <PremiumCoachPortrait />
         </section>
 
-        <section className="border-y border-[#D9D2C2] bg-white/70">
+        <section className="kd-online-method border-y border-[#D9D2C2] bg-white/70">
           <div className="mx-auto max-w-6xl px-5 py-12">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">Online koçluk nasıl ilerler?</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -64,7 +64,7 @@ export default function OnlineYksKocuPage() {
           </div>
           <Link href="/koclarimiz/musa-isler" className="mt-6 inline-flex items-center gap-1 font-medium text-[#9C3925] hover:underline">Koçla tanış <IconArrowRight size={16} aria-hidden="true" /></Link>
         </section>
-        <section className="border-t border-[#D9D2C2] bg-white">
+        <section className="kd-online-cta border-t border-[#D9D2C2] bg-white">
           <div className="mx-auto max-w-4xl px-5 py-12 text-center">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">YKS hazırlığını birlikte planlayalım.</h2>
             <p className="mt-3 text-lg font-semibold text-[#1D2B3A]">Haftalık 3.500 TL</p>

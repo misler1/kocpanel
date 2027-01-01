@@ -32,14 +32,14 @@ export function MarketingHeaderClient({ logoUrl, logoAlt, items, secondary, appB
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-6 px-5 py-4">
-        <Link href="/" className="flex flex-shrink-0 items-center">
+    <header className="kd-header sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
+      <div className="kd-header-bar mx-auto flex max-w-[1440px] items-center gap-6 px-5 py-4">
+        <Link href="/" className="kd-brand flex flex-shrink-0 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoUrl} alt={logoAlt} width={230} height={67} className="h-11 w-auto object-contain" />
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-4 whitespace-nowrap min-[1360px]:flex min-[1500px]:gap-5">
+        <nav className="kd-desktop-nav ml-auto hidden items-center gap-4 whitespace-nowrap min-[1360px]:flex min-[1500px]:gap-5">
           {items.map((item, i) => {
             const key = `${i}-${item.label}`;
             if (item.children.length === 0) {
@@ -92,7 +92,10 @@ export function MarketingHeaderClient({ logoUrl, logoAlt, items, secondary, appB
           ))}
         </nav>
 
-        <div className="hidden flex-shrink-0 items-center gap-2 min-[1360px]:flex">
+        <div className="kd-header-actions hidden flex-shrink-0 items-center gap-2 min-[1360px]:flex">
+          <Link href="/gorusme-talebi" className="kd-header-consult whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-medium">
+            Görüşme talep et
+          </Link>
           {appButton && (
             // Giriş düğmesiyle aynı boy: kenarlık dahil yükseklik eşit olsun diye dikey boşluk 1px az
             <Link href={appButton.href} className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gray-300 px-5 py-[7px] text-[14px] font-medium text-gray-700 transition hover:border-gray-400 hover:text-gray-950">
@@ -127,20 +130,21 @@ export function MarketingHeaderClient({ logoUrl, logoAlt, items, secondary, appB
           )}
         </div>
 
-        <div className="ml-auto flex items-center gap-3 min-[1360px]:hidden">
+        <div className="kd-mobile-actions ml-auto flex items-center gap-3 min-[1360px]:hidden">
+          <Link href="/gorusme-talebi" className="kd-header-consult whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-medium">Görüşme</Link>
           {appButton && (
-            <Link href={appButton.href} className="flex items-center gap-1 rounded-full bg-navy-600 px-3 py-1.5 text-[13px] font-medium text-white">
+            <Link href={appButton.href} className="kd-mobile-download hidden items-center gap-1 rounded-full bg-navy-600 px-3 py-1.5 text-[13px] font-medium text-white sm:flex">
               <IconDeviceMobileDown size={15} /> İndir
             </Link>
           )}
-        <button onClick={() => setMobileOpen((v) => !v)} aria-label="Menü">
+        <button onClick={() => setMobileOpen((v) => !v)} aria-label="Menü" aria-expanded={mobileOpen}>
           {mobileOpen ? <IconX size={22} /> : <IconMenu2 size={22} />}
         </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-76px)] overflow-y-auto border-t border-gray-200 bg-white px-5 py-4 min-[1360px]:hidden">
+        <div className="kd-mobile-menu max-h-[calc(100vh-76px)] overflow-y-auto border-t border-gray-200 bg-white px-5 py-4 min-[1360px]:hidden">
           <nav className="flex flex-col gap-5">
             {items.map((item, i) => (
               <div key={i}>
@@ -161,6 +165,7 @@ export function MarketingHeaderClient({ logoUrl, logoAlt, items, secondary, appB
             <div className="border-t border-gray-100 pt-4">
               <div className="flex flex-col gap-3">
                 <Link href="/" onClick={() => setMobileOpen(false)} className="text-[15px] text-gray-900">Anasayfa</Link>
+                {appButton && <Link href={appButton.href} onClick={() => setMobileOpen(false)} className="text-[15px] text-gray-900">{appButton.label}</Link>}
                 {secondary.map((l, i) => (
                   <Link key={i} href={l.href} onClick={() => setMobileOpen(false)} className="text-[15px] text-gray-900">
                     {l.label}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./premium-marketing.css";
 import { ExamFilterProvider } from "@/lib/exam-filter-context";
 import { SITE_URL } from "@/lib/site";
 import { PwaRegister } from "@/components/PwaRegister";
