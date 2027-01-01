@@ -12,7 +12,7 @@ export function PremiumCoachPortrait({ className = '' }: { className?: string })
         <span className="kd-coach-feature-role">Psikolojik Danışman<br />Eğitim Koçu</span>
       </div>
       <div className="kd-coach-feature-frame">
-        <Image src="/images/musa-isler-portre.webp" alt="Psikolojik Danışman Musa İşler" width={320} height={400} sizes="(min-width: 768px) 300px, 48vw" className="kd-coach-feature-photo" />
+        <Image src="/images/musa-isler-portre.webp" alt="Psikolojik Danışman Musa İşler" width={320} height={400} loading="eager" sizes="(min-width: 768px) 300px, 48vw" className="kd-coach-feature-photo" />
       </div>
       <figcaption>
         <span>Marmara Üniversitesi · PDR</span>
