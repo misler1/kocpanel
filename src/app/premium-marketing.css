@@ -375,3 +375,21 @@
   .kd-coach-profile-credentials p { font-size: 12px; }
   .kd-coach-feature--profile figcaption { padding: 8px 0 12px; }
 }
+
+/* An actual, adaptable first-four-meetings roadmap, not a promised outcome. */
+.kd-online-meetings { background: var(--kd-white); }
+.kd-meeting-number { color: var(--kd-brass); font-family: var(--font-display); font-size: 35px; line-height: 1; }
+.kd-online-meetings-grid h3 { font-family: var(--font-body); font-size: 18px; line-height: 1.35; letter-spacing: -.015em; font-weight: 600; }
+.kd-online-meetings-grid p { font-size: 15px; line-height: 1.7; }
+@media (max-width: 639px) {
+  .kd-online-meetings-grid { gap: 0; }
+  .kd-online-meetings-grid > li {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr);
+    column-gap: 13px;
+    padding-block: 16px;
+  }
+  .kd-meeting-number { grid-row: span 2; font-size: 29px; }
+  .kd-online-meetings-grid h3 { margin-top: 0; }
+  .kd-online-meetings-grid p { grid-column: 2; margin-top: 5px; }
+}
