@@ -3,47 +3,24 @@ import Link from 'next/link';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { marketingImages } from '@/lib/marketing-images';
 
-/** Coach's existing profile portrait and biography; no staged session imagery. */
+/** Existing profile photo, presented as a compact editorial introduction. */
 export function PremiumCoachPortrait({ className = '' }: { className?: string }) {
   return (
-    <figure className={`kd-coach-feature kd-coach-feature--profile ${className}`}>
-      <div className="kd-coach-feature-heading">
-        <span className="kd-coach-feature-tag">Koçunuzla tanışın</span>
+    <figure className={`kd-coach-feature kd-coach-feature--editorial ${className}`}>
+      <div className="kd-editorial-portrait">
+        <Image src={marketingImages.home.src} alt={marketingImages.home.alt}
+          width={300} height={300} loading="eager" unoptimized
+          className="kd-editorial-portrait-image" />
       </div>
-      <div className="kd-coach-profile-main">
-        <div className="kd-coach-feature-frame">
-          <Image
-            src={marketingImages.home.src}
-            alt={marketingImages.home.alt}
-            width={300}
-            height={300}
-            loading="eager"
-            unoptimized
-            className="kd-coach-feature-photo"
-          />
-        </div>
-        <div className="kd-coach-feature-copy">
-          <span className="kd-coach-feature-name">Musa İşler</span>
-          <span className="kd-coach-feature-role">Psikolojik Danışman<br />Eğitim Koçu</span>
-          <p className="kd-coach-profile-intro">Akademik planlama ve bireysel öğrenci takibi.</p>
-        </div>
+      <div className="kd-coach-editorial-copy">
+        <span className="kd-coach-feature-tag">Birebir rehberlik</span>
+        <p className="kd-coach-editorial-statement">Her öğrencinin yolu farklı.</p>
+        <figcaption>
+          <span className="kd-coach-editorial-name">Musa İşler</span>
+          <span className="kd-coach-editorial-role">Psikolojik Danışman · Eğitim Koçu</span>
+          <Link href="/koclarimiz/musa-isler" aria-label="Musa İşler’i yakından tanıyın">Koçunuzla tanışın <IconArrowUpRight size={16} aria-hidden="true" /></Link>
+        </figcaption>
       </div>
-      <div className="kd-coach-profile-credentials">
-        <div>
-          <span className="kd-coach-profile-label">Lisans · 2014</span>
-          <strong>Marmara Üniversitesi</strong>
-          <p>Psikolojik Danışmanlık ve Rehberlik</p>
-        </div>
-        <div>
-          <span className="kd-coach-profile-label">Mesleki eğitim</span>
-          <strong>Sınav ve akademik koçluk</strong>
-          <p>Okul psikolojik danışmanlığı deneyimi</p>
-        </div>
-      </div>
-      <figcaption>
-        <span>YKS · LGS · Akademik takip</span>
-        <Link href="/koclarimiz/musa-isler" aria-label="Musa İşler’in eğitimini ve deneyimini incele">Eğitim ve deneyim <IconArrowUpRight size={16} aria-hidden="true" /></Link>
-      </figcaption>
     </figure>
   );
 }
