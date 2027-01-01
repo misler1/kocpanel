@@ -4,6 +4,7 @@ import { IconArrowRight, IconCalendarCheck, IconChartBar, IconDeviceLaptop } fro
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { PremiumCoachPortrait } from '@/components/marketing/PremiumCoachPortrait';
+import { PremiumTrackingExample } from '@/components/marketing/PremiumTrackingExample';
 import { fraunces, inter } from '@/lib/fonts';
 import { marketingImages } from '@/lib/marketing-images';
 
@@ -40,11 +41,13 @@ export default function OnlineYksKocuPage() {
               <p className="text-sm font-medium text-[#6B6558]">Birebir online koçluk ücreti</p>
               <p className="mt-1 text-2xl font-semibold text-[#1D2B3A]">Haftalık 3.500 TL</p>
               <div className="mt-4"><ConsultationLink /></div>
-              <p className="mt-3 text-sm leading-relaxed text-[#6B6558]">Formu doldurduğunda tanışma görüşmesi için seninle iletişime geçiyoruz.</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#6B6558]">Öğrenci veya veli olarak görüşme talep edebilirsiniz; tanışma görüşmesi için sizinle iletişime geçiyoruz.</p>
             </div>
           </div>
           <PremiumCoachPortrait />
         </section>
+
+        <PremiumTrackingExample />
 
         <section className="kd-online-method border-y border-[#D9D2C2] bg-white/70">
           <div className="mx-auto max-w-6xl px-5 py-12">

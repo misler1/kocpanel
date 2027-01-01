@@ -1,3 +1,7 @@
+import { publicViewport } from '@/lib/site/public-viewport';
+
+export const viewport = publicViewport;
+
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';

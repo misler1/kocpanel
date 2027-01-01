@@ -126,9 +126,9 @@ export const DEFAULT_HOME: HomeContent = {
     {
       id: 'hero', type: 'hero', hidden: false,
       badge: 'YKS · LGS · YDT öğrenci koçluğu',
-      title: 'Öğrencinizin çalışma defteri,',
-      highlight: 'artık dijital.',
-      text: 'Haftanın planı, son deneme ve bir sonraki görüşmede konuşulacaklar aynı defterde. YKS ve LGS koçluğuna Ümraniye’de yüz yüze veya online başlayabilirsiniz.',
+      title: 'Sınav yolculuğunda',
+      highlight: 'birebir rehberlik.',
+      text: 'Psikolojik Danışman Musa İşler ile YKS ve LGS koçluğu: kişiye özel çalışma planı, deneme analizi ve gelişim takibi. Ümraniye’de yüz yüze veya Türkiye genelinde online.',
       buttons: [
         { label: 'Koçluk görüşmesi iste', href: '/gorusme-talebi', style: 'primary' },
         { label: 'Öğrenci Girişi', href: '/giris/ogrenci', style: 'secondary' },

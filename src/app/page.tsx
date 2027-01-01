@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { publicViewport } from '@/lib/site/public-viewport';
+
+export const viewport = publicViewport;
 import { SITE_URL } from '@/lib/site';
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';

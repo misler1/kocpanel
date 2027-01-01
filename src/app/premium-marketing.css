@@ -302,3 +302,32 @@
   .kd-coach-feature--scene .kd-coach-feature-role { font-size: 12px; }
   .kd-coach-feature--scene figcaption { padding: 12px 0 16px; }
 }
+
+/* Preserve the familiar logo shape; tone only the default public-site asset
+   into a more restrained blue/gray palette. The CMS and portal assets remain unchanged. */
+.kd-premium .kd-brand img[src*="/brand/kocdefterim-logo.png"] {
+  filter: saturate(.28) contrast(1.13);
+}
+.kd-premium .kd-mobile-actions > button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.kd-premium .kd-mobile-actions > a.kd-header-consult { min-height: 44px; }
+.kd-premium .kd-mobile-menu a { padding-block: 6px; }
+.kd-premium .kd-coach-feature figcaption { font-size: 13px; }
+.kd-premium .kd-coach-feature figcaption a { min-height: 44px; }
+.kd-premium .kd-coach-feature--scene .kd-coach-feature-role { font-size: 14px; }
+.kd-premium.kd-consultation input:not([type="checkbox"]):not([hidden]),
+.kd-premium.kd-consultation label[class*="rounded-xl"] {
+  border-color: #8b9698;
+}
+.kd-premium.kd-consultation input:not([type="checkbox"]):not([hidden]) { min-height: 48px; font-size: 16px; }
+.kd-premium.kd-consultation input[type="checkbox"] { width: 20px; height: 20px; }
+.kd-premium.kd-consultation :is(input,button,a):focus-visible { outline: 2px solid #806341; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .kd-premium .kd-coach-feature--scene .kd-coach-feature-role { font-size: 13px; }
+  .kd-premium .kd-coach-feature figcaption { font-size: 12px; }
+  .kd-premium .kd-mobile-actions { gap: 7px; }
+  .kd-premium .kd-mobile-actions > button { width: 44px; height: 44px; }
+}

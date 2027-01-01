@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { IconArrowRight } from '@tabler/icons-react';
 import { PremiumCoachPortrait } from './PremiumCoachPortrait';
+import { PremiumTrackingExample } from './PremiumTrackingExample';
+import { Fragment } from 'react';
 import type { MarketingImage } from '@/lib/marketing-images';
 import type { ButtonItem, CardItem, HomeSection, SlideItem } from '@/lib/site/defaults';
 import { cleanHtml } from '@/lib/site/sanitize';
@@ -220,6 +222,7 @@ function Cta({ s }: { s: Extract<HomeSection, { type: 'cta' }> }) {
 export function HomeSections({ sections, heroFallback }: { sections: HomeSection[]; heroFallback?: MarketingImage }) {
   const visible = arr<HomeSection>(sections).filter((s) => s && !s.hidden);
   const firstHero = visible.findIndex((s) => s.type === 'hero');
+  const reportAfter = visible.findIndex((s) => s.type === 'steps');
   return (
     <>
       {visible.map((s, i) => {
@@ -235,8 +238,9 @@ export function HomeSections({ sections, heroFallback }: { sections: HomeSection
           case 'cta': el = <Cta s={s} />; break;
         }
         // Bağlantıyla (ve paneldeki önizlemeyle) doğrudan bu bölüme gidilebilsin: /#bolum-<id>
-        return el && <div key={key} id={`bolum-${String(key).replace(/[^\w-]/g, '')}`} className="scroll-mt-24">{el}</div>;
+        return el && <Fragment key={key}><div id={`bolum-${String(key).replace(/[^\w-]/g, '')}`} className="scroll-mt-24">{el}</div>{i === reportAfter && <PremiumTrackingExample />}</Fragment>;
       })}
+      {reportAfter === -1 && <PremiumTrackingExample />}
     </>
   );
 }
