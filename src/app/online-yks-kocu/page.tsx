@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { IconArrowRight, IconCalendarCheck, IconChartBar, IconDeviceLaptop } from '@tabler/icons-react';
+import { IconArrowRight, IconCalendarCheck, IconChartBar, IconDeviceLaptop, IconListCheck } from '@tabler/icons-react';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { PremiumCoachPortrait } from '@/components/marketing/PremiumCoachPortrait';
-import { PremiumTrackingExample } from '@/components/marketing/PremiumTrackingExample';
 import { fraunces, inter } from '@/lib/fonts';
 import { marketingImages } from '@/lib/marketing-images';
 
@@ -20,7 +19,8 @@ export const metadata: Metadata = {
 const services = [
   { icon: IconDeviceLaptop, title: 'Birebir online görüşmeler', body: 'Psikolojik Danışman Musa İşler ile hedefini, çalışma düzenini ve zorlandığın noktaları birlikte değerlendir.' },
   { icon: IconCalendarCheck, title: 'Kişiye özel TYT–AYT planı', body: 'Okul veya mezuniyet düzenine, mevcut seviyene ve hedef bölümüne göre haftalık çalışma planı oluştur.' },
-  { icon: IconChartBar, title: 'Deneme ve çalışma takibi', body: 'Deneme sonuçlarını, tamamlanan görevleri ve eksikleri KoçDefterim üzerinden takip et; planını ihtiyacına göre güncelle.' },
+  { icon: IconChartBar, title: 'Deneme analizi', body: 'TYT ve AYT denemelerindeki netleri, yanlışları ve boşları değerlendirerek geliştirilmesi gereken alanları belirle.' },
+  { icon: IconListCheck, title: 'Konu takibi', body: 'Çalışılan ve eksik kalan konuları takip et; bir sonraki çalışma planını ihtiyaçlarına göre şekillendir.' },
 ];
 
 function ConsultationLink() {
@@ -47,12 +47,10 @@ export default function OnlineYksKocuPage() {
           <PremiumCoachPortrait />
         </section>
 
-        <PremiumTrackingExample />
-
         <section className="kd-online-method border-y border-[#D9D2C2] bg-white/70">
           <div className="mx-auto max-w-6xl px-5 py-12">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">Online koçluk nasıl ilerler?</h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="mt-6 grid gap-x-7 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
               {services.map(({ icon: Icon, title, body }) => <article key={title} className="rounded-2xl border border-[#D9D2C2] bg-white p-6"><Icon className="text-[#9C3925]" size={28} aria-hidden="true" /><h3 className="mt-4 text-lg font-semibold text-[#1D2B3A]">{title}</h3><p className="mt-2 text-[15px] leading-relaxed text-[#4A4538]">{body}</p></article>)}
             </div>
           </div>
