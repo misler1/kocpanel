@@ -73,7 +73,7 @@ function Slider({ s }: { s: Extract<HomeSection, { type: 'slider' }> }) {
     <section className="kd-home-slider overflow-hidden border-y border-gray-100 bg-white py-8" aria-label={s.label || undefined}>
       <div className="mx-auto max-w-6xl px-5">
         <div className="relative overflow-hidden">
-          <div className="kd-slider-track flex w-max gap-4" style={{ animationDuration: `${speed}s` }}>
+          <div className={`kd-slider-track flex w-max gap-4 ${items.length <= 4 ? 'kd-slider-track--compact' : ''}`} style={{ animationDuration: `${speed}s` }}>
             {[...items, ...items].map((slide, index) => {
               const Icon = iconOf(slide.icon);
               const color = colorOf(slide.color);

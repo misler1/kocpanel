@@ -207,3 +207,18 @@
   .kd-premium .kd-desktop-nav { grid-row:2; grid-column:1/-1; justify-content:center; margin:12px 0 0; padding:13px 0; border-top:1px solid var(--kd-line); gap:clamp(20px,2.5vw,40px); }
 }
 @media(max-width:600px) { .kd-premium .kd-mobile-actions .kd-mobile-download { display:none; } }
+
+/* Present short service lists as a deliberate editorial grid instead of cropping
+   the first and last cards in a moving marquee. Longer CMS lists still slide. */
+.kd-home-slider .kd-slider-track--compact { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); width:100%; gap:0; animation:none!important; }
+.kd-home-slider .kd-slider-track--compact > [aria-hidden="true"] { display:none; }
+.kd-home-slider .kd-slider-track--compact > :is(a,article) { width:auto; min-width:0; padding:18px; gap:10px; }
+.kd-home-slider .kd-slider-track--compact > :is(a,article):last-of-type { border-right:0; }
+.kd-home-slider .kd-slider-track--compact > :is(a,article) > span:first-child { background:transparent; color:var(--kd-brass); }
+.kd-home-text { background:var(--kd-white); border-color:var(--kd-line); }
+.kd-premium main .kd-online-cta .kd-button { background:#efe5cf; border-color:#efe5cf; color:var(--kd-navy); }
+.kd-premium main .kd-online-cta .kd-button:hover { background:#fffefa; border-color:#fffefa; color:var(--kd-navy); }
+@media(max-width:600px) {
+  .kd-home-slider .kd-slider-track--compact { grid-template-columns:1fr; }
+  .kd-home-slider .kd-slider-track--compact > :is(a,article) { border-right:0; border-bottom:1px solid var(--kd-line); min-height:unset; padding:12px 4px; }
+}
