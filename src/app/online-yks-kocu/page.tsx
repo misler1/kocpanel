@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { IconArrowRight, IconCalendarCheck, IconChartBar, IconDeviceLaptop, IconListCheck } from '@tabler/icons-react';
+import { IconArrowRight, IconBell, IconCalendarCheck, IconChartBar, IconCheck, IconDeviceLaptop, IconFileText, IconListCheck, IconPhone, IconPlus, IconX } from '@tabler/icons-react';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { fraunces, inter } from '@/lib/fonts';
@@ -16,10 +16,16 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { icon: IconDeviceLaptop, title: 'Birebir online görüşmeler', body: 'İlk görüşmede öğrenciyi tanır, mevcut hazırlık düzeyini ve hedeflerini değerlendiririz; sonraki görüşmeler ihtiyaca göre ilerler.' },
-  { icon: IconCalendarCheck, title: 'Kişiye özel TYT–AYT planı', body: 'Hedef bölüm, mevcut seviye ve okul ya da mezuniyet düzeni dikkate alınarak haftalık çalışma programı hazırlanır.' },
-  { icon: IconChartBar, title: 'Deneme analizi', body: 'TYT ve AYT denemelerindeki netler, yanlışlar ve boşlar incelenir; çalışma öncelikleri belirlenir.' },
-  { icon: IconListCheck, title: 'Konu takibi', body: 'Çalışılan konular ve eksikler takip edilir; sonraki çalışma planı öğrencinin ihtiyacına göre güncellenir.' },
+  { icon: IconDeviceLaptop, title: 'Birebir online görüşmeler', body: 'Hedefleri, mevcut seviyeyi ve ihtiyaçları birlikte değerlendiririz.' },
+  { icon: IconCalendarCheck, title: 'Kişiye özel TYT–AYT planı', body: 'Öğrencinin seviyesine, hedeflerine ve haftalık düzenine uygun plan hazırlanır.' },
+  { icon: IconChartBar, title: 'Deneme analizi', body: 'Net, yanlış ve boşlar üzerinden çalışma öncelikleri belirlenir.' },
+  { icon: IconListCheck, title: 'Konu takibi', body: 'Çalışılan konular ve eksikler izlenir; plan ihtiyaca göre güncellenir.' },
+];
+
+const cadence = [
+  { icon: IconDeviceLaptop, interval: 'Haftada 1', label: 'Online görüşme', detail: '40–45 dakika' },
+  { icon: IconListCheck, interval: 'Her gün', label: 'Çalışma takibi', detail: 'KoçDefterim üzerinden' },
+  { icon: IconPhone, interval: 'Ayda 1', label: 'Veli bilgilendirmesi', detail: 'Telefon görüşmesi ve rapor' },
 ];
 
 function ConsultationLink() {
@@ -35,65 +41,116 @@ export default function OnlineYksKocuPage() {
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-wide text-[#9C3925]">Türkiye geneli · Birebir online</p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight text-[#1D2B3A] md:text-5xl">Birebir online YKS koçluğu</h1>
-            <p className="mt-4 text-[17px] leading-relaxed text-[#4A4538]">Psikolojik Danışman Musa İşler ile kişiye özel TYT–AYT planı, birebir online görüşmeler, deneme analizi ve konu takibi.</p>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#4A4538]"><Link href="/koclarimiz/musa-isler" className="kd-inline-coach">Psikolojik Danışman Musa İşler</Link> ile kişiye özel TYT–AYT planı, deneme analizi ve günlük çalışma takibi.</p>
             <div className="kd-price-panel mt-6 rounded-2xl border border-[#D9D2C2] bg-white p-5">
               <p className="text-sm font-medium text-[#6B6558]">Birebir online koçluk ücreti</p>
               <p className="mt-1 text-2xl font-semibold text-[#1D2B3A]">Haftalık 3.500 TL</p>
               <p className="mt-2 text-sm font-medium text-[var(--kd-ink)]">Haftada 1 birebir online seans · 40–45 dakika</p>
-              <p className="mt-1 text-sm text-[var(--kd-muted)]">Günlük uygulama takibi · Aylık veli bilgilendirmesi · Aylık gelişim raporu.</p>
+              <p className="mt-1 text-sm text-[var(--kd-muted)]">Günlük uygulama takibi · Aylık veli görüşmesi ve gelişim raporu.</p>
               <div className="mt-4"><ConsultationLink /></div>
-              <p className="mt-3 text-sm leading-relaxed text-[#6B6558]">Öğrenci veya veli olarak tanışma görüşmesi talep edebilirsiniz. Talep oluşturmak kayıt yükümlülüğü doğurmaz.</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#6B6558]">Öğrenci veya veli başvurabilir. Görüşme talebi kayıt yükümlülüğü oluşturmaz.</p>
             </div>
           </div>
-          <aside className="kd-online-value" aria-label="KoçDefterim online YKS koçluk yaklaşımı">
+          <aside className="kd-online-value kd-value-visual" aria-label="KoçDefterim online YKS koçluk hizmeti">
             <span className="kd-coach-feature-tag">Koçluk yaklaşımımız</span>
             <p className="kd-online-value-title">Her hafta görüşme.<br /><em>Her gün takip.</em></p>
-            <p className="kd-online-value-copy">Öğrenciye özel çalışma planı yalnızca görüşmede kalmaz. Günlük kayıtlar ve deneme sonuçları, sonraki adımlara yön verir.</p>
-            <div className="kd-online-value-footer">
-              <span>Birlikte planlayalım, ilerlemeyi takip edelim.</span>
-              <Link href="/koc-defterim">KoçDefterim’i tanıyın <IconArrowRight size={16} aria-hidden="true" /></Link>
-            </div>
+            <ul className="kd-cadence" aria-label="Hizmet sıklığı">
+              {cadence.map(({ icon: Icon, interval, label, detail }) => (
+                <li key={label}>
+                  <span className="kd-cadence-icon"><Icon size={25} stroke={1.5} aria-hidden="true" /></span>
+                  <div>
+                    <strong>{interval}</strong>
+                    <span className="kd-cadence-label">{label}</span>
+                    <span className="kd-cadence-detail">{detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link href="#kocluk-sureci" className="kd-value-more">Koçluk sürecini keşfedin <IconArrowRight size={18} aria-hidden="true" /></Link>
           </aside>
         </section>
 
-        <section className="kd-online-method border-y border-[#D9D2C2] bg-white/70">
-          <div className="mx-auto max-w-6xl px-5 py-12">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">Online koçluk nasıl ilerler?</h2>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--kd-muted)]">Önce öğrenciyi tanır, mevcut durumunu ve hedeflerini değerlendiririz. Ardından çalışma planı oluşturulur; sonraki görüşmelerde konu takibi ve deneme analiziyle ilerleme değerlendirilir. Görüşmelerin akışı öğrencinin ihtiyaçlarına göre değişir.</p>
-            <div className="mt-6 grid gap-x-7 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-              {services.map(({ icon: Icon, title, body }) => <article key={title} className="rounded-2xl border border-[#D9D2C2] bg-white p-6"><Icon className="text-[#9C3925]" size={28} aria-hidden="true" /><h3 className="mt-4 text-lg font-semibold text-[#1D2B3A]">{title}</h3><p className="mt-2 text-[15px] leading-relaxed text-[#4A4538]">{body}</p></article>)}
+        <section id="kocluk-sureci" className="kd-online-method border-y border-[#D9D2C2] bg-white/70" aria-labelledby="kd-method-heading">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+            <div className="kd-method-intro">
+              <div>
+                <p className="kd-kicker">Kişiye özel yaklaşım</p>
+                <h2 id="kd-method-heading" className="mt-4 font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A] md:text-4xl">Online koçluk nasıl ilerler?</h2>
+              </div>
+              <p>Önce tanışır ve hedefi belirleriz. Sonrasında planlama, takip ve deneme analizi öğrencinin ihtiyacına göre şekillenir.</p>
+            </div>
+            <div className="kd-method-grid">
+              {services.map(({ icon: Icon, title, body }) => (
+                <article key={title} className="kd-method-tile">
+                  <span className="kd-method-icon"><Icon size={38} stroke={1.4} aria-hidden="true" /></span>
+                  <div><h3>{title}</h3><p>{body}</p></div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="kd-online-tracking border-b border-[var(--kd-line)]">
+        <section className="kd-online-tracking kd-tracking-visual border-b border-[var(--kd-line)]" aria-labelledby="kd-track-heading">
           <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-            <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
+            <div className="kd-track-intro">
               <div>
-                <p className="kd-kicker">Öğrenci ve veli</p>
-                <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight text-[var(--kd-ink)] md:text-4xl">Koçluk, görüşmenin ötesinde devam eder.</h2>
-                <p className="mt-4 text-base leading-relaxed text-[var(--kd-muted)]">Haftalık görüşmelerin arasında da çalışma süreci KoçDefterim üzerinden günlük olarak izlenir. Öğrencinin programı, yaptığı çalışmalar ve eksikleri koç tarafından takip edilir.</p>
-                <Link href="/koc-defterim" className="kd-online-system-link mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--kd-ink)]">Takip sistemini inceleyin <IconArrowRight size={16} aria-hidden="true" /></Link>
+                <p className="kd-kicker">Uygulama üzerinden günlük takip</p>
+                <h2 id="kd-track-heading" className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight text-[var(--kd-ink)] md:text-4xl">Plan kâğıtta kalmaz.</h2>
+                <p className="mt-3 text-base leading-relaxed text-[var(--kd-muted)]">Öğrenci çalışmalarını kaydeder, koç süreci takip eder.</p>
               </div>
-              <div className="kd-online-tracking-details">
-                <div>
-                  <h3>Günlük görev kaydı</h3>
-                  <p>Öğrenci, kendisine verilen haftalık plandaki tamamlanan görevleri işaretler; çözdüğü soru sayılarını ve varsa ekstra çalışmalarını kaydeder. Yapamadığı görevleri ayrıca işaretleyip nedenini not edebilir.</p>
+              <Link href="/koc-defterim" className="kd-online-system-link inline-flex items-center gap-2 text-sm font-semibold text-[var(--kd-ink)]">Takip sistemini inceleyin <IconArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+
+            <div className="kd-track-flow" aria-label="Günlük takip akışı">
+              <article className="kd-track-stage">
+                <div className="kd-track-illustration" aria-hidden="true">
+                  <div className="kd-plan-symbol"><IconCalendarCheck size={54} stroke={1.25} /><span></span><span></span><span></span></div>
                 </div>
-                <div>
-                  <h3>Kişiye uygun hatırlatmalar</h3>
-                  <p>Koçun öğrenci için belirlediği gün ve saatlerde, tamamlanmamış günlük girişler hatırlatılır. Telefon bildirimleri açık olduğunda hatırlatma telefona ulaşır.</p>
+                <h3>Haftalık plan</h3>
+                <p>Koç, öğrencinin çalışma görevlerini uygulamaya tanımlar.</p>
+              </article>
+              <span className="kd-track-arrow" aria-hidden="true"><IconArrowRight size={22} stroke={1.4} /></span>
+              <article className="kd-track-stage kd-track-stage--record">
+                <div className="kd-track-illustration kd-status-illustration">
+                  <span><IconCheck size={17} aria-hidden="true" /> Tamamladım</span>
+                  <span><IconX size={17} aria-hidden="true" /> Yapamadım · Neden?</span>
+                  <span><IconPlus size={17} aria-hidden="true" /> Ekstra çalışma</span>
                 </div>
-                <div>
-                  <h3>Koçun düzenli kontrolü</h3>
-                  <p>Günlük girişler takip edilir; iki–üç gün kayıt yapılmadığında öğrenciye uyarı mesajı gönderilir. Takip uygulama üzerinden yürütülür, düzenli birebir mesajlaşma hizmetin parçası değildir.</p>
+                <h3>Günlük görev kaydı</h3>
+                <p>Öğrenci görevleri işaretler, soru sayılarını ve ek çalışmalarını kaydeder; eksiklerini not edebilir.</p>
+              </article>
+              <span className="kd-track-arrow" aria-hidden="true"><IconArrowRight size={22} stroke={1.4} /></span>
+              <article className="kd-track-stage">
+                <div className="kd-track-illustration" aria-hidden="true">
+                  <div className="kd-review-symbol"><IconListCheck size={53} stroke={1.3} /><span><IconBell size={25} stroke={1.5} /></span></div>
                 </div>
-                <div>
-                  <h3>Veli için takip</h3>
-                  <p>Ayda bir kısa telefon görüşmesiyle veliye öğrencinin süreci hakkında bilgi verilir. Ayda bir KoçDefterim üzerinden gelişim raporu gönderilir. Veliye ayrıca kendi hesabı açılabilir.</p>
-                </div>
+                <h3>Koçun kontrolü</h3>
+                <p>Günlük girişler incelenir. İki–üç gün kayıt yapılmazsa öğrenciye uyarı mesajı gönderilir.</p>
+              </article>
+            </div>
+
+            <div className="kd-reminder-band">
+              <IconBell size={27} stroke={1.4} aria-hidden="true" />
+              <div><strong>Kişiye uygun hatırlatmalar</strong><p>Koçun belirlediği gün ve saatte eksik girişler için bildirim gönderilir. Telefon bildirimleri açık olmalıdır.</p></div>
+            </div>
+
+            <div className="kd-parent-feature">
+              <div>
+                <p className="kd-kicker">Veli bilgilendirmesi</p>
+                <h2>Veli de süreci takip edebilir.</h2>
+                <p>Veliye ayrı hesap açılabilir. Aylık bilgilendirme ve gelişim raporu hizmet kapsamındadır.</p>
+              </div>
+              <div className="kd-parent-benefit">
+                <IconPhone size={37} stroke={1.35} aria-hidden="true" />
+                <span>Ayda 1</span><strong>Kısa telefon görüşmesi</strong>
+              </div>
+              <div className="kd-parent-benefit">
+                <IconFileText size={37} stroke={1.35} aria-hidden="true" />
+                <span>Ayda 1</span><strong>Gelişim raporu</strong>
               </div>
             </div>
+
+            <p className="kd-tracking-note">Görüşmeler arasında takip uygulama üzerinden yürütülür; düzenli birebir mesajlaşma hizmetin parçası değildir.</p>
           </div>
         </section>
 
@@ -114,7 +171,7 @@ export default function OnlineYksKocuPage() {
           <div className="mx-auto max-w-4xl px-5 py-12 text-center">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">YKS hazırlığını birlikte planlayalım.</h2>
             <p className="mt-3 text-lg font-semibold text-[#1D2B3A]">Haftalık 3.500 TL</p>
-            <p className="mt-2 text-sm">Haftada 1 online seans · 40–45 dakika · Günlük takip · Aylık veli görüşmesi · Aylık gelişim raporu</p>
+            <p className="mt-2 text-sm">40–45 dk online seans · Günlük takip · Aylık veli görüşmesi ve raporu</p>
             <div className="mt-5"><ConsultationLink /></div>
           </div>
         </section>
