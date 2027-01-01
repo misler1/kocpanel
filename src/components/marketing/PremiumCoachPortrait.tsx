@@ -1,18 +1,29 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { IconArrowUpRight } from '@tabler/icons-react';
+import { marketingImages } from '@/lib/marketing-images';
 
-/** The existing, published coach portrait. Avoid invented client imagery or testimonials. */
+/** Reuse the site's existing published coaching-scene illustration. */
 export function PremiumCoachPortrait({ className = '' }: { className?: string }) {
   return (
-    <figure className={`kd-coach-feature ${className}`}>
-      <div className="kd-coach-feature-copy">
+    <figure className={`kd-coach-feature kd-coach-feature--scene ${className}`}>
+      <div className="kd-coach-feature-heading">
         <span className="kd-coach-feature-tag">Birebir rehberlik</span>
-        <span className="kd-coach-feature-name">Musa<br />İşler</span>
-        <span className="kd-coach-feature-role">Psikolojik Danışman<br />Eğitim Koçu</span>
       </div>
       <div className="kd-coach-feature-frame">
-        <Image src="/images/musa-isler-portre.webp" alt="Psikolojik Danışman Musa İşler" width={320} height={400} loading="eager" sizes="(min-width: 768px) 300px, 48vw" className="kd-coach-feature-photo" />
+        <Image
+          src={marketingImages.home.src}
+          alt="Bir koçluk görüşmesini temsil eden, öğrenci ve eğitim koçunun masa başında yer aldığı görsel"
+          width={1440}
+          height={960}
+          loading="eager"
+          sizes="(min-width: 950px) 600px, (min-width: 600px) 640px, 90vw"
+          className="kd-coach-feature-photo"
+        />
+      </div>
+      <div className="kd-coach-feature-copy">
+        <span className="kd-coach-feature-name">Musa İşler</span>
+        <span className="kd-coach-feature-role">Psikolojik Danışman · Eğitim Koçu</span>
       </div>
       <figcaption>
         <span>Marmara Üniversitesi · PDR</span>

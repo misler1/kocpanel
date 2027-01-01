@@ -269,3 +269,36 @@
   .kd-premium .kd-coach-feature-name { font-size:39px; }
   .kd-premium .kd-hero-description { font-size:17px; }
 }
+
+/* A landscape coaching scene, presented as an editorial feature rather than
+   a passport-style portrait. Keep the original bronze frame and dark card. */
+.kd-coach-feature--scene {
+  grid-template-columns: minmax(0,1fr);
+  padding: clamp(25px,2.7vw,40px) clamp(23px,2.7vw,38px) 0;
+  gap: 0;
+  min-height: 0;
+}
+.kd-coach-feature--scene .kd-coach-feature-heading { margin-bottom: 15px; }
+.kd-coach-feature--scene .kd-coach-feature-tag { margin: 0; font-size: 11px; }
+.kd-coach-feature--scene .kd-coach-feature-frame { align-self: auto; padding: 5px; }
+.kd-coach-feature--scene .kd-coach-feature-photo { aspect-ratio: 3/2; object-fit: contain; background: #e9e6dd; }
+.kd-coach-feature--scene .kd-coach-feature-copy {
+  padding: 19px 0 17px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px 16px;
+}
+.kd-coach-feature--scene .kd-coach-feature-name { font-size: clamp(30px,3.2vw,44px); }
+.kd-coach-feature--scene .kd-coach-feature-role { margin: 0; font-size: 13px; }
+.kd-coach-feature--scene figcaption { padding: 15px 0 20px; }
+@media (max-width: 600px) {
+  .kd-coach-feature--scene { padding: 20px 17px 0; }
+  .kd-coach-feature--scene .kd-coach-feature-heading { margin-bottom: 12px; }
+  .kd-coach-feature--scene .kd-coach-feature-frame { padding: 4px; }
+  .kd-coach-feature--scene .kd-coach-feature-copy { padding: 16px 0 13px; gap: 5px; }
+  .kd-coach-feature--scene .kd-coach-feature-name { font-size: 32px; }
+  .kd-coach-feature--scene .kd-coach-feature-role { font-size: 12px; }
+  .kd-coach-feature--scene figcaption { padding: 12px 0 16px; }
+}
