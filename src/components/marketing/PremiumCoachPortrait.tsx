@@ -9,7 +9,7 @@ export function PremiumCoachPortrait({ className = '' }: { className?: string })
     <figure className={`kd-coach-feature kd-coach-feature--editorial ${className}`}>
       <div className="kd-editorial-portrait">
         <Image src={marketingImages.home.src} alt={marketingImages.home.alt}
-          width={300} height={300} loading="eager" unoptimized
+          width={960} height={960} loading="eager" unoptimized
           className="kd-editorial-portrait-image" />
       </div>
       <div className="kd-coach-editorial-copy">
