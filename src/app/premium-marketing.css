@@ -637,7 +637,7 @@
 .kd-form-pane .kd-form-brand { display:none; }
 .kd-form-pane :is(h1,h2) { font-family:var(--font-display); font-size:clamp(30px,3.1vw,44px)!important; color:var(--kd-ink); font-weight:500!important; line-height:1.12; margin-top:0; }
 .kd-form-pane :is(label,legend) { font-size:14px; font-weight:600; }
-.kd-form-pane :is(input:not([type="checkbox"]):not([type="radio"]):not([hidden]):not([aria-hidden="true"]),select,textarea) { background:var(--kd-white); color:var(--kd-ink); border:1px solid #bdbdb3; border-radius:4px; min-height:46px; font-size:16px; padding:10px 12px; }
+.kd-form-pane :is(input:not([type="checkbox"]):not([type="radio"]):not([hidden]):not([aria-hidden="true"]),select,textarea) { background:var(--kd-white); color:var(--kd-ink); border:1px solid #829094; border-radius:4px; min-height:46px; font-size:16px; padding:10px 12px; }
 .kd-form-pane :is(input,select,textarea):focus-visible { outline:2px solid #92734c; outline-offset:2px; border-color:var(--kd-brass); }
 .kd-form-pane [type="submit"], .kd-form-pane .kd-consultation form > button { background:var(--kd-brand); color:white; border-radius:4px; min-height:48px; font-size:15px; font-weight:600; }
 .kd-form-pane [type="submit"]:hover, .kd-form-pane .kd-consultation form > button:hover { background:var(--kd-navy); }
