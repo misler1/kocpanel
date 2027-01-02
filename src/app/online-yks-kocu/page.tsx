@@ -5,6 +5,7 @@ import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { fraunces, inter } from '@/lib/fonts';
 import { marketingImages } from '@/lib/marketing-images';
+import { COACHING_STEPS } from '@/lib/site/defaults';
 
 const title = 'Online YKS Koçluğu | Birebir TYT–AYT Takibi';
 const description = 'Psikolojik Danışman Musa İşler ile Türkiye geneli online YKS koçluğu. Haftada 1, 40–45 dakikalık görüşme: 3.500 TL. TYT–AYT planı, deneme analizi ve konu takibi.';
@@ -16,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { icon: IconDeviceLaptop, title: 'Birebir online görüşmeler', body: 'Hedefleri, mevcut seviyeyi ve ihtiyaçları birlikte değerlendiririz.' },
-  { icon: IconCalendarCheck, title: 'Kişiye özel TYT–AYT planı', body: 'Öğrencinin seviyesine, hedeflerine ve haftalık düzenine uygun plan hazırlanır.' },
-  { icon: IconChartBar, title: 'Deneme analizi', body: 'Net, yanlış ve boşlar üzerinden çalışma öncelikleri belirlenir.' },
-  { icon: IconListCheck, title: 'Konu takibi', body: 'Çalışılan konular ve eksikler izlenir; plan ihtiyaca göre güncellenir.' },
+  { icon: IconDeviceLaptop, title: COACHING_STEPS[0].title, body: 'Online görüşmelerde tanışır, hedefleri, mevcut seviyeyi ve ihtiyaçları birlikte değerlendiririz.' },
+  { icon: IconCalendarCheck, title: COACHING_STEPS[1].title, body: 'Öğrencinin seviyesine, hedeflerine ve haftalık düzenine uygun TYT–AYT planı hazırlanır.' },
+  { icon: IconChartBar, title: COACHING_STEPS[2].title, body: 'Net, yanlış ve boşlar üzerinden çalışma öncelikleri belirlenir.' },
+  { icon: IconListCheck, title: COACHING_STEPS[3].title, body: 'Çalışılan konular ve eksikler izlenir; plan ihtiyaca göre güncellenir.' },
 ];
 
 const cadence = [
@@ -77,13 +78,13 @@ export default function OnlineYksKocuPage() {
                 <p className="kd-kicker">Kişiye özel yaklaşım</p>
                 <h2 id="kd-method-heading" className="mt-4 font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A] md:text-4xl">Online koçluk nasıl ilerler?</h2>
               </div>
-              <p>Önce tanışır ve hedefi belirleriz. Sonrasında planlama, takip ve deneme analizi öğrencinin ihtiyacına göre şekillenir.</p>
+              <p>Dört temel adım, öğrencinin ihtiyaçlarına göre şekillenir. Görüşmeler ilerledikçe plan ve takip güncellenir.</p>
             </div>
             <div className="kd-method-grid">
-              {services.map(({ icon: Icon, title, body }) => (
+              {services.map(({ icon: Icon, title, body }, i) => (
                 <article key={title} className="kd-method-tile">
                   <span className="kd-method-icon"><Icon size={38} stroke={1.4} aria-hidden="true" /></span>
-                  <div><h3>{title}</h3><p>{body}</p></div>
+                  <div><h3 className="kd-step-title"><span className="kd-step-number">{String(i + 1).padStart(2, '0')}</span><span>{title}</span></h3><p>{body}</p></div>
                 </article>
               ))}
             </div>

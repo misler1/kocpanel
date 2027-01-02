@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { IconArrowRight } from '@tabler/icons-react';
 import { PremiumCoachPortrait } from './PremiumCoachPortrait';
 import type { MarketingImage } from '@/lib/marketing-images';
-import type { ButtonItem, CardItem, HomeSection, SlideItem } from '@/lib/site/defaults';
+import { normalizeCoachingSteps, type ButtonItem, type CardItem, type HomeSection, type SlideItem } from '@/lib/site/defaults';
 import { cleanHtml } from '@/lib/site/sanitize';
 import { safeHref, safeImage } from '@/lib/site/safe';
 import { colorOf, iconOf } from '@/lib/site/visuals';
@@ -110,7 +110,8 @@ function Slider({ s }: { s: Extract<HomeSection, { type: 'slider' }> }) {
 
 const STEP_BADGES = ['from-navy-500 to-navy-700', 'from-aqua-400 to-aqua-600', 'from-navy-600 to-aqua-500'];
 
-function Steps({ s }: { s: Extract<HomeSection, { type: 'steps' }> }) {
+function Steps({ s: raw }: { s: Extract<HomeSection, { type: 'steps' }> }) {
+  const s = normalizeCoachingSteps(raw);
   const items = arr<CardItem>(s.items);
   return (
     <section className="kd-home-steps relative overflow-hidden bg-gradient-to-br from-navy-700 via-navy-600 to-aqua-600 px-5 py-16 sm:py-20">
@@ -119,18 +120,17 @@ function Steps({ s }: { s: Extract<HomeSection, { type: 'steps' }> }) {
       <div className="relative mx-auto max-w-6xl">
         {s.title && <h2 className="font-[family-name:var(--font-display)] text-3xl text-white">{s.title}</h2>}
         {s.subtitle && <p className="mt-2 max-w-xl text-[15px] text-white/80">{s.subtitle}</p>}
-        <div className={`mt-10 grid gap-5 ${items.length >= 3 ? 'sm:grid-cols-3' : items.length === 2 ? 'sm:grid-cols-2' : ''}`}>
+        <div className={`mt-10 grid gap-5 ${items.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : items.length >= 3 ? 'sm:grid-cols-3' : items.length === 2 ? 'sm:grid-cols-2' : ''}`}>
           {items.map((it, i) => {
             const Icon = iconOf(it.icon);
             return (
               <div key={i} className="relative rounded-3xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(11,42,91,0.5)]">
-                <div className="flex items-center justify-between">
+                <div className="kd-step-symbol">
                   <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ${STEP_BADGES[i % 3]}`}>
-                    <Icon size={24} />
+                    <Icon size={24} aria-hidden="true" />
                   </span>
-                  <span className="font-[family-name:var(--font-display)] text-[44px] leading-none text-navy-100">{i + 1}</span>
                 </div>
-                <div className="mt-4 font-[family-name:var(--font-display)] text-[18px] text-gray-900">{it.title}</div>
+                <div className="kd-step-title mt-4 font-[family-name:var(--font-display)] text-[18px] text-gray-900"><span className="kd-step-number">{String(i + 1).padStart(2, '0')}</span><span>{it.title}</span></div>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-gray-500">{it.text}</p>
               </div>
             );

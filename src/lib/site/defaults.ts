@@ -119,6 +119,29 @@ export const DEFAULT_FOOTER: FooterContent = {
   copyright: '© {yil} KoçDefterim. Tüm hakları saklıdır.',
 };
 
+// Shared coaching sequence: the online YKS page uses the same four headings.
+export const COACHING_STEPS: CardItem[] = [
+  { icon: 'handshake', title: 'Birebir görüşmeler', text: 'Tanışma, hedef belirleme ve öğrencinin mevcut durumunu değerlendirme.' },
+  { icon: 'calendar', title: 'Kişiye özel çalışma planı', text: 'Öğrencinin seviyesine ve hedeflerine uygun haftalık program.' },
+  { icon: 'chart-line', title: 'Deneme analizi', text: 'Netler, yanlışlar ve boşlar üzerinden çalışma öncelikleri belirlenir.' },
+  { icon: 'check', title: 'Konu takibi', text: 'Günlük çalışmalar, tamamlanan konular ve eksikler izlenir; plan güncellenir.' },
+];
+export const COACHING_STEPS_SUBTITLE = 'Dört temel adım, öğrencinin ihtiyaçlarına göre şekillenir.';
+
+// Replace only the original, unedited three-step starter content. Keep custom CMS sections.
+export function normalizeCoachingSteps(section: Extract<HomeSection, { type: 'steps' }>) {
+  const legacy = [
+    { icon: 'handshake', title: 'Tanışma ve hedef belirleme', text: 'Öğrencinin seviyesi ve hedefleri birlikte değerlendirilir.' },
+    { icon: 'calendar', title: 'Haftalık çalışma ve takip', text: 'Günlük çalışmalar kaydedilir, hedefler izlenir.' },
+    { icon: 'chart-line', title: 'Deneme analizi ve yönlendirme', text: 'Sonuçlar ders ders incelenir, sonraki adım netleşir.' },
+  ];
+  const match = section.id === 'steps' && section.subtitle === 'Üç adımda, her hafta ölçülebilir bir ilerleme.'
+    && Array.isArray(section.items) && section.items.length === legacy.length
+    && legacy.every((item, i) => section.items[i]?.title === item.title
+      && section.items[i]?.text === item.text && section.items[i]?.icon === item.icon);
+  return match ? { ...section, subtitle: COACHING_STEPS_SUBTITLE, items: COACHING_STEPS } : section;
+}
+
 export const DEFAULT_HOME: HomeContent = {
   seoTitle: 'KoçDefterim | YKS ve LGS Koçluğu, Öğrenci Takibi',
   seoDescription: 'YKS ve LGS için birebir koçluk ve dijital çalışma defteri. İstanbul Ümraniye’de yüz yüze ve online görüşme, deneme analizi ve veli takibi.',
@@ -149,12 +172,8 @@ export const DEFAULT_HOME: HomeContent = {
     {
       id: 'steps', type: 'steps', hidden: false,
       title: 'Nasıl çalışıyoruz',
-      subtitle: 'Üç adımda, her hafta ölçülebilir bir ilerleme.',
-      items: [
-        { icon: 'handshake', title: 'Tanışma ve hedef belirleme', text: 'Öğrencinin seviyesi ve hedefleri birlikte değerlendirilir.' },
-        { icon: 'calendar', title: 'Haftalık çalışma ve takip', text: 'Günlük çalışmalar kaydedilir, hedefler izlenir.' },
-        { icon: 'chart-line', title: 'Deneme analizi ve yönlendirme', text: 'Sonuçlar ders ders incelenir, sonraki adım netleşir.' },
-      ],
+      subtitle: COACHING_STEPS_SUBTITLE,
+      items: COACHING_STEPS,
     },
     {
       id: 'services', type: 'cards', hidden: false,
