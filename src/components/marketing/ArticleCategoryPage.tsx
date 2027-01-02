@@ -21,7 +21,7 @@ export async function ArticleCategoryPage({ categorySlug }: { categorySlug: Arti
   const introduction = introductions[categorySlug];
 
   return (
-    <div className={[fraunces.variable, inter.variable, 'kd-premium min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium kd-public-subpage min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
       <MarketingHeader />
       <main>
         <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-12 pt-12 md:grid-cols-2 md:gap-12 md:pt-16">

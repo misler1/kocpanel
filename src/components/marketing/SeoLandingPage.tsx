@@ -103,7 +103,7 @@ export async function SeoLandingPage({ slug }: { slug: LandingSlug }) {
   const productPage = slug === 'koc-defterim' || slug === 'ders-takibi';
 
   return (
-    <div className={[fraunces.variable, inter.variable, 'kd-premium min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium kd-public-subpage min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <MarketingHeader />
       <main>

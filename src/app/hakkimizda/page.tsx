@@ -1,11 +1,13 @@
-﻿import type { Metadata } from 'next';
+﻿import Link from 'next/link';
+import type { Metadata } from 'next';
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { EditorialImage } from '@/components/marketing/EditorialImage';
 import { marketingImages } from '@/lib/marketing-images';
+import { COACHING_STEPS } from '@/lib/site/defaults';
 import {
-  IconEye, IconHeartHandshake, IconTargetArrow, IconSparkles, IconSchool, IconUsers, IconUserStar,
+  IconEye, IconHeartHandshake, IconTargetArrow, IconSchool, IconUsers, IconUserStar,
 } from '@tabler/icons-react';
 
 export const metadata: Metadata = {
@@ -52,35 +54,30 @@ const WHY_ITEMS = [
 
 export default function HakkimizdaPage() {
   return (
-    <div className={[fraunces.variable, inter.variable, 'kd-premium min-h-screen bg-white font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium kd-public-subpage min-h-screen bg-white font-[family-name:var(--font-body)]'].join(' ')}>
       <MarketingHeader />
       <main>
-        <section className="relative overflow-hidden bg-gradient-to-b from-navy-50 via-white to-white">
-          <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-navy-200/40 blur-3xl" />
-          <div className="pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-aqua-200/40 blur-3xl" />
-        <div className="relative mx-auto max-w-4xl px-5 pb-14 pt-16 sm:pt-20">
-          <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/80 px-3.5 py-1.5 text-[12.5px] font-medium text-navy-700 shadow-sm">
-            <IconSparkles size={15} className="text-aqua-500" /> KoçDefterim hakkında
-          </span>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl leading-tight text-gray-900 md:text-5xl">
-            Sınava hazırlık sürecinde öğrencinin{' '}
-            <span className="bg-gradient-to-r from-navy-600 to-aqua-500 bg-clip-text text-transparent">emeğini, gelişimini ve ihtiyaçlarını</span>{' '}
-            görünür hale getiriyoruz.
-          </h1>
-          <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-gray-700">
-            Bir öğrencinin sınav yılı çoğu zaman çok fazla parçadan oluşur: okul, kurs, kaynaklar, denemeler, konu eksikleri, aile beklentisi, motivasyon iniş çıkışları... Bunların hepsi ayrı ayrı takip edildiğinde süreç kolayca dağılır. KoçDefterim, bu dağınıklığı toparlamak için geliştirildi.
-          </p>
-          <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-gray-600">
-            Amacımız yalnızca bir öğrenci takip sistemi sunmak değil. Öğrencinin ne yaptığını, nerede zorlandığını ve bir sonraki adımda neye ihtiyacı olduğunu daha anlaşılır hale getirmek istiyoruz. Çünkü iyi bir plan, sadece dersleri sıraya koymakla oluşmaz; öğrencinin gerçek hayatına, temposuna ve hedeflerine uyduğu zaman işe yarar.
-          </p>
-          <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-gray-600">
-            YKS ve LGS hazırlığında küçük ayrıntılar bazen büyük fark oluşturur. Bir denemede düşen net, tamamlanmış görünen ama unutulan bir konu, sürekli ertelenen bir kaynak ya da veliyle konuşulması gereken bir mesele... KoçDefterim bu ayrıntıları kaybolmadan takip etmeye yardımcı olur.
-          </p>
-        </div>
+        <section className="kd-subpage-hero">
+          <div className="kd-subpage-hero-inner">
+            <div>
+              <p className="kd-kicker">KoçDefterim hakkında</p>
+              <h1 className="kd-subpage-hero-title">Öğrencinin emeğini görünür kılıyoruz.</h1>
+              <p className="kd-subpage-lead">KoçDefterim, sınav hazırlığında öğrencinin çalışma düzenini, gelişimini ve ihtiyaçlarını daha anlaşılır hale getirir.</p>
+              <div className="kd-buttons flex flex-wrap gap-3">
+                <Link href="/gorusme-talebi" className="kd-button kd-button--primary px-6 py-3">Koçluk görüşmesi iste</Link>
+                <Link href="/koclarimiz" className="kd-button kd-button--secondary px-6 py-3">Koçlarımız</Link>
+              </div>
+            </div>
+            <EditorialImage image={marketingImages.hakkimizda} sizes="(min-width:1024px) 560px, calc(100vw - 40px)" className="kd-subpage-hero-image" />
+          </div>
         </section>
+        <div className="kd-editorial-context mx-auto max-w-5xl px-5">
+          <div className="kd-context-copy">
+            <p>Bir öğrencinin sınav yılı çoğu zaman çok fazla parçadan oluşur: okul, kurs, kaynaklar, denemeler, konu eksikleri, aile beklentisi, motivasyon iniş çıkışları... Bunların hepsi ayrı ayrı takip edildiğinde süreç kolayca dağılır. KoçDefterim, bu dağınıklığı toparlamak için geliştirildi.</p>
+            <p>Amacımız yalnızca bir öğrenci takip sistemi sunmak değil. Öğrencinin ne yaptığını, nerede zorlandığını ve bir sonraki adımda neye ihtiyacı olduğunu daha anlaşılır hale getirmek istiyoruz. Çünkü iyi bir plan, sadece dersleri sıraya koymakla oluşmaz; öğrencinin gerçek hayatına, temposuna ve hedeflerine uyduğu zaman işe yarar.</p>
+            <p>YKS ve LGS hazırlığında küçük ayrıntılar bazen büyük fark oluşturur. Bir denemede düşen net, tamamlanmış görünen ama unutulan bir konu, sürekli ertelenen bir kaynak ya da veliyle konuşulması gereken bir mesele... KoçDefterim bu ayrıntıları kaybolmadan takip etmeye yardımcı olur.</p>
+          </div>
 
-        <div className="mx-auto max-w-5xl px-5 pb-10">
-          <EditorialImage image={marketingImages.hakkimizda} sizes="(min-width: 1024px) 984px, calc(100vw - 40px)" className="max-h-[390px]" />
         </div>
 
         <section className="mx-auto grid max-w-5xl gap-5 px-5 pb-6 md:grid-cols-3">
@@ -107,8 +104,7 @@ export default function HakkimizdaPage() {
             <div className="space-y-3">
               {STEPS.map((step, index) => (
                 <div key={step} className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy-600 to-aqua-500 font-[family-name:var(--font-display)] text-[16px] text-white">{index + 1}</span>
-                  <p className="text-[15px] leading-relaxed text-gray-700">{step}</p>
+                  <div className="min-w-0"><h3 className="kd-step-title font-semibold"><span className="kd-step-number">{String(index + 1).padStart(2, '0')}</span><span>{COACHING_STEPS[index].title}</span></h3><p className="mt-2 text-[15px] leading-relaxed text-gray-700">{step}</p></div>
                 </div>
               ))}
             </div>

@@ -18,7 +18,7 @@ const COACHES = [
   {
     href: '/koclarimiz/musa-isler',
     name: 'Musa İşler',
-    photo: '/images/musa-isler.png',
+    photo: marketingImages.home.src,
     role: 'Psikolojik Danışman · Eğitim Koçu',
     desc: 'LGS, YKS ve akademik takip süreçlerinde öğrenciye özel planlama ve rehberlik.',
     tags: [
@@ -40,7 +40,7 @@ const WITH_COACH = [
 
 export default function KoclarimizPage() {
   return (
-    <main>
+    <main className="kd-coach-directory">
       {/* Başlık bandı */}
       <section className="relative overflow-hidden bg-gradient-to-br from-navy-700 via-navy-600 to-aqua-600">
         <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-aqua-400/30 blur-3xl" />
@@ -60,18 +60,18 @@ export default function KoclarimizPage() {
       </section>
 
       {/* Koç kartları: başlık bandının üstüne taşar */}
-      <section className="relative mx-auto -mt-20 max-w-6xl px-5">
+      <section className="kd-directory-list relative mx-auto -mt-20 max-w-6xl px-5">
         <div className="grid gap-6 lg:grid-cols-2">
           {COACHES.map((c) => (
             <Link
               key={c.href}
               href={c.href}
-              className="group flex flex-col gap-5 overflow-hidden rounded-3xl bg-white p-5 shadow-[0_24px_50px_-24px_rgba(11,42,91,0.45)] ring-1 ring-gray-100 transition-transform hover:-translate-y-1 sm:flex-row sm:items-center"
+              className="kd-directory-card group flex flex-col gap-5 overflow-hidden rounded-3xl bg-white p-5 shadow-[0_24px_50px_-24px_rgba(11,42,91,0.45)] ring-1 ring-gray-100 transition-transform hover:-translate-y-1 sm:flex-row sm:items-center"
             >
               <div className="relative flex-shrink-0">
                 <div className="absolute -inset-1.5 rounded-[22px] bg-gradient-to-br from-navy-600 via-navy-500 to-aqua-500" />
                 <Image src={c.photo} alt={c.name} width={300} height={300} unoptimized
-                  className="relative h-36 w-36 rounded-2xl bg-gray-900 object-contain" />
+                  className="relative h-36 w-36 rounded-2xl bg-[#a99481] object-cover" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-[family-name:var(--font-display)] text-[26px] text-gray-900">{c.name}</h2>

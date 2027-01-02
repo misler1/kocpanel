@@ -31,7 +31,7 @@ export default async function CustomPage({ params }: PageProps) {
   const page = await getCustomPage(slug);
   if (!page) notFound();
   return (
-    <div className={`${fraunces.variable} ${inter.variable} kd-premium min-h-screen bg-white font-[family-name:var(--font-body)]`}>
+    <div className={`${fraunces.variable} ${inter.variable} kd-premium kd-public-subpage min-h-screen bg-white font-[family-name:var(--font-body)]`}>
       <MarketingHeader />
       <main>
         {page.sections.length > 0

@@ -8,12 +8,13 @@ import {
   IconTargetArrow, IconUser, IconUsers,
 } from '@tabler/icons-react';
 import styles from '../coaches.module.css';
+import { marketingImages } from '@/lib/marketing-images';
 
 export const metadata: Metadata = {
   title: 'Musa İşler | Psikolojik Danışman ve Eğitim Koçu | KoçDefterim',
   description: 'Psikolojik Danışman Musa İşler’in eğitimi, mesleki deneyimi ve LGS, YKS eğitim koçluğu çalışmaları. Ümraniye’de yüz yüze, tüm Türkiye’ye online görüşmeler.',
   alternates: { canonical: '/koclarimiz/musa-isler' },
-  openGraph: { images: [{ url: '/images/musa-isler-portre.webp', alt: 'Psikolojik Danışman ve Eğitim Koçu Musa İşler' }] },
+  openGraph: { images: [{ url: marketingImages.home.src, alt: 'Psikolojik Danışman ve Eğitim Koçu Musa İşler' }] },
 };
 
 const certificates = [
@@ -39,7 +40,7 @@ export default function MusaIslerPage() {
       <Link href="/koclarimiz" className={styles.backLink}><IconArrowLeft size={17} aria-hidden="true" /> Koçlarımız</Link>
       <section className={styles.hero} aria-labelledby="coach-name">
         <div className={styles.portraitFrame}>
-          <Image src="/images/musa-isler-portre.webp" alt="Psikolojik Danışman ve Eğitim Koçu Musa İşler" width={320} height={400} priority unoptimized className={styles.heroPortrait} />
+          <Image src={marketingImages.home.src} alt="Psikolojik Danışman ve Eğitim Koçu Musa İşler" width={960} height={960} priority unoptimized className={styles.heroPortrait} />
         </div>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Eğitim Koçu</p>

@@ -9,7 +9,7 @@ import styles from './coaches.module.css';
 
 export default function CoachesLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${fraunces.variable} ${inter.variable} ${styles.site} kd-premium`}>
+    <div className={`${fraunces.variable} ${inter.variable} ${styles.site} kd-premium kd-public-subpage`}>
       <MarketingHeader />
       {children}
       <MarketingFooter />

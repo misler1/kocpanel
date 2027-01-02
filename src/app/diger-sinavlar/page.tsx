@@ -24,7 +24,7 @@ const exams = [
 
 export default function DigerSinavlarPage() {
   return (
-    <div className={`${fraunces.variable} ${inter.variable} kd-premium min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]`}>
+    <div className={`${fraunces.variable} ${inter.variable} kd-premium kd-public-subpage min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]`}>
       <MarketingHeader />
       <main className="mx-auto max-w-6xl px-5 pb-16 pt-12 md:pt-16">
         <section className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
