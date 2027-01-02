@@ -103,11 +103,11 @@ export async function SeoLandingPage({ slug }: { slug: LandingSlug }) {
   const productPage = slug === 'koc-defterim' || slug === 'ders-takibi';
 
   return (
-    <div className={[fraunces.variable, inter.variable, 'min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <MarketingHeader />
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-12 md:grid-cols-2 md:gap-12 md:pt-16">
+        <section className="kd-landing-hero mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-12 md:grid-cols-2 md:gap-12 md:pt-16">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-wide text-[#9C3925]">{page.eyebrow}</p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight text-[#1D2B3A] md:text-5xl">{page.h1}</h1>
@@ -126,7 +126,7 @@ export async function SeoLandingPage({ slug }: { slug: LandingSlug }) {
           <EditorialImage image={marketingImages[slug]} sizes="(min-width: 1152px) 530px, (min-width: 768px) 46vw, calc(100vw - 40px)" />
         </section>
 
-        <div className="mx-auto max-w-3xl divide-y divide-[#D9D2C2] px-5 pb-14">
+        <div className="kd-landing-body mx-auto max-w-3xl divide-y divide-[#D9D2C2] px-5 pb-14">
           {page.sections.map((section, index) => (
             <section key={section.title} className="py-7">
               <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1D2B3A]">{section.title}</h2>

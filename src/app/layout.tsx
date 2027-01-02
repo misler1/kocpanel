@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./premium-marketing.css";
+import { DM_Sans, Newsreader } from "next/font/google";
+
+// The public editorial palette consumes these variables; app screens retain their fonts.
+const marketingBody = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--kd-body-type", display: "swap", preload: false });
+const marketingDisplay = Newsreader({ subsets: ["latin", "latin-ext"], variable: "--kd-display-type", style: ["normal", "italic"], display: "swap", preload: false });
 import { ExamFilterProvider } from "@/lib/exam-filter-context";
 import { SITE_URL } from "@/lib/site";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -56,7 +62,7 @@ export default function RootLayout({
         {/* Koyu tema tercihi sayfa çizilmeden uygulanır (src/components/ThemeToggle.tsx) */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('kd:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} />
       </head>
-      <body className="min-h-full flex flex-col bg-gray-50">
+      <body className={`min-h-full flex flex-col bg-gray-50 ${marketingBody.variable} ${marketingDisplay.variable}`}>
         <PwaRegister />
         <Suspense>
           <NavigationProgress />

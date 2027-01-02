@@ -16,7 +16,7 @@ const covers = {
 // Yasal metin sayfası iskeleti (tanıtım sitesi başlığı/alt bilgisi, diğer yasal metinlere bağlantılar)
 export function LegalPage({ title, href, children }: { title: string; href: keyof typeof covers; children: React.ReactNode }) {
   return (
-    <div className={`${fraunces.variable} ${inter.variable} min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)] text-[#1D2B3A]`}>
+    <div className={`${fraunces.variable} ${inter.variable} kd-premium min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)] text-[#1D2B3A]`}>
       <MarketingHeader />
       <main className="mx-auto max-w-3xl px-5 py-10">
         <nav className="mb-6 flex flex-wrap gap-2 text-[12.5px]">

@@ -5,7 +5,7 @@ function cover(file: string, alt: string): MarketingImage {
 }
 
 export const marketingImages = {
-  home: cover('home-musa-isler-gorusme-v4', 'Psikolojik Danışman Musa İşler, bir öğrenciyle aynı masada otururken kameraya bakıyor'),
+  home: { src: '/images/musa-isler-editorial-v3.webp', alt: 'Psikolojik Danışman ve Eğitim Koçu Musa İşler' },
   hakkimizda: cover('hakkimizda', 'Bir okulun rehberlik odasında defter ve iki görüşme koltuğu'),
   hizmetlerimiz: cover('hizmetlerimiz', 'Haftalık plan, işaretlenmiş deneme kâğıdı ve gelişim raporu'),
   koclarimiz: cover('koclarimiz', 'Birebir görüşmeler için hazırlanmış iki koltuklu çalışma alanı'),

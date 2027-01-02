@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { publicViewport } from '@/lib/site/public-viewport';
+
+export const viewport = publicViewport;
 import { SITE_URL } from '@/lib/site';
 import { fraunces, inter } from '@/lib/fonts';
 import { MarketingHeader } from '@/components/marketing/MarketingHeader';
@@ -57,7 +60,7 @@ export default async function Home() {
   const home = await getSiteContent('home');
 
   return (
-    <div className={`${fraunces.variable} ${inter.variable} min-h-screen bg-white font-[family-name:var(--font-body)]`}>
+    <div className={`${fraunces.variable} ${inter.variable} kd-premium kd-home min-h-screen bg-white font-[family-name:var(--font-body)]`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <MarketingHeader />
 

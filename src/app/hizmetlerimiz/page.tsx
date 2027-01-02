@@ -104,7 +104,7 @@ const FAQ = [
 
 export default function HizmetlerimizPage() {
   return (
-    <div className={[fraunces.variable, inter.variable, 'min-h-screen bg-white font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium min-h-screen bg-white font-[family-name:var(--font-body)]'].join(' ')}>
       <MarketingHeader />
       <main>
         <section className="relative overflow-hidden bg-gradient-to-b from-navy-50/80 via-white to-white">

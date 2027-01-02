@@ -48,7 +48,7 @@ const FAQ = [
 
 export default function UygulamaPage() {
   return (
-    <div className={[fraunces.variable, inter.variable, 'min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
+    <div className={[fraunces.variable, inter.variable, 'kd-premium min-h-screen bg-[#FBF9F4] font-[family-name:var(--font-body)]'].join(' ')}>
       <MarketingHeader />
       <main className="mx-auto max-w-3xl px-5 pb-16 pt-14 md:pt-20">
         <p className="text-[13px] font-semibold uppercase tracking-wide text-[#C1442A]">Telefon ve tablet uygulaması</p>
